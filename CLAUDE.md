@@ -3,7 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
-2026-11-29: SEO (gałąź `claude/polish-strona-glowna`): bogatsze JSON-LD (Person z wariantami nazwiska, ItemList projektów), nowy title/description, llms.txt, robots.txt bez notatek repo, avatar WebP, `#blog` w `<template>`. Kroki w Cloudflare i poza repo: #11-#15.
+2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
 2026-11-26: na produkcję idzie Gmach 1 (marmur Verde Alpi / Calacatta + złoto, marmur w hero), teksty z 8.11 i nowe stanowisko (radca, Wydział Wdrożeń MC). Studia przypadku nadal wstrzymane.
 
 ## Backlog
