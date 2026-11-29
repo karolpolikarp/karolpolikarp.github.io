@@ -3,10 +3,10 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-11-29: SEO (gałąź `claude/polish-strona-glowna`): bogatsze JSON-LD (Person z wariantami nazwiska, ItemList projektów), nowy title/description, llms.txt, robots.txt bez notatek repo, avatar WebP, `#blog` w `<template>`. Kroki w Cloudflare i poza repo: #11-#15.
 2026-11-26: na produkcję idzie Gmach 1 (marmur Verde Alpi / Calacatta + złoto, marmur w hero), teksty z 8.11 i nowe stanowisko (radca, Wydział Wdrożeń MC). Studia przypadku nadal wstrzymane.
 
 ## Backlog
-- #3 Odrzucić niezacommitowane resztki własnej analityki (`404.html`, `robots.txt`)
 - #4 Zamknąć nieaktualny PR #108
 - #5 Usunąć nieużywany `MagneticButtons` (`deno lint`)
 - #6 Posprzątać stare gałęzie (NIE material-v1..v8 ani wersja-zielona, dopóki #9 nierozstrzygnięte)
@@ -14,6 +14,13 @@ This file provides guidance for AI assistants working on this repository.
 - #8 Test na telefonie <484 px, Safari, Firefox
 - #9 Gmach: wybrany i wdrożony Gmach 1 (26.11). Do posprzątania: gałęzie `claude/gmach-2..5`, `claude/material-v1..v8`, worktree `E:\wt\gmach-N`
 - #10 Gałąź `claude/wersja-zielona` (24.10, uspokojona zieleń phthalo): decyzja albo usunięcie
+- #11 Cloudflare (ręcznie, panel): AI Crawl Control wpuścić PerplexityBot/GPTBot/ClaudeBot (teraz 403), wyłączyć „Managed robots.txt” (dokleja sprzeczne reguły), SSL/TLS „Always Use HTTPS” (http:// zwraca 200)
+- #12 Notatki repo (CLAUDE.md, BACKLOG.md, DESIGN.md, README.md, deno.json) są publiczne pod domeną; robots.txt je blokuje, trwała naprawa: deploy Pages przez GitHub Actions tylko z plikami strony
+- #13 (gotowe łatki per repo w lokalnym `seo-raport-2026-11-29.md`) Linki zwrotne do karolwilczynski.com w stopkach projektów (zorza, kamerton, majeranek, promptyurzednika, nimbuhold, candor; jakieprawo linkuje do /case/jakieprawo/ zamiast strony głównej) + `author` z `@id` https://karolwilczynski.com/#person
+- #14 Search Console: wysłać sitemap, „Poproś o zindeksowanie” /; Bing Webmaster Tools (import z GSC); LinkedIn: pole Witryna; GitHub: nazwa profilu i bio z aktualnym stanowiskiem; `gh repo edit karolpolikarp/parawan --homepage https://parawan.karolwilczynski.com/`
+- #15 Treść pod frazy: 2026-11-29 autor NIE chce zmian w tekstach strony (hero, wstęp do Wystąpień, Parawan zostają). Nie proponować ponownie bez jego prośby. Ewentualny osobny artykuł „Piaskownice regulacyjne AI” (konspekt w `seo-raport-2026-11-29.md`) tylko na prośbę. Linki do organizatorów: 7 z 19 wystąpień ma, reszta bez publicznej strony
+- #16 Sprawdzić datę KSP Final Reporting Workshop: strona ma 23.07.2025, MRiT podaje 21.07.2025
+- #17 Prośby do organizatorów/PARP o aktualne bio (radca, Wydział Wdrożeń MC) i link do karolwilczynski.com; w tekstach zawsze „radca w Ministerstwie Cyfryzacji”, nie samo „radca” (myli z radcą prawnym z Kielc)
 - Reszta w `BACKLOG.md`
 
 ## Znane problemy
@@ -85,7 +92,8 @@ live in the root. Untracked local files (`projekty/`, `analytics/`, `analytics.j
 - Complete page structure with semantic HTML5
 - Sections: nav, hero (Experience / Education / Skills tabs), projects (`#projekty`: the „Gablota” band
   `section.gablota#studia` with one tile per project, then the Data Science bento), contact (`#kontakt`, motto + tiles), footer
-- Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`. Their markup, CSS and
+- Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`; `#blog` (teasers for
+  articles that do not exist yet) also sits inside `<template id="tpl-blog">` so search engines do not index it. Their markup, CSS and
   JS are kept on purpose so they can be switched back on later - do not delete them as "dead code"
 - SEO meta tags (Open Graph, Twitter Cards, JSON-LD)
 - Google Fonts imports (Playfair Display, DM Sans, JetBrains Mono)
@@ -163,6 +171,16 @@ Decorative layer added on top of the existing design (nothing else in the layout
   `.claude/`) and turns off `no-window` / `no-window-prefix` (browser code); every other recommended rule stays on.
 - When changing `particle-morph.js`, bump the `?v=` in its import inside `particles.js`; when changing
   `particles.js`, bump the `?v=` in the loader at the end of `script.js` (see also "Cache busting").
+
+## SEO
+
+- Visible content change on the home page: update `sitemap.xml` `<lastmod>` and `dateModified` in the
+  `ProfilePage` JSON-LD node to the same date, in the same commit. Keep `llms.txt` (incl. its date) in step.
+- Talks link to the organiser page only when it is verified official (`a.talk-link` inside `p.talk-event`, text in an inner `span data-en`, plus `sr-only` „otwiera się w nowej karcie”). Organiser pages that name him also go to `Person.subjectOf`.
+- JSON-LD in `index.html`: `Person` (`@id` `#person`, name variants in `alternateName`, PL+EN `jobTitle`),
+  `WebSite`, `ProfilePage`, `ItemList` `#projekty` with one `WebApplication` per Gablota tile (live URL only,
+  `sameAs` repo only for public repos). A new tile gets an entry there too.
+- Title max ~60 chars, description max ~155, same text in og:/twitter: tags and `WebSite.description`.
 
 ## Cache busting (`?v=`)
 

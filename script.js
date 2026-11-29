@@ -110,7 +110,7 @@ const LanguageManager = {
         ['.showcase-next', 'aria-label', 'Nast\u0119pny projekt', 'Next project'],
         ['.showcase-dots', 'aria-label', 'Wyb\u00f3r projektu', 'Choose project'],
         ['.showcase-carousel', 'aria-label', 'Projekty', 'Projects'],
-        ['#emailLink', 'aria-label', 'Poka\u017c adres e-mail', 'Reveal email address'],
+        ['#emailLink', 'aria-label', 'E-mail: poka\u017c adres', 'Email: reveal address'],
     ],
 
     init() {
