@@ -1,46 +1,39 @@
 # Karol Polikarp Wilczyński
 
-> Pracuję na styku AI, prawa i administracji publicznej — i sam buduję narzędzia, które to łączą.
+> Prawnik, radca w Wydziale Wdrożeń Ministerstwa Cyfryzacji. Zajmuję się AI w administracji publicznej, AI Act i piaskownicami regulacyjnymi AI. Buduję też własne narzędzia AI do pracy z prawem.
 
-Strona osobista (portfolio) w języku polskim z przełącznikiem PL/EN realizowanym po stronie klienta. Jeden kanoniczny URL na stronę.
+Strona osobista (portfolio) po polsku, z przełącznikiem PL/EN po stronie klienta. Jeden kanoniczny URL na stronę. Znany też jako: Karol Wilczyński.
+
+Aktualizacja: 2026-11-29
 
 ## Kim jestem
 - Prawnik (Uniwersytet Warszawski); dalsze kształcenie w AI, big data i programowaniu (SGH, PJATK).
 - Doświadczenie: Ministerstwo Cyfryzacji (radca w Wydziale Wdrożeń; wcześniej główny specjalista w Wydziale Innowacyjnych Polityk Publicznych), wcześniej Główny Urząd Nadzoru Budowlanego i Instytut Badań Edukacyjnych.
-- Obszary: AI w administracji publicznej, narzędzia do pracy z prawem, ochrona danych osobowych w pracy z modelami językowymi, analiza danych.
+- Obszary: AI w administracji publicznej, wdrażanie AI Act i piaskownice regulacyjne AI (od czerwca 2025 członek podgrupy AI Board ds. piaskownic regulacyjnych AI), narzędzia do pracy z prawem, ochrona danych osobowych w pracy z modelami językowymi, analiza danych.
 
 ## Strony
 - [Strona główna](https://karolwilczynski.com/): wprowadzenie, doświadczenie, projekty, analiza danych, wystąpienia publiczne, kontakt.
 
-## Projekty (opisy na stronie głównej; studia przypadków wkrótce)
-- Zorza: nasłuch informacyjny w czasie rzeczywistym z wyjaśnialną oceną wiarygodności, self-hosted na Raspberry Pi.
-- JakiePrawo.pl: odpowiedzi o polskim prawie oparte na tekście przepisów z ISAP.
-- Parawan: lokalne usuwanie danych osobowych z tekstu przed wklejeniem do czatu AI; jeden plik HTML.
-- Urzędnik i AI: mapa gotowych promptów dla administracji publicznej z poziomem danych przy każdym.
-- UpFor.pl: kalendarz dostępności dla grup graczy (zamknięta beta).
-- AutoMargiela: śledzenie cen perfum w trzech sklepach; analityka cen na żywo: https://replica.karolwilczynski.com/analytics
-- Majeranek: rankingi filmów, gier, książek i muzyki (wersja alfa).
-- Kamerton: kreator instrukcji systemowej dla asystentów AI (https://kamerton.karolwilczynski.com).
-- Nimbuhold: gra tower defense w przeglądarce, w której z wież budujesz labirynt dla wrogów.
-- Candor: analiza wyników inwestora z wyciągów brokera (podgląd na danych przykładowych).
-- Narzędzia: Claude Usage (Stream Deck), ISAP-scraper, Stefka, Anonimizator AI, Multi-Sequence Clicker (kod publiczny na GitHubie).
-- Analiza danych: prognozy z raportów ESPI, rynek gier wideo, Airbnb (Winnipeg, Waszyngton), segmentacja (kod publiczny na GitHubie).
+## Projekty
+- [Zorza](https://zorza.karolwilczynski.com): nasłuch informacyjny w czasie rzeczywistym z wyjaśnialną oceną wiarygodności, self-hosted na Raspberry Pi.
+- [JakiePrawo.pl](https://jakieprawo.karolwilczynski.com): pytanie o polskie prawo zwykłym językiem, odpowiedź z konkretnym artykułem i linkiem do ISAP.
+- [Parawan](https://parawan.karolwilczynski.com/): lokalna anonimizacja tekstu (usuwanie danych osobowych, np. PESEL, adresy) przed wklejeniem do czatu AI; jeden plik HTML, open source (kod: https://github.com/karolpolikarp/parawan).
+- [Urzędnik i AI](https://promptyurzednika.karolwilczynski.com/): mapa gotowych promptów dla administracji publicznej z poziomem danych przy każdym.
+- [UpFor.pl](https://upfor.pl): kalendarz dostępności dla grup graczy (zamknięta beta).
+- [AutoMargiela](https://replica.karolwilczynski.com): śledzenie cen perfum w trzech sklepach; analityka cen: https://replica.karolwilczynski.com/analytics
+- [Majeranek](https://majeranek.karolwilczynski.com): rankingi filmów, gier, książek i muzyki (online, rejestracja otwarta).
+- [Kamerton](https://kamerton.karolwilczynski.com): kreator instrukcji systemowej dla asystentów AI.
+- [Nimbuhold](https://nimbuhold.karolwilczynski.com): gra tower defense w przeglądarce, w której z wież budujesz labirynt dla wrogów.
+- [Candor](https://candor.karolwilczynski.com): analiza wyników inwestora z wyciągów brokera (podgląd na danych przykładowych).
+- Narzędzia (kod publiczny na https://github.com/karolpolikarp): Claude Usage (Stream Deck), ISAP-scraper, Stefka, Anonimizator AI, Multi-Sequence Clicker.
+- Analiza danych (kod publiczny na https://github.com/karolpolikarp): prognozy z raportów ESPI, rynek gier wideo, Airbnb (Winnipeg, Waszyngton), segmentacja.
 
 ## Wystąpienia publiczne (wybrane)
 - 2026: Bielik Summit, Warszawa (panel „AI w administracji publicznej, administracja publiczna w AI”); webinarium „AI w urzędzie bez chaosu. Od pierwszych kroków do AI, która naprawdę pomaga” (ok. 380 uczestników); szkolenie dla pracowników JST „AI w codziennej pracy urzędu. Od promptu do gotowego dokumentu” (150 uczestników); webinarium GUS „AI nie musi wiedzieć wszystkiego” w Europejskim Miesiącu Cyberbezpieczeństwa (ok. 1000 uczestników); Hackathon Warsaw Open Data (jury); XXIV Samorządowe Forum Kapitału i Finansów i Kongres Nowej Mobilności (panele o AI w mieście); Śniadanie z PLLuM, NASK (prezentacja o zasadach korzystania z AI w urzędzie); UK–Hungarian AI Council, Budapeszt, i seminarium Knowledge Sharing Program Polska–Korea (prezentacje o piaskownicach regulacyjnych AI).
 - 2025: Pairing Europe’s Potential, Wrocław (moderacja panelu o AI i EUDI Wallet); KDI–Alan Turing Institute, Londyn (ekspert, piaskownice regulacyjne AI); od czerwca członek podgrupy AI Board ds. piaskownic regulacyjnych AI.
 
-## Projekty
-- Zorza: https://zorza.karolwilczynski.com
-- JakiePrawo.pl: https://jakieprawo.karolwilczynski.com
-- Parawan: https://parawan.karolwilczynski.com/ (kod: https://github.com/karolpolikarp/parawan)
-- Urzędnik i AI: https://promptyurzednika.karolwilczynski.com/
-- UpFor.pl (kalendarz dostępności dla grup graczy): https://upfor.pl
-- Majeranek (rankingi ulubionych rzeczy): https://majeranek.karolwilczynski.com
-- AutoMargiela (śledzenie cen perfum): https://replica.karolwilczynski.com
-- Nimbuhold (gra tower defense): https://nimbuhold.karolwilczynski.com
-- Candor (analiza wyników inwestora): https://candor.karolwilczynski.com
-- Narzędzia i analizy danych: https://github.com/karolpolikarp
+## In English
+Karol Polikarp Wilczyński is a Polish lawyer and Counsellor in the Implementation Division at the Ministry of Digital Affairs, working on AI in public administration, the AI Act and AI regulatory sandboxes. Since June 2025 he has been a member of the AI Board subgroup on AI regulatory sandboxes. He builds AI tools for legal work and public administration, including JakiePrawo.pl (a Polish law finder that cites the exact article), Parawan (local text anonymisation before AI chats) and Urzędnik i AI (prompts for civil servants).
 
 ## Kontakt i profile
 - LinkedIn: https://www.linkedin.com/in/karolpwilczynski/
@@ -48,4 +41,4 @@ Strona osobista (portfolio) w języku polskim z przełącznikiem PL/EN realizowa
 
 ## Uwagi
 - Treść po polsku; terminy techniczne po angielsku.
-- Prosimy o cytowanie z linkiem do źródła.
+- Przy cytowaniu proszę o link do źródła.

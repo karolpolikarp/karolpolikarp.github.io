@@ -9,14 +9,13 @@ tools built along the way.
 
 - **Hero**: introduction with Experience / Education / Skills tabs (keyboard-navigable) and calls to action.
 - **Projects** (`#projekty`):
-  - an apps carousel (Zorza, Parawan, JakiePrawo.pl, UpFor.pl, AutoMargiela, Majeranek, AIgets.me) with
-    screenshot galleries, Overview / Technical / Challenges tabs, swipe and a pausable autoplay;
-  - **case studies** (`#studia`): cards linking to long-form pages;
+  - the „Gablota”: one tile per project (Zorza, UpFor.pl, Urzędnik i AI, Parawan, AutoMargiela, Kamerton,
+    Majeranek, Nimbuhold, Candor, JakiePrawo.pl), each linking to its live site;
   - **tools**: smaller open tools and scripts;
   - **Data Science**: notebook projects in a bento grid.
-- **Case studies** at `/case/<slug>/` (`zorza`, `jakieprawo`, `parawan`, `urzednik-i-ai`): problem, constraints,
-  architecture diagram, decisions and what they cost, dated evidence, lessons.
+- **Public talks** (`#wystapienia`): conferences, webinars and expert meetings, 2025-2026.
 - **Contact** (`#kontakt`): email (obfuscated against scrapers), GitHub, LinkedIn.
+- Case studies at `/case/<slug>/` are written but not published yet („wkrótce”, `noindex`).
 - About / Skills / Blog sections exist in the markup but are hidden for now.
 
 ## Features
@@ -28,7 +27,7 @@ tools built along the way.
   attributes, and the choice is remembered.
 - **Dark / light mode**: theme toggle with a remembered preference.
 - **Responsive**: mobile and desktop layouts around a 768px breakpoint.
-- **Accessibility**: semantic HTML, skip links, ARIA labels (translated too), keyboard-operable tabs and carousel.
+- **Accessibility**: semantic HTML, skip links, ARIA labels (translated too), keyboard-operable tabs.
 - **SEO**: Open Graph / Twitter cards, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`.
 - **Easter eggs**: a Windows 95-style footer clock, and something behind the Konami code.
 
@@ -70,7 +69,7 @@ every `case/*/index.html`.
 .
 ├── index.html             # Home page
 ├── style.css              # All styles (home + case studies)
-├── script.js              # Theme, language, navigation, carousel, tabs, effects
+├── script.js              # Theme, language, navigation, tabs, effects
 ├── particle-morph.js      # Particle morphing engine (ES module)
 ├── particles.js           # Hero and contact particle scenes
 ├── case/<slug>/index.html # Case-study pages
