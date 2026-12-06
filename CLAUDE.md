@@ -3,28 +3,33 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-06: przegląd `/powrot` (STATUS.md). Produkcja działa. Na gałęzi `claude/seo-po-wdrozeniu` (lokalnie, bez pusha): usunięty `MagneticButtons` (#5), gotowy workflow wdrożenia bez notatek repo (#12, czeka na przełączenie Pages).
 2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
 2026-11-26: na produkcję idzie Gmach 1 (marmur Verde Alpi / Calacatta + złoto, marmur w hero), teksty z 8.11 i nowe stanowisko (radca, Wydział Wdrożeń MC). Studia przypadku nadal wstrzymane.
 
 ## Backlog
 - #4 Zamknąć nieaktualny PR #108
-- #5 Usunąć nieużywany `MagneticButtons` (`deno lint`)
+- #5 ZROBIONE 2026-12-06 (gałąź `claude/seo-po-wdrozeniu`): `MagneticButtons` usunięty, `script.js?v=67`, `deno lint` czysty
 - #6 Posprzątać stare gałęzie (NIE material-v1..v8 ani wersja-zielona, dopóki #9 nierozstrzygnięte)
 - #7 Publikacja studiów przypadku (decyzja autora)
 - #8 Test na telefonie <484 px, Safari, Firefox
 - #9 Gmach: wybrany i wdrożony Gmach 1 (26.11). Do posprzątania: gałęzie `claude/gmach-2..5`, `claude/material-v1..v8`, worktree `E:\wt\gmach-N`
 - #10 Gałąź `claude/wersja-zielona` (24.10, uspokojona zieleń phthalo): decyzja albo usunięcie
 - #11 ZROBIONE 2026-11-29: Cloudflare Security → Settings → „AI Crawler and Agent access policies”: Training = Allow, „Bot Preference Sync” (managed robots.txt) wyłączone; Always Use HTTPS działa (301). Boty AI dostają 200 na domenie i subdomenach
-- #12 Notatki repo (CLAUDE.md, BACKLOG.md, DESIGN.md, README.md, deno.json) są publiczne pod domeną; robots.txt je blokuje, trwała naprawa: deploy Pages przez GitHub Actions tylko z plikami strony
+- #12 Notatki repo (CLAUDE.md, BACKLOG.md, DESIGN.md, README.md, deno.json, po merge także `docs/`) są publiczne pod domeną; robots.txt je blokuje. 2026-12-06: gotowy `.github/workflows/pages.yml` (wszystkie pliki z gita oprócz `*.md`, `docs/`, `.github/`, `deno.json`). Włączenie przy merge do master: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=workflow`, potem sprawdzić 404 na /CLAUDE.md i 200 na / i /case/zorza/. Cofnięcie: `-f build_type=legacy`
 - #13 (2026-11-29: lokalne commity bez pusha w majeranek, nimbuhold/karmaul, candor/sonda, jakieprawo, automargiela, upfor; do wypchnięcia i wdrożenia w każdym repo. Zostały zorza, kamerton, promptyurzednika: repo z niezapisanymi zmianami albo w tyle za origin) Linki zwrotne do karolwilczynski.com w stopkach projektów (zorza, kamerton, majeranek, promptyurzednika, nimbuhold, candor; jakieprawo linkuje do /case/jakieprawo/ zamiast strony głównej) + `author` z `@id` https://karolwilczynski.com/#person
 - #14 Search Console: wysłać sitemap, „Poproś o zindeksowanie” /; Bing Webmaster Tools (import z GSC); LinkedIn: pole Witryna; GitHub: nazwa profilu i bio z aktualnym stanowiskiem; `gh repo edit karolpolikarp/parawan --homepage https://parawan.karolwilczynski.com/`
 - #15 Treść pod frazy: 2026-11-29 autor NIE chce zmian w tekstach strony (hero, wstęp do Wystąpień, Parawan zostają). Nie proponować ponownie bez jego prośby. Ewentualny osobny artykuł „Piaskownice regulacyjne AI” (konspekt w `seo-raport-2026-11-29.md`) tylko na prośbę. Linki do organizatorów: 7 z 19 wystąpień ma, reszta bez publicznej strony
 - #16 Sprawdzić datę KSP Final Reporting Workshop: strona ma 23.07.2025, MRiT podaje 21.07.2025
 - #17 Prośby do organizatorów/PARP o aktualne bio (radca, Wydział Wdrożeń MC) i link do karolwilczynski.com; w tekstach zawsze „radca w Ministerstwie Cyfryzacji”, nie samo „radca” (myli z radcą prawnym z Kielc)
+- #18 Zorza (kafel na stronie) odpowiada 6–7 s albo wcale (2026-12-06: 1 z 3 prób timeout 15 s; na Pi load 7–8, `intel-feed` lokalnie 6,7 s). Naprawa w repo intel-feed, nie tutaj
+- #19 Kafle prowadzą do wolnych stron: candor ~5 s, replica (AutoMargiela) ~4 s, upfor.pl ~4 s (2026-12-06). Naprawa w repo projektów
 - Reszta w `BACKLOG.md`
 
 ## Znane problemy
-- upfor.pl odpowiada wolno (~4 s, 2026-11-25).
+- upfor.pl odpowiada wolno (~4 s, 2026-11-25; 3,9 s 2026-12-06).
+- Cloudflare dokleja do strony głównej meta `agent:instructions` i wyszukiwarkę `/.well-known/search` (AI Search dla agentów). Działa (2026-12-06); kod HTML w repo tego nie ma, to nie błąd.
+- LinkedIn zwraca 999 automatom (sprawdzanie linków): to blokada botów, link działa.
 
 ## Project Overview
 
@@ -120,7 +125,7 @@ Contains modular components (in order):
 5. **Smooth Scroll** - In-page `#` links: smooth scroll (instant under reduced motion), URL hash via
    `history.pushState`, focus moved to the target (temporary `tabindex="-1"` without a focus ring)
 6. **ScrollAnimations** - IntersectionObserver-based reveals (`.fade-in-up`, `.skill-card`, `.education-list li`)
-7. **MagneticButtons** - Interactive hover effects (desktop only)
+7. ~~MagneticButtons~~ - removed 2026-12-06 (switched off since 2026-10-25)
 8. **Navbar Scroll Effect** - Adds `.nav-scrolled` class at 100px scroll
 9. **Windows 95 Clock** - Footer time display
 10. **cats easter egg** - `window.cats.show()` + Konami code (one overlay at a time, labels follow the language)
