@@ -3,12 +3,12 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
-2026-12-06: przegląd `/powrot` (STATUS.md). Produkcja działa. Na gałęzi `claude/seo-po-wdrozeniu` (lokalnie, bez pusha): usunięty `MagneticButtons` (#5), gotowy workflow wdrożenia bez notatek repo (#12, czeka na przełączenie Pages).
+2026-12-06: PR #115 na produkcji: Pages wdrażane przez GitHub Actions bez notatek repo (#12), data KSP 21.07.2025 (#16), usunięty `MagneticButtons` (#5). PR #108 zamknięty (#4). Raport: STATUS.md.
 2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
 2026-11-26: na produkcję idzie Gmach 1 (marmur Verde Alpi / Calacatta + złoto, marmur w hero), teksty z 8.11 i nowe stanowisko (radca, Wydział Wdrożeń MC). Studia przypadku nadal wstrzymane.
 
 ## Backlog
-- #4 Zamknąć nieaktualny PR #108
+- #4 ZROBIONE 2026-12-06: PR #108 zamknięty
 - #5 ZROBIONE 2026-12-06 (gałąź `claude/seo-po-wdrozeniu`): `MagneticButtons` usunięty, `script.js?v=67`, `deno lint` czysty
 - #6 Posprzątać stare gałęzie (NIE material-v1..v8 ani wersja-zielona, dopóki #9 nierozstrzygnięte)
 - #7 Publikacja studiów przypadku (decyzja autora)
@@ -16,7 +16,7 @@ This file provides guidance for AI assistants working on this repository.
 - #9 Gmach: wybrany i wdrożony Gmach 1 (26.11). Do posprzątania: gałęzie `claude/gmach-2..5`, `claude/material-v1..v8`, worktree `E:\wt\gmach-N`
 - #10 Gałąź `claude/wersja-zielona` (24.10, uspokojona zieleń phthalo): decyzja albo usunięcie
 - #11 ZROBIONE 2026-11-29: Cloudflare Security → Settings → „AI Crawler and Agent access policies”: Training = Allow, „Bot Preference Sync” (managed robots.txt) wyłączone; Always Use HTTPS działa (301). Boty AI dostają 200 na domenie i subdomenach
-- #12 Notatki repo (CLAUDE.md, BACKLOG.md, DESIGN.md, README.md, deno.json, po merge także `docs/`) są publiczne pod domeną; robots.txt je blokuje. 2026-12-06: gotowy `.github/workflows/pages.yml` (wszystkie pliki z gita oprócz `*.md`, `docs/`, `.github/`, `deno.json`). Włączenie przy merge do master: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=workflow`, potem sprawdzić 404 na /CLAUDE.md i 200 na / i /case/zorza/. Cofnięcie: `-f build_type=legacy`
+- #12 ZROBIONE 2026-12-06 (PR #115, Pages `build_type=workflow`; /CLAUDE.md, /docs/ itd. dają 404, 43 zasoby strony 200). Historia: notatki repo (CLAUDE.md, BACKLOG.md, DESIGN.md, README.md, deno.json, po merge także `docs/`) są publiczne pod domeną; robots.txt je blokuje. 2026-12-06: gotowy `.github/workflows/pages.yml` (wszystkie pliki z gita oprócz `*.md`, `docs/`, `.github/`, `deno.json`). Włączenie przy merge do master: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=workflow`, potem sprawdzić 404 na /CLAUDE.md i 200 na / i /case/zorza/. Cofnięcie: `-f build_type=legacy`
 - #13 (2026-11-29: lokalne commity bez pusha w majeranek, nimbuhold/karmaul, candor/sonda, jakieprawo, automargiela, upfor; do wypchnięcia i wdrożenia w każdym repo. Zostały zorza, kamerton, promptyurzednika: repo z niezapisanymi zmianami albo w tyle za origin) Linki zwrotne do karolwilczynski.com w stopkach projektów (zorza, kamerton, majeranek, promptyurzednika, nimbuhold, candor; jakieprawo linkuje do /case/jakieprawo/ zamiast strony głównej) + `author` z `@id` https://karolwilczynski.com/#person
 - #14 Search Console: wysłać sitemap, „Poproś o zindeksowanie” /; Bing Webmaster Tools (import z GSC); LinkedIn: pole Witryna; GitHub: nazwa profilu i bio z aktualnym stanowiskiem; `gh repo edit karolpolikarp/parawan --homepage https://parawan.karolwilczynski.com/`
 - #15 Treść pod frazy: 2026-11-29 autor NIE chce zmian w tekstach strony (hero, wstęp do Wystąpień, Parawan zostają). Nie proponować ponownie bez jego prośby. Ewentualny osobny artykuł „Piaskownice regulacyjne AI” (konspekt w `seo-raport-2026-11-29.md`) tylko na prośbę. Linki do organizatorów: 7 z 19 wystąpień ma, reszta bez publicznej strony
@@ -286,7 +286,7 @@ Before committing changes, verify:
 
 ## Deployment
 
-- **Automatic**: Push to `master` branch triggers GitHub Pages deployment
+- **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.json`, `.gitignore`; a new site file needs no config, a new notes file must match that filter. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
 - **URL**: https://karolwilczynski.com
 - **No build step**: Files are served directly
 
