@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
 2026-12-06: PR #115 na produkcji: Pages wdrażane przez GitHub Actions bez notatek repo (#12), data KSP 21.07.2025 (#16), usunięty `MagneticButtons` (#5). PR #108 zamknięty (#4). Raport: STATUS.md.
 2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
 2026-11-26: na produkcję idzie Gmach 1 (marmur Verde Alpi / Calacatta + złoto, marmur w hero), teksty z 8.11 i nowe stanowisko (radca, Wydział Wdrożeń MC). Studia przypadku nadal wstrzymane.
