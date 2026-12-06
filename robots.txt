@@ -10,6 +10,7 @@ Disallow: /BACKLOG.md
 Disallow: /DESIGN.md
 Disallow: /README.md
 Disallow: /deno.json
+Disallow: /docs/
 
 # --- Boty asystentów AI: świadomie DOPUSZCZONE (cytowalność = widoczność) ---
 # Jedna grupa: grupy nie dziedziczą reguł z "User-agent: *", więc Disallow powtórzone.
@@ -29,6 +30,7 @@ Disallow: /BACKLOG.md
 Disallow: /DESIGN.md
 Disallow: /README.md
 Disallow: /deno.json
+Disallow: /docs/
 
 # --- Agresywne scrapery bez wartości cytacyjnej: ZABLOKOWANE ---
 User-agent: Bytespider

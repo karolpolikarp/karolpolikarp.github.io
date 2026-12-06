@@ -4,7 +4,7 @@
 
 Strona osobista (portfolio) po polsku, z przełącznikiem PL/EN po stronie klienta. Jeden kanoniczny URL na stronę. Znany też jako: Karol Wilczyński.
 
-Aktualizacja: 2026-11-29
+Aktualizacja: 2026-12-06
 
 ## Kim jestem
 - Prawnik (Uniwersytet Warszawski); dalsze kształcenie w AI, big data i programowaniu (SGH, PJATK).
