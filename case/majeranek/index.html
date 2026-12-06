@@ -241,7 +241,7 @@
                         <span class="case-code-file" data-en="simplified excerpt">uproszczony zapis</span>
                         <span class="case-code-lang">SQL</span>
                     </div>
-<pre tabindex="0" aria-label="Wycinek kodu: głos ELO w jednej transakcji" data-en-aria="Code excerpt: the ELO vote in one transaction"><code><span class="tok-c">-- one duel vote = one transaction: all or nothing</span>
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: głos ELO w jednej transakcji" data-en-aria="Code excerpt: the ELO vote in one transaction"><code><span class="tok-c">-- one duel vote = one transaction: all or nothing</span>
 <span class="tok-k">perform</span> <span class="tok-f">pg_advisory_xact_lock</span>(<span class="tok-f">hashtext</span>(r::text));  <span class="tok-c">-- lock this ranking</span>
 <span class="tok-k">select</span> owner_id <span class="tok-k">from</span> rankings <span class="tok-k">where</span> id = r;
 <span class="tok-k">if</span> owner_id &lt;&gt; <span class="tok-f">auth.uid</span>() <span class="tok-k">then raise</span> <span class="tok-s">'not your ranking'</span>; <span class="tok-k">end if</span>;
@@ -517,6 +517,6 @@ elo_loser  := <span class="tok-f">floor</span>(elo_loser  - <span class="tok-n">
         </div>
     </footer>
 
-    <script src="/script.js?v=67" defer></script>
+    <script src="/script.js?v=68" defer></script>
 </body>
 </html>

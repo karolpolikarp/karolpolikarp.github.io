@@ -254,7 +254,7 @@
                         <span class="case-code-file">predykcje_sgh.ipynb</span>
                         <span class="case-code-lang">Python</span>
                     </div>
-<pre tabindex="0" aria-label="Wycinek kodu: odczyt prognoz z odpowiedzi modelu" data-en-aria="Code excerpt: reading the forecasts from the model’s answer"><code>gpt_predictions = {}
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: odczyt prognoz z odpowiedzi modelu" data-en-aria="Code excerpt: reading the forecasts from the model’s answer"><code>gpt_predictions = {}
 
 matches = re.<span class="tok-f">findall</span>(<span class="tok-s">r"(D\d+).{0,20}?([+-]?\d+(?:\.\d+)?)%"</span>, prediction)
 <span class="tok-k">for</span> period, value <span class="tok-k">in</span> matches:
@@ -652,6 +652,6 @@ matches = re.<span class="tok-f">findall</span>(<span class="tok-s">r"(D\d+).{0,
         </div>
     </footer>
 
-    <script src="/script.js?v=67" defer></script>
+    <script src="/script.js?v=68" defer></script>
 </body>
 </html>
