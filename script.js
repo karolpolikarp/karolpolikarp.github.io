@@ -154,7 +154,15 @@ const LanguageManager = {
         document.documentElement.lang = lang;
 
         this.attrTranslations.forEach(([sel, attr, pl, en]) => {
-            document.querySelectorAll(sel).forEach(el => el.setAttribute(attr, lang === 'en' ? en : pl));
+            document.querySelectorAll(sel).forEach(el => {
+                // a revealed e-mail link is named by its address, not by "show address"
+                if (el.id === 'emailLink' && el.dataset.revealed === 'true') {
+                    const address = document.getElementById('emailDisplay')?.textContent || '';
+                    el.setAttribute(attr, (lang === 'en' ? 'Email: ' : 'E-mail: ') + address);
+                    return;
+                }
+                el.setAttribute(attr, lang === 'en' ? en : pl);
+            });
         });
 
         if (lang === 'en') {
@@ -474,7 +482,10 @@ window.cats = cats;
     let pos = 0;
     document.addEventListener('keydown', (e) => {
         const k = e.key.toLowerCase();
-        pos = (k === seq[pos]) ? pos + 1 : (k === seq[0] ? 1 : 0);
+        // a mismatched Up still counts: after Up Up, a third Up keeps the last two
+        if (k === seq[pos]) pos++;
+        else if (k === 'arrowup') pos = pos === 2 ? 2 : 1;
+        else pos = 0;
         if (pos === seq.length) { pos = 0; cats.show('both'); }
     });
 })();
@@ -502,6 +513,8 @@ const EmailProtection = {
                     window.location.href = 'mailto:' + email;
                 }
                 emailLink.dataset.revealed = 'true';
+                const en = document.documentElement.lang === 'en';
+                emailLink.setAttribute('aria-label', (en ? 'Email: ' : 'E-mail: ') + email);
             });
         }
     },
@@ -1170,15 +1183,20 @@ const TalksMap = {
         this.pins.forEach((pin, city) => {
             pin.addEventListener('pointerenter', e => { if (isMouse(e)) this.set(city); });
             pin.addEventListener('pointerleave', e => { if (isMouse(e)) this.set(this.scrollCity); });
-            pin.addEventListener('pointerdown', e => { this.lastPointer = e.pointerType; });
             pin.addEventListener('click', e => {
                 if (this.lastPointer === 'mouse') return; // the hover already shows it
                 e.stopPropagation();
                 this.set(this.active === city ? null : city);
             });
         });
-        // a tap anywhere else clears a pinned city
-        document.addEventListener('click', () => { if (this.active) this.set(null); });
+        // remember the pointer type: a click is not a PointerEvent in every browser
+        document.addEventListener('pointerdown', e => { this.lastPointer = e.pointerType; }, true);
+        // a tap anywhere else clears a pinned city (back to the city the scroll points at);
+        // a mouse click leaves the hover or scroll highlight alone
+        document.addEventListener('click', () => {
+            if (this.lastPointer === 'mouse' || !this.active) return;
+            this.set(this.scrollCity ?? null);
+        });
 
         this.initWide(section);
     },
@@ -1191,7 +1209,8 @@ const TalksMap = {
         const fullBox = svg.getAttribute('viewBox');
         const fit = () => svg.setAttribute('viewBox', wide.matches ? '100 40 410 290' : fullBox);
         fit();
-        wide.addEventListener('change', fit);
+        if (wide.addEventListener) wide.addEventListener('change', fit);
+        else wide.addListener(fit); // Safari < 14
 
         if (!('IntersectionObserver' in window)) return;
         const all = Array.from(section.querySelectorAll('.talk'));

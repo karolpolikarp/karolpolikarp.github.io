@@ -304,7 +304,7 @@
                         <span class="case-code-file">packages/core/src/index.ts</span>
                         <span class="case-code-lang">TypeScript</span>
                     </div>
-<pre tabindex="0" aria-label="Wycinek kodu: liczba tuż po odwołaniu do przepisu zostaje jawna" data-en-aria="Code excerpt: a number right after a legal reference stays visible"><code><span class="tok-k">function</span> <span class="tok-f">precededByLegalRef</span>(full: string, offset: number): boolean {
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: liczba tuż po odwołaniu do przepisu zostaje jawna" data-en-aria="Code excerpt: a number right after a legal reference stays visible"><code><span class="tok-k">function</span> <span class="tok-f">precededByLegalRef</span>(full: string, offset: number): boolean {
   <span class="tok-k">const</span> before = full.<span class="tok-f">slice</span>(Math.<span class="tok-f">max</span>(<span class="tok-n">0</span>, offset - <span class="tok-n">24</span>), offset);
 <span class="hl">  <span class="tok-k">return</span> <span class="tok-s">/(art\.?|§|ust\.?|pkt|poz\.?|sygn\.?|nr\s|dz\.?\s?u|regon|lp\.?|porządkow\w+|rejestr\w*|seryjn\w+|wersj\w+)\s*$/i</span>.<span class="tok-f">test</span>(before);</span>
 }
@@ -502,6 +502,6 @@
         </div>
     </footer>
 
-    <script src="/script.js?v=67" defer></script>
+    <script src="/script.js?v=68" defer></script>
 </body>
 </html>

@@ -309,7 +309,7 @@
                                 <span class="case-code-file" data-en="simplified excerpt">uproszczony zapis</span>
                                 <span class="case-code-lang">TypeScript</span>
                             </div>
-<pre tabindex="0" aria-label="Wycinek kodu: model wybiera tylko alias gry i numer okna z listy" data-en-aria="Code excerpt: the model only picks a game alias and a window number from the list"><code><span class="tok-c">// the core computes the windows, the model picks from them</span>
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: model wybiera tylko alias gry i numer okna z listy" data-en-aria="Code excerpt: the model only picks a game alias and a window number from the list"><code><span class="tok-c">// the core computes the windows, the model picks from them</span>
 <span class="tok-k">const</span> windows = <span class="tok-f">goldenWindows</span>(week, { days: <span class="tok-n">7</span>, minPeople: <span class="tok-n">2</span> }).<span class="tok-f">slice</span>(<span class="tok-n">0</span>, <span class="tok-n">5</span>);
 <span class="tok-k">try</span> {
   <span class="tok-k">const</span> picks = <span class="tok-k">await</span> <span class="tok-f">askHaiku</span>({ windows, catalogue }); <span class="tok-c">// 3–5 picks like { game: 'g1', window: 0 }</span>
@@ -499,6 +499,6 @@
         </div>
     </footer>
 
-    <script src="/script.js?v=67" defer></script>
+    <script src="/script.js?v=68" defer></script>
 </body>
 </html>

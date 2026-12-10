@@ -239,7 +239,7 @@
                         <span class="case-code-file">bin/cost.js</span>
                         <span class="case-code-lang">JavaScript</span>
                     </div>
-<pre tabindex="0" aria-label="Wycinek kodu: wpisy z transkryptu nadpisywane po identyfikatorze zapytania" data-en-aria="Code excerpt: transcript entries overwritten by request ID"><code style="font-variant-ligatures: none"><span class="tok-k">function</span> <span class="tok-f">ingest</span>(line, dayStartMs) {
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: wpisy z transkryptu nadpisywane po identyfikatorze zapytania" data-en-aria="Code excerpt: transcript entries overwritten by request ID"><code style="font-variant-ligatures: none"><span class="tok-k">function</span> <span class="tok-f">ingest</span>(line, dayStartMs) {
   <span class="tok-c">// … parse the JSON line</span>
   <span class="tok-k">if</span> (entry.type !== <span class="tok-s">'assistant'</span>) <span class="tok-k">return</span>;
   <span class="tok-k">const</span> message = entry.message;
@@ -371,7 +371,7 @@
                         <span class="case-code-file">app/services/llm.py</span>
                         <span class="case-code-lang">Python</span>
                     </div>
-<pre tabindex="0" aria-label="Wycinek kodu: krótki prompt dla każdego fragmentu i składanie notatki kodem" data-en-aria="Code excerpt: a short prompt for every fragment, the note assembled by code"><code style="font-variant-ligatures: none">CHUNK_SIZE = <span class="tok-n">6000</span>
+<pre tabindex="0" role="region" aria-label="Wycinek kodu: krótki prompt dla każdego fragmentu i składanie notatki kodem" data-en-aria="Code excerpt: a short prompt for every fragment, the note assembled by code"><code style="font-variant-ligatures: none">CHUNK_SIZE = <span class="tok-n">6000</span>
 CHUNK_OVERLAP = <span class="tok-n">400</span>
 
 <span class="hl">SUMMARIZE_PROMPT = <span class="tok-s">"""\</span></span>
@@ -567,6 +567,6 @@ chunks = <span class="tok-f">_split_into_chunks</span>(text, CHUNK_SIZE)
         </div>
     </footer>
 
-    <script src="/script.js?v=67" defer></script>
+    <script src="/script.js?v=68" defer></script>
 </body>
 </html>
