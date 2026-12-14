@@ -14,7 +14,12 @@ permissions:
   contents: read
 
 jobs:
+  # Deploy waits for the consistency checks (deno task ci); a red check stops the deploy.
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -306,7 +306,7 @@ Before committing changes, verify:
 - **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.(json|jsonc|lock)`, `.gitignore`, and checks the packed artifact (`.well-known/security.txt` in, notes out); a new site file needs no config, a new notes file must match that filter. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
 - **URL**: https://karolwilczynski.com
 - **No build step**: Files are served directly
-- **Checks**: `deno task ci` (lint, typecheck, tests in `.github/checks/`) locally and in `.github/workflows/checks.yml`; informational, the deploy does not wait for it yet
+- **Checks**: `deno task ci` (lint, typecheck, tests in `.github/checks/`) locally and in `.github/workflows/checks.yml`; `pages.yml` calls it first, so a red check stops the deploy
 
 ## Git Workflow
 

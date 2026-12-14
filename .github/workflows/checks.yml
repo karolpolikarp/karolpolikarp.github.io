@@ -1,5 +1,5 @@
 # Site consistency checks (deno task ci): lint, typecheck, .github/checks/ tests.
-# Informational for now; the deploy is not yet gated on it (sprint merge step).
+# Also called by pages.yml (workflow_call): the deploy runs only after these checks pass.
 name: Checks
 
 on:
