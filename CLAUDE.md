@@ -233,6 +233,7 @@ Decorative layer added on top of the existing design (nothing else in the layout
 
 ### JavaScript
 - Vanilla ES6+ only - no frameworks or libraries
+- Start a module with `initSafely('Name', Name)` (top of `script.js`), not a bare `Name.init()`: one failing module must not stop the rest. A module that needs `IntersectionObserver` checks `'IntersectionObserver' in window` first
 - Module pattern with object literals (e.g., `const ThemeManager = { ... }`); exception: the particle engine
   (`particle-morph.js`) is an ES module with a class, because one page runs several instances
 - Use `addEventListener` for event binding

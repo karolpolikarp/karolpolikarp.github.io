@@ -1,5 +1,18 @@
 # HANDOFF
 
+## Plan sesji 2026-12-14 (4) (/dalej, limit 8)
+
+PR #116 nadal otwarty (krok „zmień bazę PR #117” zaparkowany do merge). Źródła: HANDOFF (pytanie 3), `docs/SPRINT.md` §5 „Poza sprintem”, brakujące testy w ścieżce krytycznej, backlog #6.
+
+1. Baza PR #117 na master. Gotowe, gdy: PR #116 scalony i baza zmieniona. **Zaparkowane**: PR #116 nadal otwarty.
+2. Strażnik `IntersectionObserver` w `ScrollAnimations`. Gotowe, gdy: bez IO skrypt nie staje, elementy od razu widoczne, test zamieniony na zwykły wariant, `script.js?v=69` na 11 stronach. **Zrobione** (`4ece64c`).
+3. Izolacja błędów modułów. Gotowe, gdy: wyjątek w `init()` jednego modułu nie zatrzymuje kolejnych (test z atrapą, która rzuca). **Zrobione** (`2175628`): `initSafely` wokół 14 modułów; ten sam scenariusz na poprzedniej wersji przerywa skrypt.
+4. „Counselor” kontra „Counsellor”. Gotowe, gdy: jedna pisownia w EN (UI i JSON-LD) i kontrola, która to pilnuje. **Zrobione** (`03b2c73`): UI EN miało „Counselor”, JSON-LD i llms.txt „Counsellor”; zostało „Counsellor”.
+5. Martwe selektory tłumaczeń. Gotowe, gdy: test wypisuje selektory z `LanguageManager.translations`, które nic nie trafiają w `index.html`, i martwe wpisy są usunięte albo opisane. **Zrobione** (`2515d3f`): usunięte `#projekty .section-title`, `#kontakt .section-title`; selektory dawnej karuzeli na liście wyjątków.
+6. Testy ThemeManager, SafeStorage, HeroTabs. Gotowe, gdy: przełączanie motywu z zapisem, odporność SafeStorage i klawiatura w zakładkach mają testy. **Zrobione** (6 testów).
+7. `git worktree prune` (#6). Gotowe, gdy: 0 worktree „prunable”, żadna gałąź nie usunięta. **Zrobione**: 9 wpisów usuniętych (mat-v1..v8, wt-zielona), gałęzie bez zmian.
+8. `BACKLOG.md`: fakty o `projekty/` z datą weryfikacji (resztka zadania 06). Gotowe, gdy: liczby w BACKLOG.md zgadzają się z katalogiem. **Zrobione** (`6843eb0`); uwaga: `projekty/` jest teraz w `.gitignore`, commit wymaga `git add -f`.
+
 ## Plan sesji 2026-12-14 (3) (/dalej, limit 3): etap scalania sprintu
 
 PR #116 nadal otwarty, baza PR #117 bez zmian.
@@ -25,6 +38,7 @@ Ta sama gałąź `auto/2026-12-14-sprint` (PR #117). PR #116 nadal otwarty, baza
 3. Zadanie 01 (kontrole). Gotowe, gdy: `deno task ci` zielone, 10 kontroli z przypadkami negatywnymi, brak `deno.lock`, workflow Checks. **Zrobione** (`6f154b6`), 22 testy zielone.
 
 ## Co zrobiono
+- Sesja 4: 7 zadań z 8 (1 zaparkowane do merge PR #116). `deno task ci`: lint 9 plików, check OK, 59/59. `script.js?v=69`, `style.css?v=173`. Widoczna zmiana tylko jedna: po angielsku „Counsellor” zamiast „Counselor” w zakładce Doświadczenie.
 - Sesja 2: zadania 02, 05, 06. `deno task ci`: lint 8 plików, check OK, 43/43 testów (22 site + 21 js).
 - Znaleziona wada: `ScrollAnimations.init()` (`script.js:312`) tworzy `IntersectionObserver` bez sprawdzenia, więc w przeglądarce bez IO skrypt staje i nie działają e-mail, zakładki, koty. Test w `script_test.js` przypina to zachowanie i padnie po poprawce (wtedy zamienić na zwykły wariant).
 - PR (draft): zobacz sekcję „PR” niżej.
@@ -40,9 +54,7 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
    - Rekomendacja: A, ale dopiero po obejrzeniu zrzutu 375 px przed/po (potrzebny lokalny serwer albo zgoda na `python -m http.server`).
 2. Kolejność merge: najpierw PR #116, potem zmiana bazy PR #117 na `master` i merge. Rekomendacja: tak, w tej kolejności (PR #117 zawiera commity #116 przez bazę).
 
-3. Wada `IntersectionObserver` w `ScrollAnimations` (prawie żadna współczesna przeglądarka jej nie ma, ale skutek jest duży).
-   - A: poprawić w `script.js` (strażnik jak w innych modułach, bez IO elementy od razu widoczne) + `script.js?v=69` na 11 stronach. B: zostawić.
-   - Rekomendacja: A, w etapie scalania razem z podbiciem `?v=`.
+3. ~~Wada `IntersectionObserver`~~: poprawione w sesji 4 (`4ece64c`), bo to błąd z jedną sensowną poprawką. Jeśli wolisz inaczej: `git revert 4ece64c`.
 
 ## Do zrobienia przez Karola
 1. Merge PR #116 do `master` (GitHub, przycisk Merge). Sprawdzenie: https://karolwilczynski.com/ w źródle ma `script.js?v=68`.
@@ -50,4 +62,4 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 3. Po merge PR #117 do `master` (`style.css?v=173` już jest) sprawdzić `/` 200, `/.well-known/security.txt` 200, `/CLAUDE.md` 404, `/deno.json` 404.
 
 ## Następny krok
-`/dalej po merge PR #116: zmień bazę PR #117 na master, oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1) albo o IntersectionObserver (pytanie 3), zrealizuj to na gałęzi auto/2026-12-14-sprint z podbiciem ?v=`
+`/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z style.css?v=174; jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
