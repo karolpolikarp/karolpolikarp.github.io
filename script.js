@@ -101,12 +101,7 @@ const LanguageManager = {
 
         // Skills bento Law/Certificates labels + Prawo chips translate via data-en attributes
 
-        // Projects section
-        ['#projekty .section-title', 'Projects'],
-
-
-        // Contact section
-        ['#kontakt .section-title', 'Contact'],
+        // Section titles (Projekty, Kontakt) translate via data-en on their <h2>
     ],
 
     // Assistive-tech attribute strings (aria-label) the textContent toggle can't reach.

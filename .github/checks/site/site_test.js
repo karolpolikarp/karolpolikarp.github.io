@@ -2,6 +2,7 @@
 // Each rule has a "repo" test on the real files and a "negative" test on a string in memory.
 import assert from "node:assert/strict";
 import * as L from "./lib.js";
+import { countMatches, languageSelectors, parseTree } from "./selector.js";
 
 const ROOT = new URL("../../../", import.meta.url);
 const read = (path) => L.normalize(Deno.readTextFileSync(new URL(path, ROOT)));
@@ -215,4 +216,25 @@ Deno.test("repo: job title spelled 'Counsellor' everywhere (no American 'Counsel
   for (const p of [...allPages, "script.js", "llms.txt"]) assert.doesNotMatch(read(p), /\bCounselor\b/, p);
   assert.match(read("index.html"), /Counsellor, Implementation Division/);
   assert.match(read("script.js"), /Counsellor, Implementation Division/);
+});
+
+// ---------- extra: LanguageManager selectors still hit something on the home page ----------
+
+/** attrTranslations kept with the former carousel code (ProjectShowcase), whose markup is gone on purpose. */
+const KEPT_FOR_CAROUSEL = new Set([".showcase-prev", ".showcase-next", ".showcase-dots", ".showcase-carousel"]);
+
+Deno.test("repo: every LanguageManager selector matches an element in index.html", () => {
+  const tree = parseTree(read("index.html"));
+  const { text, attr } = languageSelectors(read("script.js"));
+  assert.ok(text.length > 0 && attr.length > 0, "selectors found in script.js");
+  const dead = [...text, ...attr.filter((s) => !KEPT_FOR_CAROUSEL.has(s))].filter((s) => countMatches(tree, s) === 0);
+  assert.deepEqual(dead, []);
+});
+Deno.test("negative: selector engine counts and misses as it should", () => {
+  const tree = parseTree('<section id="p"><h2 class="t x">A</h2><ul><li><b class="e">1</b><li><b class="e">2</b></ul><a href="#k">k</a></section>');
+  assert.equal(countMatches(tree, "#p .t"), 1);
+  assert.equal(countMatches(tree, "#p li:nth-child(2) .e"), 1);
+  assert.equal(countMatches(tree, 'a[href="#k"]'), 1);
+  assert.equal(countMatches(tree, "#q .t"), 0);
+  assert.throws(() => countMatches(tree, "a > b"), /unsupported/);
 });
