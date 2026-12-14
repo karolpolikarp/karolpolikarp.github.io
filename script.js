@@ -74,7 +74,7 @@ const LanguageManager = {
 
         // Employment
         ['#panel-employment li:nth-child(1) .emp-date', '2026–present'],
-        ['#panel-employment li:nth-child(1) .emp-title', 'Counselor, Implementation Division'],
+        ['#panel-employment li:nth-child(1) .emp-title', 'Counsellor, Implementation Division'],
         ['#panel-employment li:nth-child(1) .emp-company', 'Ministry of Digital Affairs'],
         ['#panel-employment li:nth-child(2) .emp-title', 'Chief Specialist, Innovative Public Policies Division'],
         ['#panel-employment li:nth-child(2) .emp-company', 'Ministry of Digital Affairs'],

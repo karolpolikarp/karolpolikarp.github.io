@@ -209,3 +209,10 @@ Deno.test("repo: one LinkedIn profile URL on every page", () => {
 Deno.test("negative: an old LinkedIn URL is seen", () => {
   assert.deepEqual(L.otherLinkedInUrls(`<a href="https://linkedin.com/in/karolpwilczynski">x</a><a href="${L.LINKEDIN_URL}">y</a>`), ["https://linkedin.com/in/karolpwilczynski"]);
 });
+
+// ---------- extra: one English spelling of the job title ----------
+Deno.test("repo: job title spelled 'Counsellor' everywhere (no American 'Counselor')", () => {
+  for (const p of [...allPages, "script.js", "llms.txt"]) assert.doesNotMatch(read(p), /\bCounselor\b/, p);
+  assert.match(read("index.html"), /Counsellor, Implementation Division/);
+  assert.match(read("script.js"), /Counsellor, Implementation Division/);
+});
