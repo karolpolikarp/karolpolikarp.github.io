@@ -19,7 +19,7 @@ export class FakeElement {
     this._html = html ?? text;
     this.attributes = new Map(Object.entries(attrs));
     this.dataset = { ...dataset };
-    this.style = { removeProperty: (k) => { delete this.style[k]; }, setProperty: (k, v) => { this.style[k] = v; } };
+    this.style = { removeProperty: (k) => { delete this.style[k]; }, setProperty: (k, v) => { this.style[k] = v; }, getPropertyValue: (k) => this.style[k] ?? "" };
     this.closestEl = null;
     this.offsetHeight = 0;
     this.children = [];
@@ -80,6 +80,10 @@ export class FakeElement {
   contains(x) { return x === this || this.children.some((c) => c.contains(x)); }
   play() { this.playing = true; return Promise.resolve(); }
   pause() { this.playing = false; }
+  get paused() { return !this.playing; }
+  cloneNode() { return new FakeElement({ attrs: Object.fromEntries(this.attributes) }); }
+  after(x) { this.afterEl = x; if (this.parent) this.parent.appendChild(x); }
+  before(x) { if (this.parent) this.parent.appendChild(x); }
   querySelector() { return null; }
   querySelectorAll() { return []; }
   getBoundingClientRect() { return { top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 }; }

@@ -122,3 +122,106 @@ Deno.test("gablota video: focus moving inside the tile keeps it playing", () => 
   fire(tile, "focusout", { relatedTarget: null });
   assert.equal(video().playing, false);
 });
+
+// ---------- ScrollMotion ----------
+Deno.test("scroll motion: tiles entering together get 70 ms steps in reading order, capped at 6", () => {
+  const tiles = Array.from({ length: 9 }, () => new FakeElement());
+  const grid = withQuery(new FakeElement(), { ":scope > .g-tile, :scope > .g-tools, :scope > .ds-tile": tiles });
+  const page = loadScript({ elements: { ".gablota-grid, .ds-bento": [grid] } });
+  assert.ok(grid.classList.contains("is-motion"));
+  const io = page.io.instances.find((i) => i.options?.rootMargin === "0px 0px 8% 0px");
+  // reported out of order: the delay still follows document order
+  io.cb([...tiles].reverse().map((target) => ({ target, isIntersecting: true })));
+  assert.deepEqual(tiles.map((t) => t.style["--d"]), ["0ms", "70ms", "140ms", "210ms", "280ms", "350ms", "420ms", "420ms", "420ms"]);
+  assert.ok(tiles.every((t) => t.classList.contains("is-in")));
+});
+Deno.test("scroll motion: nothing armed under reduced motion", () => {
+  const grid = withQuery(new FakeElement(), { ":scope > .g-tile, :scope > .g-tools, :scope > .ds-tile": [new FakeElement()] });
+  loadScript({ reducedMotion: true, elements: { ".gablota-grid, .ds-bento": [grid] } });
+  assert.equal(grid.classList.contains("is-motion"), false);
+});
+function decisionsPage({ wide, heights }) {
+  const list = new FakeElement();
+  heights.forEach((h) => {
+    const c = new FakeElement();
+    c.classList.add("case-decision");
+    c.offsetHeight = h;
+    list.appendChild(c);
+  });
+  const page = loadScript({ media: { "(min-width: 900px)": wide }, elements: { ".case-decisions": [list] } });
+  page.runFrames();
+  return list;
+}
+Deno.test("scroll motion: decision cards stack only on wide screens when they fit under the nav", () => {
+  // innerHeight 800: room = 800 - 96 - 3*14 - 24 = 638 px for every card but the last
+  const fits = decisionsPage({ wide: true, heights: [600, 638, 2000] });
+  assert.ok(fits.classList.contains("is-stack"));
+  assert.equal(fits.style["--n"], "3");
+  assert.equal(fits.children[2].style["--i"], "2");
+  assert.equal(decisionsPage({ wide: true, heights: [639, 100, 100] }).classList.contains("is-stack"), false, "a card too tall");
+  assert.equal(decisionsPage({ wide: false, heights: [100, 100, 100] }).classList.contains("is-stack"), false, "narrow screen");
+});
+
+// ---------- CaseVisuals ----------
+function casePage({ reducedMotion = false, lang } = {}) {
+  const bars = [new FakeElement(), new FakeElement()];
+  bars[1].style["--i"] = "5"; // set by hand in the HTML: kept
+  const chart = withQuery(new FakeElement(), { ".cc-bar": bars });
+  const edge = new FakeElement({ attrs: { id: "e1", "marker-end": "url(#a)" } });
+  edge.getTotalLength = () => 180;
+  const fig = withQuery(new FakeElement(), { ".cd-edge": [edge] });
+  fig.appendChild(edge);
+  const video = new FakeElement({ dataset: { src: "/assets/videos/clip.mp4" } });
+  const host = new FakeElement();
+  host.appendChild(video);
+  video.closestEl = host;
+  const page = loadScript({
+    reducedMotion,
+    storage: lang ? { lang } : {},
+    elements: { ".case": [new FakeElement()], ".case-chart": [chart], ".case-diagram": [fig], ".case-media video[data-src]": [video] },
+  });
+  const ioWith = (threshold) => page.io.instances.find((i) => i.options?.threshold === threshold);
+  const button = () => host.children.find((c) => c.className === "case-media-toggle");
+  return { page, chart, bars, fig, edge, video, host, ioWith, button };
+}
+Deno.test("case visuals: charts are armed with a stagger index and revealed once", () => {
+  const c = casePage();
+  assert.ok(c.chart.classList.contains("is-armed"));
+  assert.deepEqual(c.bars.map((b) => b.style["--i"]), ["0", "5"]);
+  c.ioWith(0.3).cb([{ target: c.chart, isIntersecting: true }]);
+  assert.ok(c.chart.classList.contains("is-visible"));
+});
+Deno.test("case visuals: every diagram edge gets a pulse clone timed by its length", () => {
+  const c = casePage();
+  const pulse = c.edge.afterEl;
+  assert.equal(pulse.getAttribute("class"), "cd-pulse");
+  assert.equal(pulse.hasAttribute("id") || pulse.hasAttribute("marker-end"), false);
+  assert.equal(pulse.style["--len"], "180.0");
+  assert.equal(pulse.style["--dur"], "2.00s");
+  c.ioWith(0.15).cb([{ target: c.fig, isIntersecting: true }]);
+  assert.ok(c.fig.classList.contains("is-visible"));
+  c.ioWith(0.15).cb([{ target: c.fig, isIntersecting: false }]);
+  assert.equal(c.fig.classList.contains("is-visible"), false);
+});
+Deno.test("case visuals: a clip loads and plays only on screen, the button pauses it", () => {
+  const c = casePage();
+  assert.equal(c.video.src, undefined, "not loaded off screen");
+  assert.equal(c.button().getAttribute("aria-label"), "Zatrzymaj nagranie");
+  c.ioWith(0.35).cb([{ target: c.video, isIntersecting: true }]);
+  assert.equal(c.video.src, "/assets/videos/clip.mp4");
+  assert.ok(c.video.playing);
+  fire(c.button(), "click");
+  assert.equal(c.video.playing, false);
+  assert.ok(c.button().classList.contains("is-paused"));
+  assert.equal(c.button().getAttribute("aria-label"), "Odtwórz nagranie");
+  fire(c.button(), "click");
+  assert.ok(c.video.playing);
+  c.ioWith(0.35).cb([{ target: c.video, isIntersecting: false }]);
+  assert.equal(c.video.playing, false, "paused off screen");
+});
+Deno.test("case visuals: English labels, and nothing armed under reduced motion", () => {
+  assert.equal(casePage({ lang: "en" }).button().getAttribute("aria-label"), "Pause the clip");
+  const still = casePage({ reducedMotion: true });
+  assert.equal(still.chart.classList.contains("is-armed"), false);
+  assert.equal(still.button(), undefined);
+});
