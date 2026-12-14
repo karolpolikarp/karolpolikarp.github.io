@@ -6818,3 +6818,32 @@ body::before { content: none; }
             linear-gradient(180deg, #000 0%, #000 25%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.4) 65%, rgba(0, 0, 0, 0.15) 82%, transparent 100%);
     }
 }
+
+/* ================================================
+   PRINT (2026-12-14): content that waits for a scroll reveal must not stay invisible on paper.
+   No print design here; hidden sections (#o-mnie, #kompetencje, #blog) stay hidden.
+   !important because some states are set inline or by JS-armed classes.
+   ================================================ */
+@media print {
+    .fade-in-up,
+    .reveal,
+    .is-motion > :is(.g-tile, .g-tools, .ds-tile),
+    .talks-map .tm-pin-in,
+    .case-chart :is(.cc-value, .cc-dot, .cc-area, .cc-hbar-value) {
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .case-chart :is(.cc-bar, .cc-hbar-fill) {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .case-chart .cc-line {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+    }
+}
