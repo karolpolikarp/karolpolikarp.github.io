@@ -1,5 +1,13 @@
 # HANDOFF
 
+## Plan sesji 2026-12-14 (3) (/dalej, limit 3): etap scalania sprintu
+
+PR #116 nadal otwarty, baza PR #117 bez zmian.
+
+1. `style.css?v=173` na 11 stronach. Gotowe, gdy: jedna wartość 173 na wszystkich stronach, kontrola ?v= zielona. **Zrobione.**
+2. Kontrole pilnujące poprawek z zadania 05. Gotowe, gdy: testy w `.github/checks/site/` padają, gdy link `target=_blank` traci zapowiedź, strona case traci etykietę Start albo wraca stary adres LinkedIn (przypadki negatywne), a na repo są zielone. **Zrobione** (`9160917`), 49 testów; psucie `case/upfor` dało 2 czerwone testy (cofnięte).
+3. Wdrożenie czeka na kontrole. Gotowe, gdy: `pages.yml` wywołuje `checks.yml` (`workflow_call`) i `build` ma `needs` na nim; przebieg na PR zielony, deploy pominięty. **Zrobione**: przebieg na PR: `checks / checks` success, `build` success, `deploy` skipped. Statusy w `docs/SPRINT.md` uzupełnione.
+
 ## Plan sesji 2026-12-14 (2) (/dalej, limit 3)
 
 Ta sama gałąź `auto/2026-12-14-sprint` (PR #117). PR #116 nadal otwarty, baza PR #117 bez zmian.
@@ -30,9 +38,7 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 1. Hero na telefonie w ciemnym motywie (zadanie 04, commit 3). Dziś telefon dostaje desktopową maskę marmuru; poprawka daje spokojniejszą wersję opisaną w CSS (ok. 10% mniej kamienia, w kolumnie tekstu do połowy mniej).
    - A: wdrożyć poprawkę. B: zostawić obecny wygląd i usunąć martwą regułę.
    - Rekomendacja: A, ale dopiero po obejrzeniu zrzutu 375 px przed/po (potrzebny lokalny serwer albo zgoda na `python -m http.server`).
-2. Scalenie sprintu: plan zakładał 6 gałęzi `sprint/NN` i `sprint/integracja`. Ta sesja zrobiła 3 zadania na jednej gałęzi `auto/…`.
-   - A: traktować `auto/2026-12-14-sprint` jako `sprint/integracja` i dokładać tu kolejne zadania. B: rozdzielić na gałęzie według planu.
-   - Rekomendacja: A, mniej pracy, a commity i tak są per zadanie.
+2. Kolejność merge: najpierw PR #116, potem zmiana bazy PR #117 na `master` i merge. Rekomendacja: tak, w tej kolejności (PR #117 zawiera commity #116 przez bazę).
 
 3. Wada `IntersectionObserver` w `ScrollAnimations` (prawie żadna współczesna przeglądarka jej nie ma, ale skutek jest duży).
    - A: poprawić w `script.js` (strażnik jak w innych modułach, bez IO elementy od razu widoczne) + `script.js?v=69` na 11 stronach. B: zostawić.
@@ -41,7 +47,7 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 ## Do zrobienia przez Karola
 1. Merge PR #116 do `master` (GitHub, przycisk Merge). Sprawdzenie: https://karolwilczynski.com/ w źródle ma `script.js?v=68`.
 2. Pozwolić na lokalny serwer w następnej sesji (żeby sprawdzić wydruk, Safari i zrobić zrzuty hero).
-3. Po merge sprintu do `master`: `?v=` style.css podbić do 173 na 11 stronach (etap scalania), potem sprawdzić `/` 200, `/.well-known/security.txt` 200, `/CLAUDE.md` 404, `/deno.json` 404.
+3. Po merge PR #117 do `master` (`style.css?v=173` już jest) sprawdzić `/` 200, `/.well-known/security.txt` 200, `/CLAUDE.md` 404, `/deno.json` 404.
 
 ## Następny krok
-`/dalej etap scalania sprintu z docs/SPRINT.md §4 na gałęzi auto/2026-12-14-sprint: style.css?v=173 na 11 stronach, kontrole pilnujące poprawek z 05 w .github/checks/site/, pages.yml wywołuje checks.yml przed wdrożeniem, statusy w docs/SPRINT.md; po merge PR #116 zmień bazę PR #117 na master`
+`/dalej po merge PR #116: zmień bazę PR #117 na master, oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1) albo o IntersectionObserver (pytanie 3), zrealizuj to na gałęzi auto/2026-12-14-sprint z podbiciem ?v=`

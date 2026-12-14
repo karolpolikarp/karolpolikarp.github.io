@@ -38,12 +38,12 @@ ukryte sekcje i kod dawnej karuzeli zostają, studia przypadku wstrzymane, bez n
 
 | nr | gałąź | co da | czas | pliki na wyłączność | status |
 |---|---|---|---|---|---|
-| 01 | `sprint/01-kontrole-ci` | jedna komenda i automat na GitHubie sprawdzają reguły pilnowane dziś ręcznie | 2,5–3 h | `.github/checks/site/**`, `.github/workflows/checks.yml`, `deno.json` | do zrobienia |
-| 02 | `sprint/02-testy-js` | pierwsze testy JS, bez zmian w kodzie strony | 2 h | `.github/checks/js/**` | do zrobienia |
-| 03 | `sprint/03-pages-yml` | wdrożenie, które samo się zatrzyma przy błędzie i nie zgubi plików | 1,5–2 h | `.github/workflows/pages.yml` | do zrobienia |
-| 04 | `sprint/04-css-naprawy` | marmur w hero na telefonie zgodny z projektem, treść widoczna na wydruku, rozmycie menu w starszym Safari | 2 h | `style.css` | do zrobienia |
-| 05 | `sprint/05-html-dostepnosc` | czytnik ekranu dostaje te same etykiety na wszystkich stronach | 2 h | `index.html`, `case/*/index.html` | do zrobienia |
-| 06 | `sprint/06-dokumentacja` | kolejne sesje przestają dostawać nieaktualne informacje o repo | 1,5–2 h | `CLAUDE.md` (od linii 35), `README.md`, `DESIGN.md`, `BACKLOG.md`, `.gitignore` | do zrobienia |
+| 01 | `sprint/01-kontrole-ci` | jedna komenda i automat na GitHubie sprawdzają reguły pilnowane dziś ręcznie | 2,5–3 h | `.github/checks/site/**`, `.github/workflows/checks.yml`, `deno.json` | zrobione 14.12 (PR #117) |
+| 02 | `sprint/02-testy-js` | pierwsze testy JS, bez zmian w kodzie strony | 2 h | `.github/checks/js/**` | zrobione 14.12 (PR #117) |
+| 03 | `sprint/03-pages-yml` | wdrożenie, które samo się zatrzyma przy błędzie i nie zgubi plików | 1,5–2 h | `.github/workflows/pages.yml` | zrobione 14.12 (PR #117) |
+| 04 | `sprint/04-css-naprawy` | marmur w hero na telefonie zgodny z projektem, treść widoczna na wydruku, rozmycie menu w starszym Safari | 2 h | `style.css` | commity 1–2 zrobione 14.12 (PR #117), 3 czeka na decyzję autora |
+| 05 | `sprint/05-html-dostepnosc` | czytnik ekranu dostaje te same etykiety na wszystkich stronach | 2 h | `index.html`, `case/*/index.html` | zrobione 14.12 (PR #117) |
+| 06 | `sprint/06-dokumentacja` | kolejne sesje przestają dostawać nieaktualne informacje o repo | 1,5–2 h | `CLAUDE.md` (od linii 35), `README.md`, `DESIGN.md`, `BACKLOG.md`, `.gitignore` | zrobione 14.12 (PR #117) |
 
 ### Zasady wspólne dla każdego zadania
 
@@ -257,6 +257,8 @@ ukryte sekcje i kod dawnej karuzeli zostają, studia przypadku wstrzymane, bez n
 Zadania 01 i 02 dzielą katalog `.github/checks/`: każde pisze tylko w swoim podkatalogu, nic bezpośrednio w katalogu nadrzędnym.
 
 ## 4. Start i etap scalania
+
+> 14.12: zadania na jednej gałęzi `auto/2026-12-14-sprint` (PR #117) zamiast `sprint/NN` + `sprint/integracja`. Ze scalania zrobione: `style.css?v=173`, kontrole dla 05, `pages.yml` czeka na `checks.yml`, statusy. Zostały: zrzuty przed/po (pkt 6) i Stan/Backlog w CLAUDE.md po merge.
 
 Start:
 
