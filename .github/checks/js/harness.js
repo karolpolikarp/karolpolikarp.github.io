@@ -19,7 +19,9 @@ export class FakeElement {
     this._html = html ?? text;
     this.attributes = new Map(Object.entries(attrs));
     this.dataset = { ...dataset };
-    this.style = { removeProperty: (k) => { delete this.style[k]; } };
+    this.style = { removeProperty: (k) => { delete this.style[k]; }, setProperty: (k, v) => { this.style[k] = v; } };
+    this.closestEl = null;
+    this.offsetHeight = 0;
     this.children = [];
     this.parent = null;
     this.focused = false;
@@ -74,7 +76,10 @@ export class FakeElement {
     }
     return null;
   }
-  closest() { return null; }
+  closest() { return this.closestEl; }
+  contains(x) { return x === this || this.children.some((c) => c.contains(x)); }
+  play() { this.playing = true; return Promise.resolve(); }
+  pause() { this.playing = false; }
   querySelector() { return null; }
   querySelectorAll() { return []; }
   getBoundingClientRect() { return { top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 }; }
@@ -97,6 +102,7 @@ function makeEventTarget() {
  * @param {Record<string, FakeElement[]>} [o.elements] selector -> elements (exact selector strings)
  * @param {Record<string, FakeElement>} [o.byId]
  * @param {boolean} [o.reducedMotion]
+ * @param {Record<string, boolean>} [o.media] matchMedia answers by exact query string
  * @param {boolean} [o.withIntersectionObserver]
  * @param {boolean} [o.storageThrows]
  * @param {Record<string,string>} [o.storage]
@@ -134,7 +140,7 @@ export function loadScript(o = {}) {
   };
 
   const matchMedia = (q) => ({
-    matches: /reduce/.test(q) ? !!o.reducedMotion : false,
+    matches: o.media && q in o.media ? o.media[q] : /reduce/.test(q) ? !!o.reducedMotion : false,
     media: q,
     addEventListener() {},
     removeEventListener() {},
