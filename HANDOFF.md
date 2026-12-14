@@ -1,5 +1,18 @@
 # HANDOFF
 
+## Plan sesji 2026-12-14 (5) (/dalej, limit 8)
+
+PR #116 nadal otwarty. „Następny krok” z sesji 4 zależy od merge, decyzji o hero i lokalnego serwera, więc kolejkę uzupełniają brakujące testy w ścieżce krytycznej (kontakt, nawigacja, easter egg).
+
+1. Baza PR #117 na master. Gotowe, gdy: PR #116 scalony i baza zmieniona. **Zaparkowane**: PR #116 otwarty.
+2. Hero na telefonie (04, commit 3). Gotowe, gdy: decyzja Karola i zrzuty. **Zaparkowane**: brak decyzji.
+3. Zrzuty i podgląd wydruku. Gotowe, gdy: zrzuty 375/1440 px. **Zaparkowane**: lokalny serwer zablokowany w trybie uprawnień.
+4. Testy EmailProtection (klik). Gotowe, gdy: pierwsze kliknięcie pokazuje adres i ustawia etykietę w języku strony, drugie otwiera `mailto:`. **Zrobione** (`d4b9e18`).
+5. Testy menu mobilnego. Gotowe, gdy: przycisk przełącza `aria-expanded` i klasy, kliknięcie linku zamyka menu. **Zrobione** (`d4b9e18`).
+6. Testy płynnego przewijania. Gotowe, gdy: link `#x` zapisuje adres, przenosi fokus z tymczasowym `tabindex="-1"` i sprząta po `blur`; `#` i brak celu nic nie robią. **Zrobione** (`d4b9e18`).
+7. Testy easter egga kotów. Gotowe, gdy: jedno okno naraz, Escape zamyka i oddaje fokus, etykiety po angielsku w EN, zły argument nic nie otwiera. **Zrobione** (`d4b9e18`).
+8. Testy NavSpy. Gotowe, gdy: sekcja w środku ekranu dostaje `aria-current`, pozostałe go tracą. **Zrobione** (`d4b9e18`).
+
 ## Plan sesji 2026-12-14 (4) (/dalej, limit 8)
 
 PR #116 nadal otwarty (krok „zmień bazę PR #117” zaparkowany do merge). Źródła: HANDOFF (pytanie 3), `docs/SPRINT.md` §5 „Poza sprintem”, brakujące testy w ścieżce krytycznej, backlog #6.
@@ -38,6 +51,7 @@ Ta sama gałąź `auto/2026-12-14-sprint` (PR #117). PR #116 nadal otwarty, baza
 3. Zadanie 01 (kontrole). Gotowe, gdy: `deno task ci` zielone, 10 kontroli z przypadkami negatywnymi, brak `deno.lock`, workflow Checks. **Zrobione** (`6f154b6`), 22 testy zielone.
 
 ## Co zrobiono
+- Sesja 5: 5 zadań (testy interakcji, 11 testów, mutacja 3 linii w script.js daje 3 czerwone), 3 zaparkowane (merge #116, hero, zrzuty). `deno task ci`: 70/70. Bez zmian w kodzie strony.
 - Sesja 4: 7 zadań z 8 (1 zaparkowane do merge PR #116). `deno task ci`: lint 9 plików, check OK, 59/59. `script.js?v=69`, `style.css?v=173`. Widoczna zmiana tylko jedna: po angielsku „Counsellor” zamiast „Counselor” w zakładce Doświadczenie.
 - Sesja 2: zadania 02, 05, 06. `deno task ci`: lint 8 plików, check OK, 43/43 testów (22 site + 21 js).
 - Znaleziona wada: `ScrollAnimations.init()` (`script.js:312`) tworzy `IntersectionObserver` bez sprawdzenia, więc w przeglądarce bez IO skrypt staje i nie działają e-mail, zakładki, koty. Test w `script_test.js` przypina to zachowanie i padnie po poprawce (wtedy zamienić na zwykły wariant).
@@ -63,3 +77,5 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 
 ## Następny krok
 `/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z style.css?v=174; jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
+
+Uwaga: bez merge PR #116, decyzji o hero albo zgody na serwer kolejna sesja /dalej nie ma już zadań z HANDOFF; zostają tylko kolejne testy (TalksMap, ScrollMotion, CaseVisuals, GablotaVideo, particles.js).
