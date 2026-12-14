@@ -304,6 +304,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ================================================
 const ScrollAnimations = {
     init() {
+        // No IntersectionObserver (very old browsers): show everything at once instead of stopping the script.
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.fade-in-up').forEach(el => el.classList.add('animated'));
+            return;
+        }
+
         // Original reveal elements
         const revealElements = document.querySelectorAll(
             '.skill-card, .education-list li'

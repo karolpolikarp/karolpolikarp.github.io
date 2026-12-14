@@ -15,13 +15,14 @@ for (const [name, opts] of Object.entries(variants)) {
     assert.equal(typeof page.window.cats?.show, "function");
   });
 }
-// Known defect (2026-12-14, HANDOFF.md): ScrollAnimations.init() calls `new IntersectionObserver`
-// without the `'IntersectionObserver' in window` guard the other modules have, so in a browser
-// without it the script stops there and later modules (e-mail, tabs, cats) never start.
-// This test pins the current behaviour; when script.js gets the guard it fails on purpose:
-// then replace it with a plain "loads on an empty page" variant.
-Deno.test("robust (known defect): without IntersectionObserver script.js stops in ScrollAnimations", () => {
-  assert.throws(() => loadScript({ withIntersectionObserver: false }), /IntersectionObserver is not a constructor/);
+Deno.test("robust: script.js loads on an empty page (no IntersectionObserver)", () => {
+  const page = loadScript({ withIntersectionObserver: false });
+  assert.equal(typeof page.window.cats?.show, "function");
+});
+Deno.test("robust: without IntersectionObserver .fade-in-up elements are shown at once", () => {
+  const el = new FakeElement();
+  loadScript({ withIntersectionObserver: false, elements: { ".fade-in-up": [el] } });
+  assert.ok(el.classList.contains("animated"));
 });
 
 Deno.test("robust: load, scroll and two language switches on an empty page", () => {
