@@ -1,0 +1,26 @@
+# Site consistency checks (deno task ci): lint, typecheck, .github/checks/ tests.
+# Informational for now; the deploy is not yet gated on it (sprint merge step).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [master, "sprint/**", "auto/**"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.8.x
+      - run: deno task ci
+      - name: No lockfile left behind
+        run: test ! -e deno.lock
