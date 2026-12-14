@@ -12,10 +12,9 @@
 - PR (draft): zobacz sekcję „PR” niżej.
 - `deno task ci`: lint 5 plików czysty, check OK, 22/22 testów. Zmiana `?v=` w `case/zorza` daje czerwony wynik z nazwą pliku (cofnięte).
 - Niesprawdzone w przeglądarce: blok `@media print` i prefiksy Safari. Uruchomienie lokalnego serwera zostało zablokowane przez tryb uprawnień (tak samo 6.12).
-- Workflow `pages.yml` i `checks.yml` sprawdzi dopiero przebieg na PR (build bez deploy).
 
 ## PR
-Draft PR do gałęzi `claude/seo-po-wdrozeniu` (żeby diff pokazywał tylko sprint, bez zmian z PR #116). Link w raporcie końcowym i w STATUS.md.
+https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `claude/seo-po-wdrozeniu`, żeby diff pokazywał tylko sprint). CI na PR: Checks zielony; Deploy Pages: build zielony (112 plików w paczce, jest `./.well-known/security.txt`, brak ostrzeżenia o Node 20), deploy pominięty.
 
 ## Pytania do Karola
 1. Hero na telefonie w ciemnym motywie (zadanie 04, commit 3). Dziś telefon dostaje desktopową maskę marmuru; poprawka daje spokojniejszą wersję opisaną w CSS (ok. 10% mniej kamienia, w kolumnie tekstu do połowy mniej).
@@ -31,4 +30,4 @@ Draft PR do gałęzi `claude/seo-po-wdrozeniu` (żeby diff pokazywał tylko spri
 3. Po merge sprintu do `master`: `?v=` style.css podbić do 173 na 11 stronach (etap scalania), potem sprawdzić `/` 200, `/.well-known/security.txt` 200, `/CLAUDE.md` 404, `/deno.json` 404.
 
 ## Następny krok
-`/dalej 3 sprint z docs/SPRINT.md na gałęzi auto/2026-12-14-sprint: zadanie 02 (testy JS), 05 (dostępność HTML), 06 (dokumentacja); przed tym sprawdź wynik przebiegów Checks i Deploy Pages (build) na draft PR`
+`/dalej 3 sprint z docs/SPRINT.md na gałęzi auto/2026-12-14-sprint: zadanie 02 (testy JS), 05 (dostępność HTML), 06 (dokumentacja); po merge PR #116 zmień bazę PR #117 na master`
