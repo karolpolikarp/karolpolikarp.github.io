@@ -28,17 +28,23 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Collect site files (tracked files minus repo notes)
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir _site
-          git ls-files \
-            | grep -v -E '(^|/)[^/]+\.md$|^docs/|^\.github/|^deno\.json$|^\.gitignore$' \
-            | while IFS= read -r f; do
+          # NUL-separated, so file names with Polish letters or spaces survive.
+          git ls-files -z \
+            | grep -z -v -E '(^|/)[^/]+\.md$|^docs/|^\.github/|^deno\.(json|jsonc|lock)$|^\.gitignore$' \
+            | while IFS= read -r -d '' f; do
                 mkdir -p "_site/$(dirname "$f")"
                 cp "$f" "_site/$f"
               done
+          # Guards: each line fails the step on its own (no "! test", which bash -e ignores).
           test -f _site/index.html
           test -f _site/CNAME
-          ! test -e _site/CLAUDE.md
+          test -f _site/.well-known/security.txt
+          if [ -e _site/CLAUDE.md ]; then echo "::error::CLAUDE.md would be published"; exit 1; fi
+          if find _site -name '*.md' | grep -q .; then echo "::error::*.md would be published"; exit 1; fi
           echo "Files: $(find _site -type f | wc -l)"
 
       - uses: actions/configure-pages@v5
