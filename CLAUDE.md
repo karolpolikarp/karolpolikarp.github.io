@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-14: przegląd `/powrot`: produkcja działa, PR #116 nadal czeka na merge (#20), sprint z `docs/SPRINT.md` (10.12) nierozpoczęty (#21). Raport: STATUS.md.
 2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
 2026-12-06: PR #115 na produkcji: Pages wdrażane przez GitHub Actions bez notatek repo (#12), data KSP 21.07.2025 (#16), usunięty `MagneticButtons` (#5). PR #108 zamknięty (#4). Raport: STATUS.md.
 2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
@@ -25,6 +26,8 @@ This file provides guidance for AI assistants working on this repository.
 - #17 Prośby do organizatorów/PARP o aktualne bio (radca, Wydział Wdrożeń MC) i link do karolwilczynski.com; w tekstach zawsze „radca w Ministerstwie Cyfryzacji”, nie samo „radca” (myli z radcą prawnym z Kielc)
 - #18 Zorza (kafel na stronie) odpowiada 6–7 s albo wcale (2026-12-06: 1 z 3 prób timeout 15 s; na Pi load 7–8, `intel-feed` lokalnie 6,7 s). Diagnoza: `C:\Users\karol\intel-feed\docs\diagnoza-2026-12-06-opoznienia.md` (blokady pętli Node przez zadania na bazie 1,9 GB na SD, do 47 s; plus obciążenie Pi przez inne sesje). Naprawa w repo intel-feed, nie tutaj
 - #19 Kafle prowadzą do wolnych stron: candor ~5 s, replica (AutoMargiela) ~4 s, upfor.pl ~4 s (2026-12-06). Naprawa w repo projektów
+- #20 Merge PR #116 (poprawki z audytu, bez konfliktów, gotowe od 2026-12-06); decyzja autora
+- #21 Sprint z `docs/SPRINT.md` (2026-12-10): 6 zadań `sprint/01..06` (kontrole CI, testy JS, pages.yml, CSS z hero na telefonie w ciemnym motywie, dostępność HTML, dokumentacja); nierozpoczęty 2026-12-14
 - Reszta w `BACKLOG.md`
 
 ## Znane problemy
