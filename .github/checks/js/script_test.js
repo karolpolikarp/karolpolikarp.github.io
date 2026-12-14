@@ -164,3 +164,70 @@ Deno.test("isolation: a module whose init() throws does not stop the modules aft
   assert.equal(typeof page.mods.TechHighlighter.re, "object", "TechHighlighter.init ran after the failure");
   assert.equal(typeof page.window.cats?.show, "function");
 });
+
+// ---------- SafeStorage ----------
+Deno.test("safe storage: reads and writes, and swallows a throwing localStorage", () => {
+  const ok = loadScript().mods.SafeStorage;
+  ok.set("k", "v");
+  assert.equal(ok.get("k"), "v");
+  const broken = loadScript({ storageThrows: true }).mods.SafeStorage;
+  assert.doesNotThrow(() => broken.set("k", "v"));
+  assert.equal(broken.get("k"), null);
+});
+
+// ---------- ThemeManager ----------
+Deno.test("theme: toggle flips data-theme, aria-pressed and saves the choice", () => {
+  const toggle = new FakeElement({ id: "themeToggle" });
+  const page = loadScript({ byId: { themeToggle: toggle } });
+  assert.equal(toggle.getAttribute("aria-pressed"), "true", "dark on load");
+  toggle.listeners.click[0]();
+  assert.equal(page.html.getAttribute("data-theme"), "light");
+  assert.equal(toggle.getAttribute("aria-pressed"), "false");
+  assert.equal(page.store.get("theme"), "light");
+  toggle.listeners.click[0]();
+  assert.equal(page.html.getAttribute("data-theme"), "dark");
+  assert.equal(page.store.get("theme"), "dark");
+});
+
+// ---------- HeroTabs ----------
+function tabsPage() {
+  const names = ["employment", "education", "skills"];
+  const tabs = names.map((n, i) => {
+    const t = new FakeElement({ dataset: { tab: n } });
+    if (i === 0) t.classList.add("active");
+    return t;
+  });
+  const panels = names.map((n) => new FakeElement({ id: `panel-${n}` }));
+  const byId = Object.fromEntries(panels.map((p) => [p.id, p]));
+  loadScript({ elements: { ".hero-tab": tabs, ".hero-tab-panel": panels }, byId });
+  const key = (tab, k) => tab.listeners.keydown[0]({ key: k, preventDefault() {} });
+  const state = () => tabs.map((t) => t.getAttribute("aria-selected") === "true" ? 1 : 0).join("");
+  return { tabs, panels, key, state };
+}
+Deno.test("hero tabs: roving tabindex on load", () => {
+  const { tabs } = tabsPage();
+  assert.deepEqual(tabs.map((t) => t.getAttribute("tabindex")), ["0", "-1", "-1"]);
+});
+Deno.test("hero tabs: arrows wrap, Home and End jump, panel follows", () => {
+  const { tabs, panels, key, state } = tabsPage();
+  key(tabs[0], "ArrowRight");
+  assert.equal(state(), "010");
+  assert.ok(panels[1].classList.contains("active"));
+  assert.equal(panels[0].classList.contains("active"), false);
+  key(tabs[1], "End");
+  assert.equal(state(), "001");
+  key(tabs[2], "ArrowRight");
+  assert.equal(state(), "100", "wraps to the first");
+  key(tabs[0], "ArrowLeft");
+  assert.equal(state(), "001", "wraps to the last");
+  key(tabs[2], "Home");
+  assert.equal(state(), "100");
+  assert.deepEqual(tabs.map((t) => t.getAttribute("tabindex")), ["0", "-1", "-1"]);
+});
+Deno.test("hero tabs: other keys do nothing, click activates", () => {
+  const { tabs, key, state } = tabsPage();
+  key(tabs[0], "a");
+  assert.equal(state(), "000", "no change before any activation");
+  tabs[2].listeners.click[0]();
+  assert.equal(state(), "001");
+});
