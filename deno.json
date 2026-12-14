@@ -1,4 +1,9 @@
 {
+  "lock": false,
+  "tasks": {
+    "test": "deno test --allow-read .github/checks/",
+    "ci": "deno lint && deno check particle-morph.js particles.js && deno test --allow-read .github/checks/"
+  },
   "lint": {
     "exclude": [
       "projekty/",
@@ -8,7 +13,10 @@
       ".claude/"
     ],
     "rules": {
-      "exclude": ["no-window", "no-window-prefix"]
+      "exclude": [
+        "no-window",
+        "no-window-prefix"
+      ]
     }
   }
 }

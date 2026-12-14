@@ -1,3 +1,8 @@
+// One module failing (an unexpected page, an old browser) must not stop the modules after it.
+const initSafely = (name, module) => {
+    try { module.init(); } catch (err) { console.error(name + '.init failed', err); }
+};
+
 // ================================================
 // SAFE STORAGE — localStorage can throw (private mode, blocked site data,
 // sandboxed frames); a SecurityError must never stop the rest of the script.
@@ -40,7 +45,7 @@ const ThemeManager = {
     }
 };
 
-ThemeManager.init();
+initSafely('ThemeManager', ThemeManager);
 
 // ================================================
 // LANGUAGE TOGGLE (PL/EN)
@@ -69,7 +74,7 @@ const LanguageManager = {
 
         // Employment
         ['#panel-employment li:nth-child(1) .emp-date', '2026–present'],
-        ['#panel-employment li:nth-child(1) .emp-title', 'Counselor, Implementation Division'],
+        ['#panel-employment li:nth-child(1) .emp-title', 'Counsellor, Implementation Division'],
         ['#panel-employment li:nth-child(1) .emp-company', 'Ministry of Digital Affairs'],
         ['#panel-employment li:nth-child(2) .emp-title', 'Chief Specialist, Innovative Public Policies Division'],
         ['#panel-employment li:nth-child(2) .emp-company', 'Ministry of Digital Affairs'],
@@ -96,12 +101,7 @@ const LanguageManager = {
 
         // Skills bento Law/Certificates labels + Prawo chips translate via data-en attributes
 
-        // Projects section
-        ['#projekty .section-title', 'Projects'],
-
-
-        // Contact section
-        ['#kontakt .section-title', 'Contact'],
+        // Section titles (Projekty, Kontakt) translate via data-en on their <h2>
     ],
 
     // Assistive-tech attribute strings (aria-label) the textContent toggle can't reach.
@@ -224,7 +224,7 @@ const LanguageManager = {
     }
 };
 
-LanguageManager.init();
+initSafely('LanguageManager', LanguageManager);
 
 // ================================================
 // PERFORMANCE: Reduced motion detection
@@ -304,6 +304,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ================================================
 const ScrollAnimations = {
     init() {
+        // No IntersectionObserver (very old browsers): show everything at once instead of stopping the script.
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.fade-in-up').forEach(el => el.classList.add('animated'));
+            return;
+        }
+
         // Original reveal elements
         const revealElements = document.querySelectorAll(
             '.skill-card, .education-list li'
@@ -362,7 +368,7 @@ const ScrollAnimations = {
     }
 };
 
-ScrollAnimations.init();
+initSafely('ScrollAnimations', ScrollAnimations);
 
 // ================================================
 // NAVBAR SCROLL EFFECT (throttled with rAF)
@@ -525,7 +531,7 @@ const EmailProtection = {
     }
 };
 
-EmailProtection.init();
+initSafely('EmailProtection', EmailProtection);
 
 // Hero Tabs
 const HeroTabs = {
@@ -571,7 +577,7 @@ const HeroTabs = {
     }
 };
 
-HeroTabs.init();
+initSafely('HeroTabs', HeroTabs);
 
 // ================================================
 // PROJECT SHOWCASE CAROUSEL
@@ -960,7 +966,7 @@ const ProjectShowcase = {
     }
 };
 
-ProjectShowcase.init();
+initSafely('ProjectShowcase', ProjectShowcase);
 
 // ================================================
 // TECH KEYWORD HIGHLIGHTER (carousel + tool copy)
@@ -1015,7 +1021,7 @@ const TechHighlighter = {
     }
 };
 
-TechHighlighter.init();
+initSafely('TechHighlighter', TechHighlighter);
 
 // ==========================================
 // GablotaVideo - a short silent clip plays over a tile's screenshot on hover/focus
@@ -1062,7 +1068,7 @@ const GablotaVideo = {
         });
     }
 };
-GablotaVideo.init();
+initSafely('GablotaVideo', GablotaVideo);
 
 
 // ================================================
@@ -1115,7 +1121,7 @@ const NumberScramble = {
     }
 };
 
-NumberScramble.init();
+initSafely('NumberScramble', NumberScramble);
 
 // ================================================
 // SCROLL PROGRESS — thin gold bar under the nav. CSS drives it with
@@ -1143,7 +1149,7 @@ const ScrollProgress = {
     }
 };
 
-ScrollProgress.init();
+initSafely('ScrollProgress', ScrollProgress);
 
 // ================================================
 // TALKS MAP — #wystapienia: pins drop in once when the map scrolls into view;
@@ -1237,7 +1243,7 @@ const TalksMap = {
     }
 };
 
-TalksMap.init();
+initSafely('TalksMap', TalksMap);
 
 // ================================================
 // NAV SCROLL-SPY — the nav link of the section crossing the middle of the
@@ -1271,7 +1277,7 @@ const NavSpy = {
     }
 };
 
-NavSpy.init();
+initSafely('NavSpy', NavSpy);
 
 // ================================================
 // SCROLL MOTION — see "SCROLL MOTION" in style.css.
@@ -1344,7 +1350,7 @@ const ScrollMotion = {
     }
 };
 
-ScrollMotion.init();
+initSafely('ScrollMotion', ScrollMotion);
 
 // ================================================
 // CASE VISUALS — see "CASE STUDIES — VISUALS" in style.css. Case pages only.
@@ -1476,7 +1482,7 @@ const CaseVisuals = {
     }
 };
 
-CaseVisuals.init();
+initSafely('CaseVisuals', CaseVisuals);
 
 // ================================================
 // PARTICLES — hero and contact scenes (particles.js + particle-morph.js).

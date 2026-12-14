@@ -7,43 +7,77 @@ name: Deploy Pages
 on:
   push:
     branches: [master]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Deploy waits for the consistency checks (deno task ci); a red check stops the deploy.
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect site files (tracked files minus repo notes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir _site
+          # NUL-separated, so file names with Polish letters or spaces survive.
+          git ls-files -z \
+            | grep -z -v -E '(^|/)[^/]+\.md$|^docs/|^\.github/|^deno\.(json|jsonc|lock)$|^\.gitignore$' \
+            | while IFS= read -r -d '' f; do
+                mkdir -p "_site/$(dirname "$f")"
+                cp "$f" "_site/$f"
+              done
+          # Guards: each line fails the step on its own (no "! test", which bash -e ignores).
+          test -f _site/index.html
+          test -f _site/CNAME
+          test -f _site/.well-known/security.txt
+          if [ -e _site/CLAUDE.md ]; then echo "::error::CLAUDE.md would be published"; exit 1; fi
+          if find _site -name '*.md' | grep -q .; then echo "::error::*.md would be published"; exit 1; fi
+          echo "Files: $(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+      - name: Check the packed artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          list=$(tar -tf "$RUNNER_TEMP/artifact.tar")
+          for must in ./index.html ./CNAME ./.well-known/security.txt; do
+            grep -qxF "$must" <<<"$list" || { echo "::error::missing in artifact: $must"; exit 1; }
+          done
+          if grep -E '\.md$|^\./projekty/|^\./analytics|^\./stats\.' <<<"$list"; then
+            echo "::error::repo notes or deferred files in artifact"; exit 1
+          fi
+          echo "Artifact entries: $(grep -cv '/$' <<<"$list")"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Collect site files (tracked files minus repo notes)
-        run: |
-          mkdir _site
-          git ls-files \
-            | grep -v -E '(^|/)[^/]+\.md$|^docs/|^\.github/|^deno\.json$|^\.gitignore$' \
-            | while IFS= read -r f; do
-                mkdir -p "_site/$(dirname "$f")"
-                cp "$f" "_site/$f"
-              done
-          test -f _site/index.html
-          test -f _site/CNAME
-          ! test -e _site/CLAUDE.md
-          echo "Files: $(find _site -type f | wc -l)"
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
