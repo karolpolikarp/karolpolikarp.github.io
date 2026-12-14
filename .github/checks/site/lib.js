@@ -211,3 +211,40 @@ export function homeLinksToCase(html) {
 export function manifestIcons(json) {
   return (JSON.parse(json).icons ?? []).map((i) => i.src);
 }
+
+// ---------- accessibility rules added in sprint task 05 (2026-12-14) ----------
+
+const NOTICE = /nowa karta|nowej karcie|new tab|aria-describedby\s*=/i;
+
+const decodeEntities = (s) =>
+  s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+/**
+ * `target="_blank"` links that do not announce the new tab (aria-describedby, or "nowa karta" /
+ * "nowej karcie" in the label or text). Also checks links inside `data-en-html` markup, which
+ * replaces the Polish markup when the page switches to English.
+ */
+export function newTabLinksWithoutNotice(html) {
+  const text = stripNonMarkup(html);
+  const links = (src) => [...src.matchAll(/<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>[\s\S]*?<\/a>/gi)].map((m) => m[0]);
+  const english = [...text.matchAll(/data-en-html\s*=\s*"([^"]*)"/g)].map((m) => decodeEntities(m[1]));
+  return [...links(text), ...english.flatMap(links)].filter((a) => !NOTICE.test(a)).map((a) => a.slice(0, 100));
+}
+
+/** The Start button label the screen reader hears (WCAG 2.5.3: contains the visible "Start"). */
+export const START_LABEL = { pl: "Start: na górę strony", en: "Start: back to top" };
+
+export function startButtonLabels(html) {
+  return tags(stripNonMarkup(html))
+    .filter((t) => t.name === "button" && (t.attrs.class ?? "").split(/\s+/).includes("start-button"))
+    .map((t) => ({ pl: t.attrs["aria-label"] ?? null, en: t.attrs["data-en-aria"] ?? null }));
+}
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/karolpwilczynski/";
+
+/** LinkedIn profile links that differ from LINKEDIN_URL. */
+export function otherLinkedInUrls(html) {
+  return tags(stripNonMarkup(html))
+    .map((t) => t.attrs.href ?? "")
+    .filter((h) => /linkedin\.com\/in\//i.test(h) && h !== LINKEDIN_URL);
+}

@@ -178,3 +178,34 @@ Deno.test("negative: CRLF and LF give the same parse", () => {
   assert.deepEqual(L.unbalancedTags(crlf), L.unbalancedTags(lf));
   assert.deepEqual(L.cacheBusters(crlf), L.cacheBusters(lf));
 });
+
+// ---------- extra (sprint 05): new-tab notice, Start label, one LinkedIn URL ----------
+Deno.test("repo: every target=_blank link announces the new tab (PL markup and data-en-html)", () => {
+  for (const p of allPages) assert.deepEqual(L.newTabLinksWithoutNotice(read(p)), [], p);
+});
+Deno.test("negative: a new-tab link without notice is seen, also inside data-en-html", () => {
+  const ok = '<a href="https://x.pl" target="_blank" rel="noopener" aria-describedby="nt-desc">x</a>' +
+    '<a href="https://y.pl" target="_blank" rel="noopener" aria-label="Y (nowa karta)">y</a>';
+  assert.deepEqual(L.newTabLinksWithoutNotice(ok), []);
+  assert.equal(L.newTabLinksWithoutNotice('<a href="https://x.pl" target="_blank" rel="noopener">x</a>').length, 1);
+  const en = '<p data-en-html="see &lt;a href=&quot;https://x.pl&quot; target=&quot;_blank&quot;&gt;x&lt;/a&gt;">' + ok + "</p>";
+  assert.equal(L.newTabLinksWithoutNotice(en).length, 1);
+});
+
+Deno.test("repo: Start button carries the same PL/EN label on every page", () => {
+  for (const p of assetPages) {
+    const labels = L.startButtonLabels(read(p));
+    assert.ok(labels.length > 0, `${p}: no .start-button`);
+    for (const l of labels) assert.deepEqual(l, L.START_LABEL, p);
+  }
+});
+Deno.test("negative: an old Start label is seen", () => {
+  assert.deepEqual(L.startButtonLabels('<button class="start-button" aria-label="Na górę strony">Start</button>'), [{ pl: "Na górę strony", en: null }]);
+});
+
+Deno.test("repo: one LinkedIn profile URL on every page", () => {
+  for (const p of allPages) assert.deepEqual(L.otherLinkedInUrls(read(p)), [], p);
+});
+Deno.test("negative: an old LinkedIn URL is seen", () => {
+  assert.deepEqual(L.otherLinkedInUrls(`<a href="https://linkedin.com/in/karolpwilczynski">x</a><a href="${L.LINKEDIN_URL}">y</a>`), ["https://linkedin.com/in/karolpwilczynski"]);
+});
