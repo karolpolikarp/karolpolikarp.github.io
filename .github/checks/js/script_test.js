@@ -1,0 +1,155 @@
+// Tests for script.js logic in a fake browser (harness.js). Run: deno task test
+import assert from "node:assert/strict";
+import { FakeElement, loadScript } from "./harness.js";
+
+// ---------- robustness: a page without any of the elements must not throw ----------
+const variants = {
+  "default": {},
+  "reduced motion": { reducedMotion: true },
+  "localStorage throws": { storageThrows: true },
+};
+for (const [name, opts] of Object.entries(variants)) {
+  Deno.test(`robust: script.js loads on an empty page (${name})`, () => {
+    const page = loadScript(opts);
+    assert.equal(typeof page.mods.LanguageManager.setLanguage, "function");
+    assert.equal(typeof page.window.cats?.show, "function");
+  });
+}
+// Known defect (2026-12-14, HANDOFF.md): ScrollAnimations.init() calls `new IntersectionObserver`
+// without the `'IntersectionObserver' in window` guard the other modules have, so in a browser
+// without it the script stops there and later modules (e-mail, tabs, cats) never start.
+// This test pins the current behaviour; when script.js gets the guard it fails on purpose:
+// then replace it with a plain "loads on an empty page" variant.
+Deno.test("robust (known defect): without IntersectionObserver script.js stops in ScrollAnimations", () => {
+  assert.throws(() => loadScript({ withIntersectionObserver: false }), /IntersectionObserver is not a constructor/);
+});
+
+Deno.test("robust: load, scroll and two language switches on an empty page", () => {
+  const page = loadScript();
+  page.window.fire("load");
+  page.window.fire("scroll");
+  page.mods.LanguageManager.setLanguage("en", true);
+  page.mods.LanguageManager.setLanguage("pl", true);
+  assert.equal(page.html.lang, "pl");
+  assert.equal(page.store.get("lang"), "pl");
+});
+
+// ---------- Konami code ----------
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+function konamiPage(source) {
+  const page = loadScript(source ? { source } : {});
+  let shown = 0;
+  page.mods.cats.show = () => { shown++; };
+  return { page, shown: () => shown };
+}
+Deno.test("konami: the exact sequence opens the cats", () => {
+  const { page, shown } = konamiPage();
+  KONAMI.forEach((k) => page.key(k));
+  assert.equal(shown(), 1);
+});
+Deno.test("konami: three Ups at the start still work", () => {
+  const { page, shown } = konamiPage();
+  ["ArrowUp", ...KONAMI].forEach((k) => page.key(k));
+  assert.equal(shown(), 1);
+});
+Deno.test("konami: incomplete sequence does nothing", () => {
+  const { page, shown } = konamiPage();
+  KONAMI.slice(0, -1).forEach((k) => page.key(k));
+  page.key("x");
+  assert.equal(shown(), 0);
+});
+Deno.test("konami: capital B A (Caps Lock) still works", () => {
+  const { page, shown } = konamiPage();
+  [...KONAMI.slice(0, 8), "B", "A"].forEach((k) => page.key(k));
+  assert.equal(shown(), 1);
+});
+Deno.test("konami: typed twice in a row opens twice", () => {
+  const { page, shown } = konamiPage();
+  [...KONAMI, ...KONAMI].forEach((k) => page.key(k));
+  assert.equal(shown(), 2);
+});
+
+// ---------- TechHighlighter regex ----------
+Deno.test("tech highlighter: whole terms only", () => {
+  const { TechHighlighter } = loadScript().mods;
+  const hits = (s) => [...s.matchAll(TechHighlighter.re)].map((m) => m[0]);
+  assert.deepEqual(hits("Claude Code i Python w Next.js"), ["Claude Code", "Python", "Next.js"]);
+  assert.deepEqual(hits("model GPT-4o-mini"), []);
+  assert.deepEqual(hits("Claude’a"), []);
+  assert.deepEqual(hits("Stream Decka, nie Stream Deck"), ["Stream Decka", "Stream Deck"]);
+});
+
+// ---------- EmailProtection.decode ----------
+Deno.test("email protection: decodes to an address on the site domain", () => {
+  const email = loadScript().mods.EmailProtection.decode();
+  assert.match(email, /^[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}$/);
+  assert.ok(email.endsWith("@karolwilczynski.com"));
+});
+
+// ---------- NumberScramble.play ----------
+Deno.test("number scramble: keeps length and separators, cleans up after the last frame", () => {
+  const page = loadScript();
+  const el = new FakeElement({ text: "1 234,5%" });
+  page.mods.NumberScramble.play(el);
+  assert.ok(el.classList.contains("is-rolling"));
+  page.runFrames(50, 3);
+  const roll = el.dataset.roll;
+  assert.equal(Array.from(roll).length, Array.from("1 234,5%").length);
+  assert.equal(roll[1], " ");
+  assert.equal(roll[5], ",");
+  assert.equal(roll[7], "%");
+  page.runFrames(100);
+  assert.equal(el.classList.contains("is-rolling"), false);
+  assert.equal("roll" in el.dataset, false);
+  assert.equal(el.textContent, "1 234,5%");
+});
+
+// ---------- LanguageManager ----------
+function langPage({ revealed = false } = {}) {
+  const text = new FakeElement({ text: "Cześć", attrs: { "data-en": "Hello" } });
+  const rich = new FakeElement({ html: "<b>Projekty</b>", attrs: { "data-en-html": "<b>Projects</b>" } });
+  const aria = new FakeElement({ attrs: { "aria-label": "Zamknij", "data-en-aria": "Close" } });
+  const emailLink = new FakeElement({ id: "emailLink", attrs: { "aria-label": "E-mail: pokaż adres" } });
+  const emailDisplay = new FakeElement({ id: "emailDisplay", text: "[kliknij]" });
+  const page = loadScript({
+    elements: {
+      "[data-en], [data-en-html]": [text, rich],
+      "[data-en-aria]": [aria],
+      "#emailLink": [emailLink],
+    },
+    byId: { emailLink, emailDisplay },
+  });
+  if (revealed) {
+    emailLink.dataset.revealed = "true";
+    emailDisplay.textContent = "adres@example.org";
+  }
+  return { page, text, rich, aria, emailLink, emailDisplay };
+}
+Deno.test("language: PL -> EN -> PL restores text, markup and aria-label", () => {
+  const { page, text, rich, aria, emailDisplay } = langPage();
+  const L = page.mods.LanguageManager;
+  L.setLanguage("en", false);
+  assert.equal(text.textContent, "Hello");
+  assert.equal(rich.innerHTML, "<b>Projects</b>");
+  assert.equal(aria.getAttribute("aria-label"), "Close");
+  assert.equal(emailDisplay.textContent, "[click]");
+  assert.equal(page.html.lang, "en");
+  L.setLanguage("pl", false);
+  assert.equal(text.textContent, "Cześć");
+  assert.equal(rich.innerHTML, "<b>Projekty</b>");
+  assert.equal(aria.getAttribute("aria-label"), "Zamknij");
+  assert.equal(emailDisplay.textContent, "[kliknij]");
+});
+Deno.test("language: a revealed e-mail keeps its address in the label and display", () => {
+  const { page, emailLink, emailDisplay } = langPage({ revealed: true });
+  page.mods.LanguageManager.setLanguage("en", false);
+  assert.equal(emailLink.getAttribute("aria-label"), "Email: adres@example.org");
+  assert.equal(emailDisplay.textContent, "adres@example.org");
+  page.mods.LanguageManager.setLanguage("pl", false);
+  assert.equal(emailLink.getAttribute("aria-label"), "E-mail: adres@example.org");
+});
+Deno.test("language: saved 'en' is applied on load", () => {
+  const page = loadScript({ storage: { lang: "en" } });
+  assert.equal(page.mods.LanguageManager.currentLang, "en");
+  assert.equal(page.html.lang, "en");
+});

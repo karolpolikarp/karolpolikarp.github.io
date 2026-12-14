@@ -1,0 +1,187 @@
+// Loads script.js into a fake browser (no real DOM) for the JS tests.
+// Not a test file itself (name does not match *_test.js).
+//
+// The fake DOM is deliberately tiny: document.querySelectorAll(sel) returns only what a test
+// registered under that exact selector string, everything else is empty / null. That is enough
+// to run every module's init() the way a page without those elements would, and to drive a few
+// modules (LanguageManager, Konami, NumberScramble) with hand-made elements.
+
+const ROOT = new URL("../../../", import.meta.url);
+export const readRepo = (path) => Deno.readTextFileSync(new URL(path, ROOT)).replace(/\r\n/g, "\n");
+
+/** Modules exposed to tests (top-level consts of script.js). */
+const EXPORTS = ["SafeStorage", "ThemeManager", "LanguageManager", "EmailProtection", "TechHighlighter", "NumberScramble", "cats"];
+
+export class FakeElement {
+  constructor({ id = "", text = "", html, attrs = {}, dataset = {} } = {}) {
+    this.id = id;
+    this._text = text;
+    this._html = html ?? text;
+    this.attributes = new Map(Object.entries(attrs));
+    this.dataset = { ...dataset };
+    this.style = {};
+    this.isConnected = true;
+    this.listeners = {};
+    const classes = new Set();
+    this.classList = {
+      add: (...c) => c.forEach((x) => classes.add(x)),
+      remove: (...c) => c.forEach((x) => classes.delete(x)),
+      contains: (c) => classes.has(c),
+      toggle: (c, force) => {
+        const on = force ?? !classes.has(c);
+        on ? classes.add(c) : classes.delete(c);
+        return on;
+      },
+    };
+  }
+  get textContent() { return this._text; }
+  set textContent(v) { this._text = String(v); this._html = String(v); }
+  get innerHTML() { return this._html; }
+  set innerHTML(v) { this._html = String(v); this._text = String(v).replace(/<[^>]*>/g, ""); }
+  getAttribute(n) { return this.attributes.has(n) ? this.attributes.get(n) : null; }
+  setAttribute(n, v) { this.attributes.set(n, String(v)); }
+  hasAttribute(n) { return this.attributes.has(n); }
+  removeAttribute(n) { this.attributes.delete(n); }
+  addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); }
+  removeEventListener() {}
+  appendChild(c) { return c; }
+  append() {}
+  remove() { this.isConnected = false; }
+  focus() {}
+  closest() { return null; }
+  querySelector() { return null; }
+  querySelectorAll() { return []; }
+  getBoundingClientRect() { return { top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 }; }
+}
+
+function makeEventTarget() {
+  const listeners = {};
+  return {
+    listeners,
+    addEventListener(type, fn) { (listeners[type] ??= []).push(fn); },
+    removeEventListener(type, fn) { listeners[type] = (listeners[type] ?? []).filter((f) => f !== fn); },
+    dispatchEvent(evt) { for (const fn of [...(listeners[evt.type] ?? [])]) fn(evt); return true; },
+    fire(type, evt = {}) { for (const fn of [...(listeners[type] ?? [])]) fn({ type, preventDefault() {}, ...evt }); },
+  };
+}
+
+/**
+ * Run script.js once in a fresh fake browser.
+ * @param {object} [o]
+ * @param {Record<string, FakeElement[]>} [o.elements] selector -> elements (exact selector strings)
+ * @param {Record<string, FakeElement>} [o.byId]
+ * @param {boolean} [o.reducedMotion]
+ * @param {boolean} [o.withIntersectionObserver]
+ * @param {boolean} [o.storageThrows]
+ * @param {Record<string,string>} [o.storage]
+ * @param {string} [o.source] script text (default: script.js from the repo)
+ */
+export function loadScript(o = {}) {
+  const elements = o.elements ?? {};
+  const byId = o.byId ?? {};
+  const docTarget = makeEventTarget();
+  const winTarget = makeEventTarget();
+  const rafQueue = [];
+  const store = new Map(Object.entries(o.storage ?? {}));
+  let now = 0;
+
+  const html = new FakeElement({ attrs: { "data-theme": "dark", lang: "pl" } });
+  Object.defineProperty(html, "lang", {
+    get: () => html.getAttribute("lang"),
+    set: (v) => html.setAttribute("lang", v),
+  });
+
+  const document = {
+    ...docTarget,
+    documentElement: html,
+    body: new FakeElement(),
+    hidden: false,
+    activeElement: null,
+    fonts: { ready: Promise.resolve(), addEventListener() {} },
+    getElementById: (id) => byId[id] ?? null,
+    querySelector: (sel) => (elements[sel] ?? [])[0] ?? null,
+    querySelectorAll: (sel) => elements[sel] ?? [],
+    createElement: () => new FakeElement(),
+    createTextNode: (t) => ({ nodeValue: t }),
+    createDocumentFragment: () => new FakeElement(),
+    createTreeWalker: () => ({ nextNode: () => null }),
+  };
+
+  const matchMedia = (q) => ({
+    matches: /reduce/.test(q) ? !!o.reducedMotion : false,
+    media: q,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+  });
+
+  class FakeIO {
+    constructor(cb) { this.cb = cb; FakeIO.instances.push(this); }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  FakeIO.instances = [];
+
+  const window = {
+    ...winTarget,
+    matchMedia,
+    innerWidth: 1280,
+    innerHeight: 800,
+    scrollY: 0,
+    pageYOffset: 0,
+    location: { search: "", pathname: "/", hash: "", href: "https://karolwilczynski.com/" },
+    history: { pushState() {} },
+  };
+  if (o.withIntersectionObserver !== false) window.IntersectionObserver = FakeIO;
+
+  const localStorage = o.storageThrows
+    ? { getItem() { throw new Error("SecurityError"); }, setItem() { throw new Error("SecurityError"); } }
+    : { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) };
+
+  const globals = {
+    window,
+    document,
+    localStorage,
+    IntersectionObserver: o.withIntersectionObserver === false ? undefined : FakeIO,
+    ResizeObserver: class { observe() {} disconnect() {} },
+    CSS: { supports: () => false },
+    setInterval: () => 0,
+    clearInterval: () => {},
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    requestAnimationFrame: (fn) => rafQueue.push(fn),
+    cancelAnimationFrame: () => {},
+    performance: { now: () => now },
+    history: window.history,
+    location: window.location,
+    NodeFilter: { SHOW_TEXT: 4 },
+    CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
+    console: { log() {}, warn() {}, error() {} },
+  };
+
+  const source = o.source ?? readRepo("script.js");
+  const names = Object.keys(globals);
+  const body = `${source}\n;return { ${EXPORTS.map((n) => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(", ")} };`;
+  const mods = new Function(...names, body)(...names.map((n) => globals[n]));
+
+  return {
+    mods,
+    document,
+    window,
+    html,
+    store,
+    io: FakeIO,
+    /** advance fake time and run queued animation frames until none are left (or limit) */
+    runFrames(stepMs = 50, limit = 200) {
+      let n = 0;
+      while (rafQueue.length && n++ < limit) {
+        now += stepMs;
+        const fn = rafQueue.shift();
+        fn(now);
+      }
+      return n;
+    },
+    key(k) { docTarget.fire("keydown", { key: k }); },
+  };
+}
