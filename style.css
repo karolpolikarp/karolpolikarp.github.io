@@ -260,6 +260,7 @@
 @media (max-width: 768px) {
     [data-theme="dark"] .nav-links {
         background: rgba(18, 16, 13, 0.98);
+        -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
     }
 }
@@ -389,6 +390,7 @@ section {
     right: 0;
     z-index: 100;
     background: rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--color-border);
 }
@@ -1349,6 +1351,7 @@ section {
     padding: var(--space-md);
     border-radius: var(--radius-lg);
     background: rgba(0, 77, 43, 0.04);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(0, 77, 43, 0.08);
     position: relative;
@@ -2271,6 +2274,7 @@ section {
         left: 0;
         right: 0;
         background: rgba(253, 252, 250, 0.98);
+        -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
         flex-direction: column;
         padding: var(--space-lg);
@@ -2396,6 +2400,7 @@ section {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     z-index: 9999;
     display: flex;
