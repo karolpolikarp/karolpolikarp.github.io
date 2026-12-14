@@ -19,7 +19,12 @@ export class FakeElement {
     this._html = html ?? text;
     this.attributes = new Map(Object.entries(attrs));
     this.dataset = { ...dataset };
-    this.style = {};
+    this.style = { removeProperty: (k) => { delete this.style[k]; } };
+    this.children = [];
+    this.parent = null;
+    this.focused = false;
+    this.scrolledInto = null;
+    this.matchesFocusable = false;
     this.isConnected = true;
     this.listeners = {};
     const classes = new Set();
@@ -44,10 +49,31 @@ export class FakeElement {
   removeAttribute(n) { this.attributes.delete(n); }
   addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); }
   removeEventListener() {}
-  appendChild(c) { return c; }
-  append() {}
-  remove() { this.isConnected = false; }
-  focus() {}
+  appendChild(c) {
+    if (c instanceof FakeElement) { c.parent = this; c.isConnected = true; this.children.push(c); }
+    return c;
+  }
+  append(...cs) { cs.forEach((c) => this.appendChild(c)); }
+  remove() {
+    this.isConnected = false;
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+  }
+  focus() { this.focused = true; FakeElement.lastFocused = this; }
+  blur() { this.focused = false; for (const fn of this.listeners.blur ?? []) fn({ type: "blur" }); this.listeners.blur = []; }
+  get className() { return this.getAttribute("class") ?? ""; }
+  set className(v) { this.setAttribute("class", v); String(v).split(/\s+/).filter(Boolean).forEach((c) => this.classList.add(c)); }
+  matches() { return this.matchesFocusable; }
+  scrollIntoView(opts) { this.scrolledInto = opts; }
+  /** depth-first search of attached children by a single ".class" selector */
+  find(sel) {
+    const cls = sel.startsWith(".") ? sel.slice(1) : null;
+    for (const c of this.children) {
+      if (cls && c.classList.contains(cls)) return c;
+      const deeper = c.find(sel);
+      if (deeper) return deeper;
+    }
+    return null;
+  }
   closest() { return null; }
   querySelector() { return null; }
   querySelectorAll() { return []; }
@@ -99,7 +125,7 @@ export function loadScript(o = {}) {
     activeElement: null,
     fonts: { ready: Promise.resolve(), addEventListener() {} },
     getElementById: (id) => byId[id] ?? null,
-    querySelector: (sel) => (elements[sel] ?? [])[0] ?? null,
+    querySelector: (sel) => (elements[sel] ?? [])[0] ?? document.body.find(sel),
     querySelectorAll: (sel) => elements[sel] ?? [],
     createElement: () => new FakeElement(),
     createTextNode: (t) => ({ nodeValue: t }),
@@ -116,7 +142,7 @@ export function loadScript(o = {}) {
   });
 
   class FakeIO {
-    constructor(cb) { this.cb = cb; FakeIO.instances.push(this); }
+    constructor(cb, options) { this.cb = cb; this.options = options; FakeIO.instances.push(this); }
     observe() {}
     unobserve() {}
     disconnect() {}
@@ -131,7 +157,7 @@ export function loadScript(o = {}) {
     scrollY: 0,
     pageYOffset: 0,
     location: { search: "", pathname: "/", hash: "", href: "https://karolwilczynski.com/" },
-    history: { pushState() {} },
+    history: { pushes: [], pushState(_s, _t, url) { this.pushes.push(url); } },
   };
   if (o.withIntersectionObserver !== false) window.IntersectionObserver = FakeIO;
 
