@@ -1,5 +1,18 @@
 # HANDOFF
 
+## Plan sesji 2026-12-14 (6) (/dalej, limit 8)
+
+PR #116 nadal otwarty. Kolejka: zaparkowane kroki z „Następny krok” i testy pozostałych modułów wymienione w handoffie sesji 5.
+
+1. Baza PR #117 na master. **Zaparkowane**: PR #116 otwarty.
+2. Hero na telefonie (04, commit 3). **Zaparkowane**: brak decyzji Karola.
+3. Zrzuty i podgląd wydruku. **Zaparkowane**: lokalny serwer zablokowany.
+4. Testy TalksMap. Gotowe, gdy: hover myszą i tap zaznaczają miasto, tap w inne miejsce czyści, pinezki wjeżdżają raz, szeroki ekran przycina mapę i zmienia rok. **Zrobione** (`c0fa60c`).
+5. Testy GablotaVideo. Gotowe, gdy: klip ładuje się przy pierwszym najechaniu, tylko z myszą i bez reduced motion, zatrzymuje się po zjechaniu. **Zrobione** (`c0fa60c`).
+6. Testy ScrollMotion. Gotowe, gdy: kafle dostają `is-in` z krokiem 70 ms w kolejności dokumentu (maks. 6 kroków), karty decyzji układają się w stos tylko na szerokim ekranie, gdy mieszczą się pod menu. **Zrobione** (`f5f7711`).
+7. Testy CaseVisuals. Gotowe, gdy: wykres i diagram dostają `is-armed`/`is-visible`, klip ładuje się i gra tylko na ekranie, przycisk pauzy działa. **Zrobione** (`f5f7711`).
+8. Testy `particles.js`. **Zaparkowane**: moduł nic nie eksportuje (uruchamia sceny przy imporcie), a czysta funkcja `freeSpot()` jest wewnętrzna; test wymagałby zmiany `particles.js` (eksport) i podbicia `?v=` importu w `script.js`. Mała wartość: od 25.10 hero rysuje sam pył (`count: 0`), znak jest w kontakcie. Silnik `particle-morph.js` ma już testy.
+
 ## Plan sesji 2026-12-14 (5) (/dalej, limit 8)
 
 PR #116 nadal otwarty. „Następny krok” z sesji 4 zależy od merge, decyzji o hero i lokalnego serwera, więc kolejkę uzupełniają brakujące testy w ścieżce krytycznej (kontakt, nawigacja, easter egg).
@@ -51,6 +64,7 @@ Ta sama gałąź `auto/2026-12-14-sprint` (PR #117). PR #116 nadal otwarty, baza
 3. Zadanie 01 (kontrole). Gotowe, gdy: `deno task ci` zielone, 10 kontroli z przypadkami negatywnymi, brak `deno.lock`, workflow Checks. **Zrobione** (`6f154b6`), 22 testy zielone.
 
 ## Co zrobiono
+- Sesja 6: 4 zadania (testy TalksMap, GablotaVideo, ScrollMotion, CaseVisuals: 15 testów), 4 zaparkowane (merge #116, hero, zrzuty, particles.js). `deno task ci`: 85/85. Bez zmian w kodzie strony. Każdy moduł `script.js` ma teraz testy.
 - Sesja 5: 5 zadań (testy interakcji, 11 testów, mutacja 3 linii w script.js daje 3 czerwone), 3 zaparkowane (merge #116, hero, zrzuty). `deno task ci`: 70/70. Bez zmian w kodzie strony.
 - Sesja 4: 7 zadań z 8 (1 zaparkowane do merge PR #116). `deno task ci`: lint 9 plików, check OK, 59/59. `script.js?v=69`, `style.css?v=173`. Widoczna zmiana tylko jedna: po angielsku „Counsellor” zamiast „Counselor” w zakładce Doświadczenie.
 - Sesja 2: zadania 02, 05, 06. `deno task ci`: lint 8 plików, check OK, 43/43 testów (22 site + 21 js).
@@ -78,4 +92,4 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 ## Następny krok
 `/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z style.css?v=174; jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
 
-Uwaga: bez merge PR #116, decyzji o hero albo zgody na serwer kolejna sesja /dalej nie ma już zadań z HANDOFF; zostają tylko kolejne testy (TalksMap, ScrollMotion, CaseVisuals, GablotaVideo, particles.js).
+Uwaga: źródła zadań są wyczerpane. Bez merge PR #116, decyzji o hero albo zgody na lokalny serwer kolejna sesja /dalej nie ma pracy w tym repo.
