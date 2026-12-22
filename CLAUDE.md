@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-14: przegląd `/powrot`: produkcja działa, PR #116 nadal czeka na merge (#20), sprint z `docs/SPRINT.md` (10.12) nierozpoczęty (#21). Raport: STATUS.md.
 2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
 2026-12-06: PR #115 na produkcji: Pages wdrażane przez GitHub Actions bez notatek repo (#12), data KSP 21.07.2025 (#16), usunięty `MagneticButtons` (#5). PR #108 zamknięty (#4). Raport: STATUS.md.
 2026-11-29: SEO na produkcji (PR #114). Cloudflare przestawione (#11). Linki zwrotne w 6 repo projektów: lokalne commity bez pusha (#13). Handoff: `docs/handoff-2026-11-29.md`.
@@ -25,6 +26,8 @@ This file provides guidance for AI assistants working on this repository.
 - #17 Prośby do organizatorów/PARP o aktualne bio (radca, Wydział Wdrożeń MC) i link do karolwilczynski.com; w tekstach zawsze „radca w Ministerstwie Cyfryzacji”, nie samo „radca” (myli z radcą prawnym z Kielc)
 - #18 Zorza (kafel na stronie) odpowiada 6–7 s albo wcale (2026-12-06: 1 z 3 prób timeout 15 s; na Pi load 7–8, `intel-feed` lokalnie 6,7 s). Diagnoza: `C:\Users\karol\intel-feed\docs\diagnoza-2026-12-06-opoznienia.md` (blokady pętli Node przez zadania na bazie 1,9 GB na SD, do 47 s; plus obciążenie Pi przez inne sesje). Naprawa w repo intel-feed, nie tutaj
 - #19 Kafle prowadzą do wolnych stron: candor ~5 s, replica (AutoMargiela) ~4 s, upfor.pl ~4 s (2026-12-06). Naprawa w repo projektów
+- #20 Merge PR #116 (poprawki z audytu, bez konfliktów, gotowe od 2026-12-06); decyzja autora
+- #21 Sprint z `docs/SPRINT.md` (2026-12-10): 6 zadań `sprint/01..06` (kontrole CI, testy JS, pages.yml, CSS z hero na telefonie w ciemnym motywie, dostępność HTML, dokumentacja); nierozpoczęty 2026-12-14
 - Reszta w `BACKLOG.md`
 
 ## Znane problemy
@@ -66,9 +69,9 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 
 ```
 /
-├── index.html      # Main HTML (~1600 lines) - All page content and structure
-├── style.css       # Styles (~4350 lines) - Complete design system (home + case studies)
-├── script.js       # JavaScript (~1160 lines) - Interactive functionality
+├── index.html      # Main HTML (~1400 lines) - All page content and structure
+├── style.css       # Styles (~6800 lines) - Complete design system (home + case studies)
+├── script.js       # JavaScript (~1500 lines) - Interactive functionality
 ├── particle-morph.js # Particle morphing engine (ES module, // @ts-check, ~780 lines) - see "Animations"
 ├── particles.js    # The hero + contact particle scenes (ES module, ~440 lines, loaded after page load)
 ├── 404.html        # Custom 404 page (Polish, self-contained styles)
@@ -79,13 +82,19 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── manifest.webmanifest # Web app manifest (name, description, icons, theme colour)
 ├── .well-known/
 │   └── security.txt # Security contact
-├── deno.json       # `deno lint` config only (excludes untracked dirs, allows `window`) - no build
+├── deno.json       # `deno lint` config + tasks `test` / `ci` (no lockfile) - no build
+├── .github/
+│   ├── workflows/pages.yml  # Deploy (build job on PRs too, deploy job on master)
+│   ├── workflows/checks.yml # `deno task ci` on every PR and push
+│   └── checks/      # Deno tests: site/ (consistency of the HTML, dates, ?v=), js/ (script.js, particle-morph.js)
+├── docs/           # Plans and handoffs (not published)
 ├── README.md       # Project documentation for humans
 ├── CLAUDE.md       # This file - AI assistant guidance
 ├── DESIGN.md       # Visual system and section rules (Gablota, tokens, what not to do)
 ├── BACKLOG.md      # Deferred tasks (incl. everything for the untracked `projekty/` sub-page)
 └── assets/
-    └── images/     # Project screenshots (WebP), profile photo, OG card, easter egg images
+    ├── images/     # Project screenshots (WebP), profile photo, OG card, easter egg images
+    └── videos/     # Short hover clips for Gablota tiles (GablotaVideo)
 ```
 
 Favicons and app icons (`favicon.*`, `apple-touch-icon.png`, `icon-192/512.png`), `CNAME` and `.nojekyll` also
@@ -97,7 +106,8 @@ live in the root. Untracked local files (`projekty/`, `analytics/`, `analytics.j
 ### index.html
 - Complete page structure with semantic HTML5
 - Sections: nav, hero (Experience / Education / Skills tabs), projects (`#projekty`: the „Gablota” band
-  `section.gablota#studia` with one tile per project, then the Data Science bento), contact (`#kontakt`, motto + tiles), footer
+  `section.gablota#studia` with one tile per project, then the Data Science bento), talks (`#wystapienia`, map + list),
+  contact (`#kontakt`, motto + tiles), footer. Nav order: Projekty, Wystąpienia publiczne, Kontakt
 - Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`; `#blog` (teasers for
   articles that do not exist yet) also sits inside `<template id="tpl-blog">` so search engines do not index it. Their markup, CSS and
   JS are kept on purpose so they can be switched back on later - do not delete them as "dead code"
@@ -139,11 +149,18 @@ Contains modular components (in order):
 15. **NumberScramble** - Numbers marked `<span class="scramble-num">` in the HTML (PL and `data-en-html`) roll
     through `§¶{}<>/01#` when scrolled into view (painted over the real number from a CSS `::after`)
 16. **ScrollProgress** - JS fallback for the gold scroll-progress bar under the nav
-17. **Particles loader** - `import('/particles.js')` after the `load` event, only on pages with a particle canvas
+17. **GablotaVideo** - A short silent clip plays over a tile's screenshot on hover/focus (desktop pointer only, never under reduced motion, loaded on first hover)
+18. **TalksMap** - `#wystapienia`: pins drop in once on scroll; hovering an event lights its city pin and the other way round
+19. **NavSpy** - The nav link of the section crossing the middle of the viewport gets `aria-current="true"` (home page only)
+20. **ScrollMotion** - Staggered tile reveal (Gablota, Data Science) and stacked sticky „Kluczowe decyzje” cards on case pages
+21. **CaseVisuals** - Case pages only: charts grow/draw once on screen, a gold dot runs along diagram edges, clips play only while visible
+22. **Particles loader** - `import('/particles.js')` after the `load` event, only on pages with a particle canvas
 
 ## Animations („Od paragrafu do parametru”)
 
 Decorative layer added on top of the existing design (nothing else in the layout changes):
+- **Current state (decision of 2026-10-25, see the next point): the hero shows only drifting dust; the `§ { }` sign is
+  drawn in the contact section.** The description below is how the hero scene works when it draws the sign.
 - **Hero particles** (`#heroParticles` inside `.hero-bg-decoration`): dust gathers into `§`, then `{ § }`,
   then settles as `§` on the left and `{ }` on the right (serif = law, mono = code). `freeSpot()` in `particles.js`
   searches the measured layout (text lines, photo, buttons, the whole timeline column) for the biggest empty spot:
@@ -157,8 +174,7 @@ Decorative layer added on top of the existing design (nothing else in the layout
   (`.hero-bg-decoration::before { content: none }`), and a small `.contact-finale` with `#finaleParticles` stands on
   its own between „Kontakt” and the motto (the author did not want it behind the motto; max 620px wide).
 - **Contact motto** (`.contact-motto`): „Od paragrafu do parametru.” (`data-en-html`: one serif, „paragrafu” in
-  the colour of `§`, „parametru” in the colour of `{ }`). The contact particle finale was removed (2026-10: too much
-  on top of the marble, and a repeat of the hero); `particles.js` still has `finaleScene()` and starts it only
+  the colour of `§`, „parametru” in the colour of `{ }`). The finale scene (`finaleScene()` in `particles.js`) starts only
   if a `#finaleParticles` canvas exists.
 - **Number scramble**, **scroll progress bar**, **hero-tab timeline drawing** (CSS on
   `.hero-tab-panel.active`), **scroll-driven reveal** (`animation-timeline: view()` inside `@supports`).
@@ -193,7 +209,7 @@ Decorative layer added on top of the existing design (nothing else in the layout
 - **Changing `style.css` or `script.js` requires bumping its `?v=` in `index.html` AND in every
   `case/*/index.html`, all to one shared value** (the case pages load the same files by absolute path, so a
   page left on the old value serves a stale stylesheet/script from cache). Check before committing - each file
-  must show exactly one value across all five pages:
+  must show exactly one value across all 11 pages (`deno task test` checks it):
   ```bash
   grep -n 'style.css?v=\|script.js?v=' index.html case/*/index.html
   ```
@@ -217,6 +233,7 @@ Decorative layer added on top of the existing design (nothing else in the layout
 
 ### JavaScript
 - Vanilla ES6+ only - no frameworks or libraries
+- Start a module with `initSafely('Name', Name)` (top of `script.js`), not a bare `Name.init()`: one failing module must not stop the rest. A module that needs `IntersectionObserver` checks `'IntersectionObserver' in window` first
 - Module pattern with object literals (e.g., `const ThemeManager = { ... }`); exception: the particle engine
   (`particle-morph.js`) is an ES module with a class, because one page runs several instances
 - Use `addEventListener` for event binding
@@ -285,11 +302,12 @@ Before committing changes, verify:
 - [ ] Layout works at 375px, 768px, and 1440px widths
 - [ ] Dark mode displays correctly
 
-## Deployment
+## Deploy
 
-- **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.json`, `.gitignore`; a new site file needs no config, a new notes file must match that filter. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
+- **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.(json|jsonc|lock)`, `.gitignore`, and checks the packed artifact (`.well-known/security.txt` in, notes out); a new site file needs no config, a new notes file must match that filter. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
 - **URL**: https://karolwilczynski.com
 - **No build step**: Files are served directly
+- **Checks**: `deno task ci` (lint, typecheck, tests in `.github/checks/`) locally and in `.github/workflows/checks.yml`; `pages.yml` calls it first, so a red check stops the deploy
 
 ## Git Workflow
 
@@ -304,7 +322,8 @@ Before committing changes, verify:
 | Navigation | `.nav` | Logo, links, theme toggle |
 | Hero | `#hero` | Introduction, Experience / Education / Skills tabs, CTA, `§ { }` particles |
 | Projects | `#projekty` | Gablota band (one tile per project), Data Science bento |
-| Case studies | `#studia` | The Gablota band itself; every tile links to `/case/<slug>/` |
+| Talks | `#wystapienia` | Public talks: map of cities + list of events (TalksMap) |
+| Case studies | `#studia` | The Gablota band itself; tiles link to `/case/<slug>/` after publication (on hold now) |
 | About | `#o-mnie` | Personal background (**hidden**, `display: none`, kept for later) |
 | Skills | `#kompetencje` | Core competencies (**hidden**, kept for later) |
 | Blog | `#blog` | Publication previews (**hidden**, kept for later) |
@@ -339,13 +358,13 @@ Preserve these features when making changes.
   evidence with source and date → lessons). Same `style.css` / `script.js` (absolute paths), styles in the
   "CASE STUDIES" block at the end of `style.css` (`.case-*`, diagram classes `.cd-*`).
 - Every number on these pages must be verifiable in the project's repository and carry a date. Private repos
-  (Zorza, JakiePrawo and its local variant, Urzędnik i AI, UpFor, AutoMargiela, Majeranek, AIgets.me) are never linked
+  (Zorza, JakiePrawo and its local variant, Urzędnik i AI, UpFor, AutoMargiela, Majeranek, Kamerton (formerly AIgets.me; page slug `aigets`)) are never linked
   or named; public: Parawan, the small tools and the `ds-*` notebooks. No user or audience data on case pages.
 - Two pages are combined: `narzedzia` (one `§` section per small tool, anchors `#claude-usage`, `#isap-scraper`,
   `#stefka`, `#anonimizator-ai`, `#clicker`, linked from the tool cards) and `analizy-danych` (ESPI + the notebooks).
 - Pager ring: zorza → jakieprawo → parawan → urzednik-i-ai → upfor → automargiela → majeranek → aigets → narzedzia →
   analizy-danych → zorza.
-- When adding a page: link it from its Gablota tile, the pager on the other case
-  pages, `sitemap.xml` and `llms.txt`; keep the nav order Projekty, Studia przypadków, Kontakt (as on the home page).
+- When adding a page (after publication; now on hold): link it from its Gablota tile, the pager on the other case
+  pages, `sitemap.xml` and `llms.txt`; keep the nav order of the home page (Projekty, Wystąpienia publiczne, Kontakt).
 - Each page has `TechArticle` JSON-LD with `datePublished` / `dateModified`; update `dateModified` (and the
   sitemap `lastmod`) when the text changes.

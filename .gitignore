@@ -1,1 +1,6 @@
 seo-raport-*.md
+/projekty/
+/analytics/
+/analytics.js
+/stats.*
+/_site/

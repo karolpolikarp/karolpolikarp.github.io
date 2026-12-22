@@ -9,8 +9,14 @@ to nowa, rozbudowana galeria projektów. **Obecnie jest nieśledzona w gicie (`?
 więc nigdy nie wdrożyła się na GitHub Pages i nie jest crawlowana.** Zanim wejdzie na produkcję,
 trzeba podejść do niej całościowo — to nie jest zmiana „przy okazji".
 
+> **Sprawdzone 2026-12-14 w głównym katalogu:** nadal nieśledzony (`git ls-files projekty` = 0), 3 pliki
+> z 8–9.06.2026, 7 projektów („Projekt NN / 07”). Od 14.12 `projekty/` jest w `.gitignore`, więc commit wymaga
+> `git add -f projekty/` albo usunięcia linii `/projekty/` z `.gitignore`. Punkty niżej nadal aktualne:
+> `upfor.karolwilczynski.com` 2×, `upfor.png` (800 KB) i `espi.png` nadal użyte, „KW” w logo, `data-lang`
+> w HTML i JS, AutoMargiela opisana jako Selenium (Playwright: 0 wzmianek).
+
 ### Wdrożenie i dostępność
-- [ ] `git add projekty/` + commit (bez tego strona nie istnieje publicznie).
+- [ ] `git add -f projekty/` + commit (bez tego strona nie istnieje publicznie; katalog jest w `.gitignore`).
 - [ ] Dodać `<url>` dla `https://karolwilczynski.com/projekty/` do `sitemap.xml`
       (changefreq monthly, priority ~0.8).
 - [ ] Dodać widoczny link z głównej strony (`index.html` `.projects-footer` na końcu `#projekty`),
