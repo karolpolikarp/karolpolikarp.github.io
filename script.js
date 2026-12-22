@@ -1,3 +1,8 @@
+// One module failing (an unexpected page, an old browser) must not stop the modules after it.
+const initSafely = (name, module) => {
+    try { module.init(); } catch (err) { console.error(name + '.init failed', err); }
+};
+
 // ================================================
 // SAFE STORAGE — localStorage can throw (private mode, blocked site data,
 // sandboxed frames); a SecurityError must never stop the rest of the script.
@@ -40,7 +45,7 @@ const ThemeManager = {
     }
 };
 
-ThemeManager.init();
+initSafely('ThemeManager', ThemeManager);
 
 // ================================================
 // LANGUAGE TOGGLE (PL/EN)
@@ -69,7 +74,7 @@ const LanguageManager = {
 
         // Employment
         ['#panel-employment li:nth-child(1) .emp-date', '2026–present'],
-        ['#panel-employment li:nth-child(1) .emp-title', 'Counselor, Implementation Division'],
+        ['#panel-employment li:nth-child(1) .emp-title', 'Counsellor, Implementation Division'],
         ['#panel-employment li:nth-child(1) .emp-company', 'Ministry of Digital Affairs'],
         ['#panel-employment li:nth-child(2) .emp-title', 'Chief Specialist, Innovative Public Policies Division'],
         ['#panel-employment li:nth-child(2) .emp-company', 'Ministry of Digital Affairs'],
@@ -96,12 +101,7 @@ const LanguageManager = {
 
         // Skills bento Law/Certificates labels + Prawo chips translate via data-en attributes
 
-        // Projects section
-        ['#projekty .section-title', 'Projects'],
-
-
-        // Contact section
-        ['#kontakt .section-title', 'Contact'],
+        // Section titles (Projekty, Kontakt) translate via data-en on their <h2>
     ],
 
     // Assistive-tech attribute strings (aria-label) the textContent toggle can't reach.
@@ -154,7 +154,15 @@ const LanguageManager = {
         document.documentElement.lang = lang;
 
         this.attrTranslations.forEach(([sel, attr, pl, en]) => {
-            document.querySelectorAll(sel).forEach(el => el.setAttribute(attr, lang === 'en' ? en : pl));
+            document.querySelectorAll(sel).forEach(el => {
+                // a revealed e-mail link is named by its address, not by "show address"
+                if (el.id === 'emailLink' && el.dataset.revealed === 'true') {
+                    const address = document.getElementById('emailDisplay')?.textContent || '';
+                    el.setAttribute(attr, (lang === 'en' ? 'Email: ' : 'E-mail: ') + address);
+                    return;
+                }
+                el.setAttribute(attr, lang === 'en' ? en : pl);
+            });
         });
 
         if (lang === 'en') {
@@ -216,7 +224,7 @@ const LanguageManager = {
     }
 };
 
-LanguageManager.init();
+initSafely('LanguageManager', LanguageManager);
 
 // ================================================
 // PERFORMANCE: Reduced motion detection
@@ -296,6 +304,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ================================================
 const ScrollAnimations = {
     init() {
+        // No IntersectionObserver (very old browsers): show everything at once instead of stopping the script.
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.fade-in-up').forEach(el => el.classList.add('animated'));
+            return;
+        }
+
         // Original reveal elements
         const revealElements = document.querySelectorAll(
             '.skill-card, .education-list li'
@@ -354,7 +368,7 @@ const ScrollAnimations = {
     }
 };
 
-ScrollAnimations.init();
+initSafely('ScrollAnimations', ScrollAnimations);
 
 // ================================================
 // NAVBAR SCROLL EFFECT (throttled with rAF)
@@ -474,7 +488,10 @@ window.cats = cats;
     let pos = 0;
     document.addEventListener('keydown', (e) => {
         const k = e.key.toLowerCase();
-        pos = (k === seq[pos]) ? pos + 1 : (k === seq[0] ? 1 : 0);
+        // a mismatched Up still counts: after Up Up, a third Up keeps the last two
+        if (k === seq[pos]) pos++;
+        else if (k === 'arrowup') pos = pos === 2 ? 2 : 1;
+        else pos = 0;
         if (pos === seq.length) { pos = 0; cats.show('both'); }
     });
 })();
@@ -502,6 +519,8 @@ const EmailProtection = {
                     window.location.href = 'mailto:' + email;
                 }
                 emailLink.dataset.revealed = 'true';
+                const en = document.documentElement.lang === 'en';
+                emailLink.setAttribute('aria-label', (en ? 'Email: ' : 'E-mail: ') + email);
             });
         }
     },
@@ -512,7 +531,7 @@ const EmailProtection = {
     }
 };
 
-EmailProtection.init();
+initSafely('EmailProtection', EmailProtection);
 
 // Hero Tabs
 const HeroTabs = {
@@ -558,7 +577,7 @@ const HeroTabs = {
     }
 };
 
-HeroTabs.init();
+initSafely('HeroTabs', HeroTabs);
 
 // ================================================
 // PROJECT SHOWCASE CAROUSEL
@@ -947,7 +966,7 @@ const ProjectShowcase = {
     }
 };
 
-ProjectShowcase.init();
+initSafely('ProjectShowcase', ProjectShowcase);
 
 // ================================================
 // TECH KEYWORD HIGHLIGHTER (carousel + tool copy)
@@ -1002,7 +1021,7 @@ const TechHighlighter = {
     }
 };
 
-TechHighlighter.init();
+initSafely('TechHighlighter', TechHighlighter);
 
 // ==========================================
 // GablotaVideo - a short silent clip plays over a tile's screenshot on hover/focus
@@ -1049,7 +1068,7 @@ const GablotaVideo = {
         });
     }
 };
-GablotaVideo.init();
+initSafely('GablotaVideo', GablotaVideo);
 
 
 // ================================================
@@ -1102,7 +1121,7 @@ const NumberScramble = {
     }
 };
 
-NumberScramble.init();
+initSafely('NumberScramble', NumberScramble);
 
 // ================================================
 // SCROLL PROGRESS — thin gold bar under the nav. CSS drives it with
@@ -1130,7 +1149,7 @@ const ScrollProgress = {
     }
 };
 
-ScrollProgress.init();
+initSafely('ScrollProgress', ScrollProgress);
 
 // ================================================
 // TALKS MAP — #wystapienia: pins drop in once when the map scrolls into view;
@@ -1170,15 +1189,20 @@ const TalksMap = {
         this.pins.forEach((pin, city) => {
             pin.addEventListener('pointerenter', e => { if (isMouse(e)) this.set(city); });
             pin.addEventListener('pointerleave', e => { if (isMouse(e)) this.set(this.scrollCity); });
-            pin.addEventListener('pointerdown', e => { this.lastPointer = e.pointerType; });
             pin.addEventListener('click', e => {
                 if (this.lastPointer === 'mouse') return; // the hover already shows it
                 e.stopPropagation();
                 this.set(this.active === city ? null : city);
             });
         });
-        // a tap anywhere else clears a pinned city
-        document.addEventListener('click', () => { if (this.active) this.set(null); });
+        // remember the pointer type: a click is not a PointerEvent in every browser
+        document.addEventListener('pointerdown', e => { this.lastPointer = e.pointerType; }, true);
+        // a tap anywhere else clears a pinned city (back to the city the scroll points at);
+        // a mouse click leaves the hover or scroll highlight alone
+        document.addEventListener('click', () => {
+            if (this.lastPointer === 'mouse' || !this.active) return;
+            this.set(this.scrollCity ?? null);
+        });
 
         this.initWide(section);
     },
@@ -1191,7 +1215,8 @@ const TalksMap = {
         const fullBox = svg.getAttribute('viewBox');
         const fit = () => svg.setAttribute('viewBox', wide.matches ? '100 40 410 290' : fullBox);
         fit();
-        wide.addEventListener('change', fit);
+        if (wide.addEventListener) wide.addEventListener('change', fit);
+        else wide.addListener(fit); // Safari < 14
 
         if (!('IntersectionObserver' in window)) return;
         const all = Array.from(section.querySelectorAll('.talk'));
@@ -1218,7 +1243,7 @@ const TalksMap = {
     }
 };
 
-TalksMap.init();
+initSafely('TalksMap', TalksMap);
 
 // ================================================
 // NAV SCROLL-SPY — the nav link of the section crossing the middle of the
@@ -1252,7 +1277,7 @@ const NavSpy = {
     }
 };
 
-NavSpy.init();
+initSafely('NavSpy', NavSpy);
 
 // ================================================
 // SCROLL MOTION — see "SCROLL MOTION" in style.css.
@@ -1325,7 +1350,7 @@ const ScrollMotion = {
     }
 };
 
-ScrollMotion.init();
+initSafely('ScrollMotion', ScrollMotion);
 
 // ================================================
 // CASE VISUALS — see "CASE STUDIES — VISUALS" in style.css. Case pages only.
@@ -1457,7 +1482,7 @@ const CaseVisuals = {
     }
 };
 
-CaseVisuals.init();
+initSafely('CaseVisuals', CaseVisuals);
 
 // ================================================
 // PARTICLES — hero and contact scenes (particles.js + particle-morph.js).

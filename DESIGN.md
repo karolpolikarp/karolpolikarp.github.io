@@ -23,7 +23,7 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   decision sentence with 1–2 key phrases in gold (`.g-hl`) + one number (Playfair gold value, label
   with source and date „· DD.MM.YYYY” in DM Sans; live/repo links right of it on a hairline foot) + a closing
   green bar „Czytaj studium przypadku … N min →”, which is the link to the case study; the rest of the tile opens
-  the live site in a new tab (AIgets.me, with no live site, links to its case study). Before 25.10 the whole tile linked to
+  the live site in a new tab (Kamerton, formerly AIgets.me, links to kamerton.karolwilczynski.com). Before 25.10 the whole tile linked to
   `/case/<slug>/` (stretched `.g-main` link with an aria-label); live site / repo are small `.g-ext`
   buttons with a globe / GitHub icon („Strona projektu” where the app itself is not open). Caption order:
   status line with a dot (green live, gold beta/alpha, open ring not started) -> name (large Playfair) ->
@@ -32,7 +32,7 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   + link buttons -> case-study bar. No stack chips on tiles (they live on the case pages). Screenshots in
   `assets/images/shots/`, captured from the live sites at a window matched to the tile (16:9 large, 80:63 for
   the 5-column tiles, 1024×576 for the small ones); extra height in a row goes to the screenshot. Tile order (the
-  author's): Zorza + UpFor.pl, Urzędnik i AI + Parawan, AutoMargiela, AIgets.me, Majeranek, Nimbuhold + Candor (6 + 6 columns, added 26.11.2026), then the
+  author's): Zorza + UpFor.pl, Urzędnik i AI + Parawan, AutoMargiela, Kamerton (formerly AIgets.me), Majeranek, Nimbuhold + Candor (6 + 6 columns, added 26.11.2026), then the
   „Narzędzia” box (8 columns: three cards, two wider below; `/case/narzedzia/#<anchor>`) + a small JakiePrawo.pl.
 - **Wystąpienia (`#wystapienia`):** dot-matrix map of Europe (static inline SVG generated offline from
   Natural Earth 1:50m, gold pins sized by event count). Wide screens: the map is the quiet, pinned

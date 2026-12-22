@@ -9,8 +9,14 @@ to nowa, rozbudowana galeria projektów. **Obecnie jest nieśledzona w gicie (`?
 więc nigdy nie wdrożyła się na GitHub Pages i nie jest crawlowana.** Zanim wejdzie na produkcję,
 trzeba podejść do niej całościowo — to nie jest zmiana „przy okazji".
 
+> **Sprawdzone 2026-12-14 w głównym katalogu:** nadal nieśledzony (`git ls-files projekty` = 0), 3 pliki
+> z 8–9.06.2026, 7 projektów („Projekt NN / 07”). Od 14.12 `projekty/` jest w `.gitignore`, więc commit wymaga
+> `git add -f projekty/` albo usunięcia linii `/projekty/` z `.gitignore`. Punkty niżej nadal aktualne:
+> `upfor.karolwilczynski.com` 2×, `upfor.png` (800 KB) i `espi.png` nadal użyte, „KW” w logo, `data-lang`
+> w HTML i JS, AutoMargiela opisana jako Selenium (Playwright: 0 wzmianek).
+
 ### Wdrożenie i dostępność
-- [ ] `git add projekty/` + commit (bez tego strona nie istnieje publicznie).
+- [ ] `git add -f projekty/` + commit (bez tego strona nie istnieje publicznie; katalog jest w `.gitignore`).
 - [ ] Dodać `<url>` dla `https://karolwilczynski.com/projekty/` do `sitemap.xml`
       (changefreq monthly, priority ~0.8).
 - [ ] Dodać widoczny link z głównej strony (`index.html` `.projects-footer` na końcu `#projekty`),
@@ -57,11 +63,8 @@ trzeba podejść do niej całościowo — to nie jest zmiana „przy okazji".
 - [x] ~~Per-slajdowe `aria-label` karuzeli zostają polskie w EN~~ — zrobione: każdy `.showcase-slide`
       („N z 7: …"), tablista slajdu („Szczegóły: …") i miniatury („Zrzut N") mają `data-en-aria`;
       kropki tłumaczy `ProjectShowcase`, strzałki/kropki/karuzelę `LanguageManager.attrTranslations`.
-- [ ] Wyeksportować avatar `karol-photo.jpg` (904×916) jako ~320×320 WebP (<15 KB) —
-      renderowany 160×160, `fetchpriority=high`, to najcięższy obraz above-the-fold.
+- [x] ~~Wyeksportować avatar jako ~320×320 WebP~~ — zrobione w PR #114 (`karol-photo-320.webp`).
 - [x] ~~Drugi zrzut do mini-galerii UpFor~~ — zrobione: slajd UpFor.pl ma 4 miniatury
       (`upfor`, `upfor-kalendarz`, `upfor-grupa`, `upfor-ai` .webp).
-- [ ] `aria-pressed` (lub `aria-current`) na aktywnej miniaturze galerii karuzeli — dziś stan
-      niesie tylko klasa `.is-active` (`ProjectShowcase.setupGalleries` w `script.js`).
-      Wymaga zmiany w `index.html` (stan początkowy) i `script.js`.
+- [x] ~~`aria-pressed` na miniaturze galerii karuzeli~~ — nieaktualne: karuzelę zastąpiła Gablota (2026-10).
 - [ ] Rozważyć wspólny moduł `prefs.js` (theme/lang) współdzielony z podstroną `projekty/`.

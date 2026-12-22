@@ -21,7 +21,7 @@ tools built along the way.
 ## Features
 
 - **Animations „Od paragrafu do parametru”** ("from paragraph to parameter"): particles gather into `§` (law)
-  and `{ }` (code) in the hero, plus number scramble, a scroll progress bar and
+  and `{ }` (code) in the contact section (the hero keeps only drifting dust), plus number scramble, a scroll progress bar and
   scroll-driven reveals. All of it honours `prefers-reduced-motion` and pauses when off-screen.
 - **PL/EN toggle**: the page is Polish-first. English is swapped in live on the client from `data-en*`
   attributes, and the choice is remembered.
@@ -50,16 +50,15 @@ Then open <http://localhost:8000/>. Use a local server rather than opening files
 load styles, scripts and images by absolute paths (`/style.css`, `/script.js`), so they will not render from
 `file://`.
 
-Optional checks (needs [Deno](https://deno.com); config in `deno.json`):
+Checks (needs [Deno](https://deno.com); config in `deno.json`): lint, typecheck and the tests in `.github/checks/`.
 
 ```bash
-deno lint
-deno check particle-morph.js particles.js
+deno task ci
 ```
 
 ## Deployment
 
-Pushing to `master` deploys the site through GitHub Pages. Files are served as they are; there is nothing to
+Pushing to `master` deploys the site through GitHub Pages via `.github/workflows/pages.yml`, which publishes the site files without the repo notes. Files are served as they are; there is nothing to
 build. After changing `style.css` or `script.js`, bump the `?v=` cache-busting query in `index.html` and in
 every `case/*/index.html`.
 
@@ -75,9 +74,12 @@ every `case/*/index.html`.
 ├── case/<slug>/index.html # Case-study pages
 ├── 404.html               # Custom 404 page
 ├── assets/images/         # Screenshots (WebP), photo, social card
+├── assets/videos/         # Hover clips for project tiles
 ├── sitemap.xml, robots.txt, llms.txt, manifest.webmanifest
 ├── .well-known/security.txt
-├── deno.json              # Lint config (no build)
+├── deno.json              # Lint config and tasks (no build)
+├── .github/               # Deploy and checks workflows, tests in checks/
+├── docs/                  # Plans and handoffs (not published)
 ├── BACKLOG.md             # Deferred tasks
 └── CLAUDE.md              # Notes for AI coding assistants
 ```
