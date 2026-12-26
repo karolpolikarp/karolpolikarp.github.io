@@ -1,8 +1,40 @@
 /* /teksty/: lista tekstów i zapis na listę. Kolory i odstępy z tokenów style.css. */
 .case--teksty { padding-top: 0; } /* odstęp ma nagłówek, żeby marmur zaczynał się pod paskiem nawigacji */
 .case--teksty .case-hero { padding-top: calc(var(--space-3xl) + 60px); }
+/* Tło całej podstrony zamiast siatki kropek z style.css. Pod kolumną tekstu słabsze, żeby nie przeszkadzało w czytaniu. */
+body.strona-teksty { background: var(--color-bg); }
+.strona-teksty .case-hero::before { content: none; }
+.tlo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100lvh;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.3) 24%, rgba(0, 0, 0, 0.3) 72%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.3) 24%, rgba(0, 0, 0, 0.3) 72%, #000 100%);
+}
+.tlo[data-tlo="zorza"] { -webkit-mask-image: none; mask-image: none; opacity: 0.62; }
+.tlo[data-tlo="marmur"] {
+    inset: -6%;
+    width: 112%;
+    height: 112lvh;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: url("/assets/images/materials/calacatta-soft.webp?v=1") center / cover no-repeat;
+    opacity: 0.42;
+}
+[data-theme="dark"] .tlo[data-tlo="marmur"] { background-image: url("/assets/images/brand/verde-alpi-soft.webp?v=1"); opacity: 0.36; }
+@media (prefers-reduced-motion: no-preference) {
+    .tlo[data-tlo="marmur"] { animation: marmur 48s ease-in-out infinite alternate; }
+    @keyframes marmur { from { transform: translate3d(-2.5%, -2%, 0) scale(1); } to { transform: translate3d(2.5%, 2%, 0) scale(1.06); } }
+}
+@media (max-width: 768px) {
+    .tlo { -webkit-mask-image: none; mask-image: none; opacity: 0.4; }
+}
 .teksty-lista { list-style: none; margin: 0; padding: 0; }
 .tekst { border-top: 1px solid var(--color-border); }
+.tekst:first-child { border-top: 0; } /* kreska pod nagłówkiem sekcji wystarcza */
 .tekst:last-child { border-bottom: 1px solid var(--color-border); }
 .case-section .tekst .tekst-link {
     display: grid;
@@ -72,7 +104,7 @@
 }
 .zapis-wybor + .zapis-wybor { border-top: 1px solid var(--color-border-light); }
 .zapis-wybor input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-primary); }
-[data-theme="dark"] .zapis-wybor input { accent-color: var(--color-primary-on-dark); }
+[data-theme="dark"] .zapis-wybor input { color-scheme: dark; accent-color: var(--color-primary-on-dark); }
 .zapis-nazwa { display: block; font-weight: 600; color: var(--color-text); }
 .zapis-opis { display: block; font-size: var(--text-base); line-height: 1.5; color: var(--color-text-secondary); }
 .zapis-form .btn { justify-self: start; min-height: 48px; }
@@ -89,6 +121,12 @@
 .zapis-komunikat--blad { background: var(--color-surface); border-color: var(--color-burgundy-light); }
 .zapis-komunikat[hidden] { display: none; }
 .zapis-pulapka { position: absolute; left: -9999px; }
+
+/* Najnowszy tekst większy od pozostałych. */
+@media (min-width: 769px) {
+    .case-section .tekst:first-child .tekst-link { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .tekst:first-child .tekst-tytul { font-size: var(--text-4xl); }
+}
 
 @media (max-width: 768px) {
     .case-section .tekst .tekst-link { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }

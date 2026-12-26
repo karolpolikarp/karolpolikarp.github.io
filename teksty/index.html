@@ -64,9 +64,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="/style.css?v=173">
-    <link rel="stylesheet" href="/teksty/teksty.css?v=1">
+    <link rel="stylesheet" href="/teksty/teksty.css?v=2">
 </head>
-<body>
+<body class="strona-teksty">
+    <canvas class="tlo" id="tlo" data-tlo="trasy" aria-hidden="true"></canvas>
     <!-- Skip to main content link for accessibility -->
     <a href="#tresc" class="skip-link">Przejdź do treści</a>
 
@@ -134,7 +135,7 @@
                         <a class="tekst-link" href="https://zorza.karolwilczynski.com/case-study-krakow">
                             <img class="tekst-obraz" src="/assets/images/teksty/krakow.webp?v=1" width="640" height="360" alt="" loading="lazy" decoding="async">
                             <span>
-                                <span class="tekst-tytul" data-en="The shooting on Kraków’s Main Square">Strzelanina na Rynku w Krakowie</span>
+                                <span class="tekst-tytul" data-en="The shooting on Kraków’s Main Square">Strzelanina na Rynku w Krakowie</span>
                                 <span class="tekst-opis" data-en="The car’s route on a map of the Old Town and a clock of the whole afternoon: when newsrooms wrote, how the death toll changed and how long three false versions circulated.">Trasa samochodu na planie Starego Miasta i zegar całego popołudnia: kiedy pisały redakcje, jak zmieniała się liczba zabitych i jak długo krążyły trzy nieprawdziwe wersje.</span>
                                 <span class="tekst-meta" data-en="Event of 7 November 2026">Zdarzenie z 7 listopada 2026</span>
                             </span>
@@ -142,7 +143,7 @@
                     </li>
                     <li class="tekst">
                         <a class="tekst-link" href="https://zorza.karolwilczynski.com/case-study-binance">
-                            <img class="tekst-obraz" src="/assets/images/teksty/binance.webp?v=1" width="640" height="360" alt="" loading="lazy" decoding="async">
+                            <img class="tekst-obraz" src="/assets/images/teksty/binance.webp?v=2" width="640" height="360" alt="" loading="lazy" decoding="async">
                             <span>
                                 <span class="tekst-tytul" data-en="The 6.3 billion USD theft from Binance">Kradzież 6,3 mld USD z Binance</span>
                                 <span class="tekst-opis" data-en="Bots reported the first transfer after a minute, the exchange spoke after 72 minutes, and the first major Polish newsroom wrote at 03:29.">Automaty zgłosiły pierwszy przelew po minucie, giełda odezwała się po 72 minutach, a pierwsza duża polska redakcja napisała o 03:29.</span>
@@ -152,7 +153,7 @@
                     </li>
                     <li class="tekst">
                         <a class="tekst-link" href="https://zorza.karolwilczynski.com/case-study-fz1073">
-                            <img class="tekst-obraz" src="/assets/images/teksty/fz1073.webp?v=1" width="640" height="360" alt="" loading="lazy" decoding="async">
+                            <img class="tekst-obraz" src="/assets/images/teksty/fz1073.webp?v=2" width="640" height="360" alt="" loading="lazy" decoding="async">
                             <span>
                                 <span class="tekst-tytul" data-en="The cockpit attack on flight FZ1073">Atak w kokpicie lotu FZ1073</span>
                                 <span class="tekst-opis" data-en="How the news travelled from a transponder through Israeli newsrooms to Polish sites, and where four false versions came from.">Jak informacja szła od transpondera przez izraelskie redakcje do polskich portali i skąd wzięły się cztery fałszywe wersje.</span>
@@ -162,7 +163,7 @@
                     </li>
                     <li class="tekst">
                         <a class="tekst-link" href="https://zorza.karolwilczynski.com/case-study-ormuz">
-                            <img class="tekst-obraz" src="/assets/images/teksty/ormuz.webp?v=1" width="640" height="360" alt="" loading="lazy" decoding="async">
+                            <img class="tekst-obraz" src="/assets/images/teksty/ormuz.webp?v=2" width="640" height="360" alt="" loading="lazy" decoding="async">
                             <span>
                                 <span class="tekst-tytul" data-en="Iran’s offer on the Strait of Hormuz">Oferta Iranu w sprawie cieśniny Ormuz</span>
                                 <span class="tekst-opis" data-en="Oil lost 3% in 27 minutes before the first Polish article appeared. One in sixteen mentioned the denial.">Ropa straciła 3% w 27 minut, zanim napisał o tym pierwszy polski tekst. O dementi wspomniał jeden z szesnastu.</span>
@@ -172,7 +173,7 @@
                     </li>
                     <li class="tekst">
                         <a class="tekst-link" href="https://zorza.karolwilczynski.com/case-study-fairford">
-                            <img class="tekst-obraz" src="/assets/images/teksty/fairford.webp?v=1" width="640" height="360" alt="" loading="lazy" decoding="async">
+                            <img class="tekst-obraz" src="/assets/images/teksty/fairford.webp?v=2" width="640" height="360" alt="" loading="lazy" decoding="async">
                             <span>
                                 <span class="tekst-tytul" data-en="The threat to RAF Fairford">Zagrożenie bazy RAF Fairford</span>
                                 <span class="tekst-opis" data-en="The first post came at night, news of the arrests in the morning, and conflicting versions circulated for days.">Pierwszy wpis przyszedł w nocy, wiadomość o zatrzymaniach rano, a przez następne dni krążyły sprzeczne wersje tego, co się stało.</span>
@@ -264,6 +265,7 @@
 
     <span id="nt-desc" class="sr-only" data-en="opens in a new tab">otwiera się w nowej karcie</span>
     <script src="/script.js?v=69" defer></script>
+    <script src="/teksty/tlo.js?v=1" defer></script>
     <script src="/teksty/zapis.js?v=1" defer></script>
 </body>
 </html>
