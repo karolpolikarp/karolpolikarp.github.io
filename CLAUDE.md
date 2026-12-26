@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-26: gałąź `claude/teksty-newsletter`: podstrona `/teksty/` (case studies z ZORZY, zapis na newsletter i zaproszenia), „Teksty” w nawigacji. Niewypchnięta; zapis czeka na konto Brevo (#22).
 2026-12-14: przegląd `/powrot`: produkcja działa, PR #116 nadal czeka na merge (#20), sprint z `docs/SPRINT.md` (10.12) nierozpoczęty (#21). Raport: STATUS.md.
 2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
 2026-12-06: PR #115 na produkcji: Pages wdrażane przez GitHub Actions bez notatek repo (#12), data KSP 21.07.2025 (#16), usunięty `MagneticButtons` (#5). PR #108 zamknięty (#4). Raport: STATUS.md.
@@ -28,6 +29,7 @@ This file provides guidance for AI assistants working on this repository.
 - #19 Kafle prowadzą do wolnych stron: candor ~5 s, replica (AutoMargiela) ~4 s, upfor.pl ~4 s (2026-12-06). Naprawa w repo projektów
 - #20 Merge PR #116 (poprawki z audytu, bez konfliktów, gotowe od 2026-12-06); decyzja autora
 - #21 Sprint z `docs/SPRINT.md` (2026-12-10): 6 zadań `sprint/01..06` (kontrole CI, testy JS, pages.yml, CSS z hero na telefonie w ciemnym motywie, dostępność HTML, dokumentacja); nierozpoczęty 2026-12-14
+- #22 Newsletter (decyzja autora 2026-12-26: jedna lista dla wszystkich projektów, przed publikacją raportu ZORZY `/milion`). Zostało: konto Brevo; atrybuty `NEWSLETTER` (tak/nie), `PROJEKTY` (wielokrotny wybór: Zorza, UpFor.pl, Candor), `ZRODLO` (tekst); formularz z podwójnym potwierdzeniem i powrotem na `/teksty/?zapis=wyslane` oraz `/teksty/?zapis=potwierdzone`; jego adres do `action` w `teksty/index.html`; nazwy pól porównać z kodem formularza z Brevo; próba własnym adresem. Potem przyciski raportu i ZORZY na `/teksty/?projekt=zorza&z=<miejsce>#zapis` i zmiana polityki prywatności ZORZY (dziś: „nie ma newslettera”). Prośby o zaproszenie starsze niż 12 miesięcy usuwać ręcznie
 - Reszta w `BACKLOG.md`
 
 ## Znane problemy
@@ -76,6 +78,7 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── particles.js    # The hero + contact particle scenes (ES module, ~440 lines, loaded after page load)
 ├── 404.html        # Custom 404 page (Polish, self-contained styles)
 ├── case/<slug>/index.html # Case-study subpages (zorza, jakieprawo, parawan, urzednik-i-ai, upfor, automargiela, majeranek, aigets, narzedzia, analizy-danych; ~390-450 lines each) - see "Case studies"
+├── teksty/         # /teksty/: articles list + newsletter and invitation sign-up (own teksty.css, zapis.js with their own ?v=)
 ├── robots.txt      # Search engine crawl rules
 ├── sitemap.xml     # XML sitemap for SEO
 ├── llms.txt        # Plain-text site summary for LLM crawlers (pages, case studies, projects)
@@ -107,7 +110,7 @@ live in the root. Untracked local files (`projekty/`, `analytics/`, `analytics.j
 - Complete page structure with semantic HTML5
 - Sections: nav, hero (Experience / Education / Skills tabs), projects (`#projekty`: the „Gablota” band
   `section.gablota#studia` with one tile per project, then the Data Science bento), talks (`#wystapienia`, map + list),
-  contact (`#kontakt`, motto + tiles), footer. Nav order: Projekty, Wystąpienia publiczne, Kontakt
+  contact (`#kontakt`, motto + tiles), footer. Nav order: Projekty, Wystąpienia publiczne, Teksty (`/teksty/`), Kontakt
 - Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`; `#blog` (teasers for
   articles that do not exist yet) also sits inside `<template id="tpl-blog">` so search engines do not index it. Their markup, CSS and
   JS are kept on purpose so they can be switched back on later - do not delete them as "dead code"
@@ -365,6 +368,6 @@ Preserve these features when making changes.
 - Pager ring: zorza → jakieprawo → parawan → urzednik-i-ai → upfor → automargiela → majeranek → aigets → narzedzia →
   analizy-danych → zorza.
 - When adding a page (after publication; now on hold): link it from its Gablota tile, the pager on the other case
-  pages, `sitemap.xml` and `llms.txt`; keep the nav order of the home page (Projekty, Wystąpienia publiczne, Kontakt).
+  pages, `sitemap.xml` and `llms.txt`; keep the nav order of the home page (Projekty, Wystąpienia publiczne, Teksty, Kontakt).
 - Each page has `TechArticle` JSON-LD with `datePublished` / `dateModified`; update `dateModified` (and the
   sitemap `lastmod`) when the text changes.
