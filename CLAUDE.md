@@ -6,6 +6,7 @@ This file provides guidance for AI assistants working on this repository.
 2026-12-27 (4): audyt z 2026-12-18 pogodzony z aktualnym `master` na gałęzi `claude/audyt-wdrozenie` (jego poprawki i testy; testy obejmują teraz także `/teksty/` i artykuły). Wdrożenie: decyzja autora. Raporty audytu nie trafiają do publicznego repo: leżą w `docs/audyt/` na lokalnej gałęzi `audyt/2026-12-18`, której nie wypychać. Otwarte decyzje: #23.
 2026-12-27 (2): pierwszy artykuł, `/teksty/meat-api/` („Meat API: człowiek między jednym AI a drugim”), w sekcji „Artykuły” zakładki „Teksty”. Przeniesiony z gałęzi `overlord/przygotuj-na-strone-artykul-o-1225-003530` (tam pod `/blog/meat-api/`, z pełną historią zmian). Karty na stronie głównej nie ma, wejściem jest zakładka. Zasady: sekcja „Articles”.
 2026-12-27 (3): PR #120 na produkcji: link do zapisu na newsletter na końcu artykułu, gwiazdka logo nie spada pod litery (było do 320 px i od 769 do 900 px), menu podświetla „Teksty” także na liście `/teksty/`; `style.css?v=174`.
+2026-12-27: własny pomiar odwiedzin `pomiar.js` na 13 podstronach, strona `/prywatnosc/` i odnośnik w stopce (gałąź `claude/pomiar-strony`, zgoda autora na wystawienie). Dane idą do serwera pomiaru gry „Ostatni gasi światło” (repo karmaul; serwer z listą zdarzeń strony i migracją bazy działa od 2026-12-27). Odczyt i podgląd na żywo: repo karmaul, `docs/analityka.md` (`node packages/swiatlo/scripts/zywo.mjs --strona kw`, `dane.mjs 7 --strona kw`).
 2026-12-27: podstrona `/teksty/` opublikowana (case studies z ZORZY, zapis na newsletter i zaproszenia przez Brevo, marmur w tle zamiast kropek, „Teksty” w nawigacji). Próbny zapis potwierdzony 26.12: newsletter, projekty i źródło zapisują się w Brevo (#22).
 2026-12-18: audyt 6 obszarów na gałęzi `audyt/2026-12-18`: raporty i lista decyzji (tylko lokalnie, `docs/audyt/` na tej gałęzi), do tego `CHANGELOG.md` i `ROADMAP.md`. Testy: 85 → 180. PR #116 i #117 są na produkcji od 2026-12-22.
 2026-12-14 (2): sprint z `docs/SPRINT.md` wykonany na gałęzi `auto/2026-12-14-sprint` (PR #117, szkic; baza: PR #116). Bez trzeciego commita zadania 04 (hero na telefonie, decyzja autora). Wdrożenie rusza dopiero po zielonym `deno task ci`. Handoff: `HANDOFF.md`.
@@ -84,6 +85,8 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── particle-morph.js # Particle morphing engine (ES module, // @ts-check, ~780 lines) - see "Animations"
 ├── particles.js    # The hero + contact particle scenes (ES module, ~440 lines, loaded after page load)
 ├── 404.html        # Custom 404 page (Polish, self-contained styles)
+├── pomiar.js       # Visit measurement (page, time, scroll depth, clicks); no cookies, no storage - see "Visit measurement"
+├── prywatnosc/index.html # Privacy page (PL + EN on one page, self-contained styles, noindex); linked from every footer
 ├── case/<slug>/index.html # Case-study subpages (zorza, jakieprawo, parawan, urzednik-i-ai, upfor, automargiela, majeranek, aigets, narzedzia, analizy-danych; ~500-660 lines each) - see "Case studies"
 ├── teksty/         # /teksty/: articles list + newsletter and invitation sign-up (own teksty.css, zapis.js with their own ?v=)
 │   ├── artykul.css # Layout shared by all articles (columns, highlights, key sentences, sources, author's note)
@@ -219,6 +222,14 @@ Decorative layer added on top of the existing design (nothing else in the layout
   `WebSite`, `ProfilePage`, `ItemList` `#projekty` with one `WebApplication` per Gablota tile (live URL only,
   `sameAs` repo only for public repos). A new tile gets an entry there too.
 - Title max ~60 chars, description max ~155, same text in og:/twitter: tags and `WebSite.description`.
+
+## Visit measurement (`pomiar.js`)
+
+- Loaded with `<script src="/pomiar.js?v=N" defer>` on the home page, `/teksty/`, every case study and every article (not on `404.html` and `/prywatnosc/`). Bump its `?v=` on all pages when the file changes; `pomiar_test.js` checks that every page carries one tag with the same value and the footer link to `/prywatnosc/`.
+- It sends batches to `https://ogs.karolwilczynski.com/api/dane` (the measurement server of the game "Ostatni gasi światło", repo `karmaul`, `packages/swiatlo`). The event list and formats are owned by `packages/swiatlo/src/pomiar/zdarzenia.ts` (`ZDARZENIA_STRONY`); the server drops anything else. The patterns copied into `.github/checks/js/pomiar_test.js` must change together with that file.
+- Rules that must hold (tests enforce them): no cookies, no localStorage or sessionStorage, no text from the page, no form values; a click is named by the link target or by an id/class from the markup. Off the production host, under automation and with Global Privacy Control or Do Not Track it sends nothing, so local previews do not count as traffic.
+- A new kind of recorded data needs a sentence on `/prywatnosc/` (both languages) and a new date there.
+- A clearer click name for a button: add `data-pomiar="name"` to it. Reading the data and the live view: repo `karmaul`, `docs/analityka.md`.
 
 ## Cache busting (`?v=`)
 

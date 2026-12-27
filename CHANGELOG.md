@@ -27,7 +27,7 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 ### Zaplecze (testy, kontrole, wdrożenie)
 
 #### Dodane
-- 98 nowych testów (122 przed, 220 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 13 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
+- 98 nowych testów (130 przed, 228 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 13 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
 - `ROADMAP.md` i ten plik.
 
 #### Zmienione
@@ -39,12 +39,13 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [2026-12-27]
 
-Źródło: PR #118, #119 i #120.
+Źródło: PR #118, #119, #120 i #121.
 
 ### Dodane
 - Podstrona „Teksty” (`/teksty/`): case studies o tym, jak wiadomości docierają do ludzi, zapis na newsletter i na listę zaproszeń do projektów (#118).
 - Artykuł „Meat API: człowiek między jednym AI a drugim” w zakładce Teksty (#119).
 - Zapis na newsletter na końcu artykułu (#120).
+- Własny pomiar odwiedzin bez plików cookie i strona „Prywatność” z odnośnikiem w stopce (#121).
 
 ### Naprawione
 - Gwiazdka w logo nie spada pod litery na wąskich telefonach i tabletach (#120).
@@ -462,5 +463,5 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 - **Tytuł #103.** Brzmi „Remove tech stack section”, choć sekcję usunął #88, a #103 usuwa pozostały po niej CSS.
 - **Data commita a data wdrożenia.** #109 wdrożył commity pisane od 2026-10-03, a #112 teksty i studia z 2026-11-07 i 2026-11-08 (`1e3c41b` do `41057b9`); na produkcji pojawiły się dopiero w dniu merge.
 - **Zadanie 04 sprintu.** Nie ma trzeciego commita (hero na telefonie w ciemnym motywie), bo zmienia wygląd i czeka na decyzję autora.
-- **Bilans PR (2026-12-27).** Scalonych jest 118 (#1-#120 bez #31 i #108) i każdy ma wydanie. Celowo pominięte: #31 (zamknięty bez scalenia 2026-01-09), #108 (zamknięty, treść w wydaniu 2026-10-26).
+- **Bilans PR (2026-12-27).** Scalonych jest 119 (#1-#121 bez #31 i #108) i każdy ma wydanie. Celowo pominięte: #31 (zamknięty bez scalenia 2026-01-09), #108 (zamknięty, treść w wydaniu 2026-10-26).
 - **Niescalone warianty wyglądu.** Gałęzie `claude/gmach-2` do `claude/gmach-5`, `claude/material-v1` do `claude/material-v8`, `claude/wersja-zielona` i `claude/redesign-od-paragrafu` nie trafiły na produkcję i nie mają wpisów.
