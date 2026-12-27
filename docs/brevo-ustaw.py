@@ -18,8 +18,7 @@ DOMENA = "karolwilczynski.com"
 NADAWCA = {"name": "Karol Wilczyński", "email": "czesc@" + DOMENA}
 LISTA = "Teksty i zaproszenia"
 SZABLON = "Potwierdzenie zapisu"
-# Każde value projektu w teksty/index.html musi być na liście PROJEKTY. „Zorza” nie ma już w formularzu
-# (od 27.12.2026 Zorza zbiera tylko zapisy na newsletter), ale zostaje tutaj: mają ją dawne prośby w Brevo.
+# Wartości PROJEKTY muszą być takie same jak value w teksty/index.html.
 ATRYBUTY = {
     "NEWSLETTER": {"type": "boolean"},
     "PROJEKTY": {"type": "multiple-choice", "multiCategoryOptions": ["Zorza", "UpFor.pl", "Candor"]},
