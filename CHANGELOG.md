@@ -6,7 +6,9 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
-Źródło: audyt z 2026-12-18, gałąź `claude/audyt-wdrozenie`.
+## [2026-12-27], drugie wdrożenie
+
+Źródło: audyt z 2026-12-18 i dwie poprawki z 2026-12-27, gałąź `claude/audyt-wdrozenie`.
 
 ### Dla odwiedzających
 
@@ -31,7 +33,7 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 - `ROADMAP.md` i ten plik.
 
 #### Zmienione
-- `style.css?v=175`, `script.js?v=70`, `particles.js?v=31` i `particle-morph.js?v=16` na wszystkich stronach.
+- `style.css?v=176`, `script.js?v=70`, `particles.js?v=31` i `particle-morph.js?v=16` na wszystkich stronach.
 - Angielskie nazwy stanowisk i uczelni stoją w `data-en` obok polskich, a nie w `script.js` według numeru pozycji.
 - Błąd sceny cząsteczek zostawia ostrzeżenie w konsoli, a błąd startu modułu przerywa test.
 - `robots.txt` opisuje to, co naprawdę jest publikowane.

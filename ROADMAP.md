@@ -6,7 +6,6 @@ Stan na 2026-12-27. Punkt wyjścia: audyt z 2026-12-18 (oznaczenia D1 do D10 to 
 
 | Zadanie | Wielkość | Co to da |
 |---|---|---|
-| Wdrożenie poprawek z audytu (gałąź `claude/audyt-wdrozenie`, D1) | S | Goście dostają resztę poprawek, a testy pilnują całej strony |
 | Strażnik numerów `?v=` (D2) | S | Zmiana CSS albo JS bez nowego numeru nie przejdzie na produkcję |
 | Hero na telefonie w ciemnym motywie (D3) | S | Czytelniejszy tekst na marmurze |
 
