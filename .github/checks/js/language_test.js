@@ -76,6 +76,32 @@ Deno.test("language switch: the hidden e-mail link is named in the current langu
   assert.equal(emailLink.getAttribute("aria-label"), "E-mail: pokaż adres");
 });
 
+// On /teksty/ the hidden address has its own words (data-en, data-en-aria), not the „[kliknij]” of the home page.
+function emailWithOwnWords() {
+  const emailLink = new FakeElement({ id: "emailLink", attrs: { "aria-label": "E-mail: pokaż adres", "data-en-aria": "Email: show address" } });
+  const emailDisplay = new FakeElement({ id: "emailDisplay", text: "pokaż adres", attrs: { "data-en": "show address" } });
+  const p = loadScript({ byId: { emailLink, emailDisplay }, elements: { "[data-en], [data-en-html]": [emailDisplay], "[data-en-aria]": [emailLink], "#emailLink": [emailLink] } });
+  const shown = () => `${emailDisplay.textContent} | ${emailLink.getAttribute("aria-label")}`;
+  return { shown, set: (lang) => p.mods.LanguageManager.setLanguage(lang, false), reveal: () => emailLink.listeners.click.forEach((fn) => fn({ preventDefault() {} })) };
+}
+Deno.test("language switch: a hidden e-mail address with its own data-en shows those words", () => {
+  const x = emailWithOwnWords();
+  x.set("en");
+  assert.equal(x.shown(), "show address | Email: show address");
+  x.set("pl");
+  assert.equal(x.shown(), "pokaż adres | E-mail: pokaż adres");
+});
+Deno.test("language switch: a revealed e-mail address stays on the page, also when it has a data-en", () => {
+  const x = emailWithOwnWords();
+  x.reveal();
+  const address = x.shown().split(" | ")[0];
+  assert.match(address, /^[^\s@]+@[^\s@]+$/);
+  x.set("en");
+  assert.equal(x.shown(), `${address} | Email: ${address}`);
+  x.set("pl");
+  assert.equal(x.shown(), `${address} | E-mail: ${address}`);
+});
+
 // ---------- the same element must not get its English text from two places ----------
 Deno.test("repo: texts listed in LanguageManager.translations have no data-en of their own", async () => {
   const { languageSelectors, parseTree, countMatches } = await import("../site/selector.js");

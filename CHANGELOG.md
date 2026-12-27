@@ -14,6 +14,8 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 - Strona 404 pokazuje treść od razu, bez czekania na czcionki Google.
 
 #### Naprawione
+- Menu na tablecie i telefonie trzymanym poziomo (769 do 960 px) mieści się w jednej linii, przycisk motywu nie jest zgnieciony, a przełącznik PL/EN nie wychodzi poza ekran.
+- Odsłonięty adres e-mail na `/teksty/` zostaje po zmianie języka.
 - Liczby w kaflach studiów przypadku mieszczą się w kaflach, a `/case/zorza/` i `/case/aigets/` nie są już na telefonie szersze niż ekran. Kafle mają mniej kolumn: na komputerze 3 zamiast 5, na telefonie 1 zamiast 2.
 - Przejechanie kursorem nad kaflami projektów nie pobiera już klipów wideo, które się nie odtworzyły. Pomiar w Chrome dla 10 kafli: 1614 KB przed, 53 KB po.
 - Nagłówki sekcji są widoczne od razu przy włączonym ograniczeniu ruchu i nie znikają z wydruku.
@@ -25,7 +27,7 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 ### Zaplecze (testy, kontrole, wdrożenie)
 
 #### Dodane
-- 96 nowych testów (122 przed, 218 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 13 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
+- 98 nowych testów (122 przed, 220 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 13 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
 - `ROADMAP.md` i ten plik.
 
 #### Zmienione

@@ -127,11 +127,16 @@ const LanguageManager = {
         this.currentLang = lang;
         document.documentElement.lang = lang;
 
+        // a revealed e-mail address replaces the translated "show address" text and label
+        const emailDisplay = document.getElementById('emailDisplay');
+        const emailLink = document.getElementById('emailLink');
+        const emailRevealed = emailLink?.dataset.revealed === 'true';
+        const isRevealedEmail = (el) => emailRevealed && (el === emailLink || el === emailDisplay);
+
         this.attrTranslations.forEach(([sel, attr, pl, en]) => {
             document.querySelectorAll(sel).forEach(el => {
-                // a revealed e-mail link is named by its address, not by "show address"
-                if (el.id === 'emailLink' && el.dataset.revealed === 'true') {
-                    const address = document.getElementById('emailDisplay')?.textContent || '';
+                if (isRevealedEmail(el)) {
+                    const address = emailDisplay?.textContent || '';
                     el.setAttribute(attr, (lang === 'en' ? 'Email: ' : 'E-mail: ') + address);
                     return;
                 }
@@ -147,6 +152,7 @@ const LanguageManager = {
                 });
             });
             this.dataEls?.forEach(el => {
+                if (isRevealedEmail(el)) return;
                 if (el.hasAttribute('data-en-html')) el.innerHTML = el.getAttribute('data-en-html');
                 else el.textContent = el.getAttribute('data-en');
             });
@@ -163,21 +169,20 @@ const LanguageManager = {
             });
             this.dataEls?.forEach(el => {
                 const original = this.originals.get(el);
-                if (original === undefined) return;
+                if (original === undefined || isRevealedEmail(el)) return;
                 if (el.hasAttribute('data-en-html')) el.innerHTML = original;
                 else el.textContent = original;
             });
         }
 
         this.attrEls?.forEach(({ el, attr, pl, en }) => {
+            if (isRevealedEmail(el)) return;
             const value = lang === 'en' ? en : pl;
             if (value !== null) el.setAttribute(attr, value);
         });
 
-        // Email display
-        const emailDisplay = document.getElementById('emailDisplay');
-        const emailLink = document.getElementById('emailLink');
-        if (emailDisplay && (!emailLink || emailLink.dataset.revealed !== 'true')) {
+        // Home page only: elsewhere the hidden address has its own data-en text
+        if (emailDisplay && !emailRevealed && !emailDisplay.hasAttribute('data-en')) {
             emailDisplay.textContent = lang === 'en' ? '[click]' : '[kliknij]';
         }
 
