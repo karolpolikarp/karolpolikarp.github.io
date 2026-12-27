@@ -1,0 +1,337 @@
+/* ================================================
+   ARTYKUŁ „MEAT API”: ilustracje, wykresy i pokaz „Zostań API”.
+   Ilustracje to zdjęcia, ryciny i obrazy z archiwów (domena publiczna, lista w źródłach artykułu).
+   Na wykresach czerwień oznacza człowieka, a zieleń AI. To, co pisze asystent AI, stoi wszędzie na jasnej kartce.
+   ================================================ */
+:root {
+    --ma-human: #7d1b24;
+    --ma-bar: #8b2329; /* człowiek na wykresach */
+    --ma-ai: var(--color-primary);
+    --ma-gold: #c9a962;
+    --ma-cream: #fbf1e0;
+    --ma-paper: #fffdf8;
+    --ma-ink: #221703;
+    --ma-letter: #f2e7cf;
+    --ma-sheet: clamp(1.5rem, 3vw, 2.5rem); /* margines kartki */
+    --ma-empty: var(--color-border);
+}
+
+[data-theme="dark"] {
+    --ma-ai: #35865f;
+    --ma-bar: #bd4a44;
+    --ma-letter: #fffdf8;
+    --ma-empty: #3f382e;
+}
+
+/* ---------- otwarcie: zdjęcie od brzegu do brzegu, tytuł wcięty w jego dolny róg i wysunięty pod zdjęcie; obok niego, tuż pod zdjęciem, podpis,
+   a niżej wstęp i badge z autorem ---------- */
+.ma-hero { display: grid; grid-template-columns: var(--art-inset) auto minmax(0, 1fr) var(--art-inset); }
+.ma-hero > *, .ma-opening > figcaption { grid-column: 2 / 4; }
+.ma-hero .art-crumbs { grid-row: 1; }
+/* w kodzie tytuł stoi przed zdjęciem, bo tak ma go przeczytać czytnik ekranu */
+.ma-opening { display: contents; }
+.ma-opening img { grid-area: 2 / 1 / auto / -1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.76; max-height: max(17rem, 62svh); object-fit: cover; object-position: 42% 100%; }
+/* podpis zaraz pod zdjęciem, dopiero potem tytuł */
+.ma-opening figcaption { grid-row: 3; margin-top: 0.7rem; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+.ma-hero .art-title {
+    grid-row: 4;
+    width: fit-content;
+    margin: 0.2em 0 0 -0.035em; /* szeryf litery M równo z tekstem pod nim */
+    font-size: 21.8vw;
+    line-height: 0.8;
+    white-space: nowrap;
+}
+.ma-hero .art-deck { grid-row: 5; }
+.ma-hero .art-meta { grid-row: 6; margin-top: var(--space-lg); }
+.ma-hero .art-toc { grid-area: 7 / 1 / auto / -1; margin-top: var(--space-3xl); }
+
+@media (min-width: 600px) and (max-width: 1079px) {
+    .ma-opening img { aspect-ratio: 16 / 10; }
+    .ma-hero .art-title { font-size: min(22vw, 11.6rem); }
+}
+
+/* telefon poziomo: niski kadr zaczyna się nad głowami */
+@media (min-width: 600px) and (max-width: 1079px) and (max-height: 560px) { .ma-opening img { object-position: 42% 62%; } }
+
+@media (min-width: 1080px) {
+    /* tytuł bierze lewe dwie trzecie: góra liter jest wcięta w róg zdjęcia, dół wystaje pod nie, a w miejscu obok stoi podpis; wstęp mieści się w jednym wierszu */
+    .ma-opening img { aspect-ratio: auto; height: 24rem; max-height: none; object-position: 50% max(-22vw, 100%); } /* kadr zaczyna się tuż nad głowami */
+    @supports (height: 1svh) { .ma-opening img { height: clamp(24rem, 100svh - 24rem, 48rem); } }
+    .ma-hero .art-title {
+        position: relative;
+        z-index: 0;
+        grid-area: 2 / 2 / 4 / 3;
+        align-self: end;
+        margin-top: 0;
+        padding: 0.17em 0.14em 0 0;
+        font-size: min(14.4vw, 13.2rem);
+    }
+    /* pole w kolorze strony pod tytułem sięga od lewej krawędzi okna i rzuca cień na zdjęcie */
+    .ma-hero .art-title::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 -50vw; border-top-right-radius: calc(var(--art-r) * 1.6); background: var(--color-bg); box-shadow: 0 -8px 34px -6px rgb(0 0 0 / 0.6); clip-path: inset(-60px -60px 0 0); }
+    /* tło podpisu zakrywa cień pod zdjęciem, więc pole tytułu nie odcina się od strony */
+    .ma-opening > figcaption { position: relative; grid-column: 3 / -1; min-height: 5.4rem; margin: 0; padding: 0.8rem max(2rem, 100% - 25rem) 0 0; background: var(--color-bg); text-wrap: pretty; }
+    .ma-hero .art-deck { margin-top: 1.7rem; font-size: min(2.35vw, 1.78rem); }
+}
+
+/* ---------- mail: jedno zdanie, cztery akapity, jedno zdanie ---------- */
+.ma-letter { display: grid; gap: var(--space-xl); }
+.ma-letter b { display: block; margin-bottom: var(--space-sm); font-size: var(--text-lg); font-weight: 600; line-height: 1.4; }
+.ma-said p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 600; line-height: 1.15; color: var(--color-burgundy); text-wrap: balance; }
+[data-theme="dark"] .ma-said p { color: var(--color-accent-light); }
+.ma-paper { padding: var(--ma-sheet); border-radius: 5px; box-shadow: var(--art-lift); background: var(--ma-letter); color: var(--ma-ink); }
+.ma-paper p { margin: 0 0 1em; font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.6; color: inherit; }
+.ma-paper p:last-child { margin: 0; }
+.ma-paper--short p { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+
+@media (max-width: 899px) {
+    /* dwie kartki to dwaj różni asystenci, więc się nie stykają; uwaga pod mailem należy do maila */
+    .ma-papers { display: grid; gap: var(--space-lg); }
+    .ma-letter figcaption { margin: 0; }
+}
+
+@media (min-width: 900px) {
+    /* trzy kolumny od jednej linii, więc czyta się je od lewej: zdanie, mail, zdanie */
+    .ma-letter { grid-template-columns: minmax(0, 5fr) minmax(0, 9fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); }
+    .ma-said { padding-top: var(--ma-sheet); }
+    .ma-paper--short { align-self: start; }
+    .ma-papers { display: contents; }
+    .ma-letter figcaption { grid-column: 2 / -1; margin: 0; }
+}
+
+@media (min-width: 900px) and (max-width: 1079px) {
+    /* najwęższa kartka: „Termin:” ma się zmieścić w wierszu */
+    .ma-paper--short p { font-size: 1.55rem; }
+}
+
+@media (min-width: 1080px) {
+    /* kartka stoi w kolumnie tekstu */
+    .ma-letter { grid-template-columns: minmax(min(14rem, 22%), 19rem) minmax(0, 1fr) minmax(0, 15rem); column-gap: 3.5rem; }
+    /* kolumny wiersza, więc lewy brzeg kartki i tekstu jest ten sam przy każdej szerokości */
+    @supports (grid-template-columns: subgrid) {
+        .ma-letter { grid-template-columns: subgrid; column-gap: 0; }
+        .ma-said { grid-column: wide-start / head-end; }
+        .ma-papers { grid-column: text-start / wide-end; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); column-gap: 3.5rem; }
+        .ma-letter figcaption { grid-column: text-start / wide-end; }
+    }
+}
+
+/* ---------- rozbiór: rycina anatomiczna jak plansza u rzeźnika ---------- */
+.ma-cuts { display: grid; gap: var(--space-2xl); }
+.ma-cuts figcaption { position: relative; margin-top: calc(var(--art-mat-w) + 0.9rem); } /* nad cieniem ramy */
+.ma-cuts figcaption > span:first-child { display: block; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+/* rama jak przy innych obrazach, ale wokół całej planszy, żeby numery zostały na swoich miejscach ryciny */
+.ma-body { position: relative; isolation: isolate; margin: var(--art-mat-w); }
+.ma-body::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--art-mat-w)); border-radius: var(--art-r); background: var(--art-mat); box-shadow: 0 0 0 1px var(--art-mat-line), var(--art-lift); }
+.ma-body img { display: block; width: 100%; height: auto; }
+.ma-body b {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: clamp(1.9rem, 7.4vw, 2.7rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ma-human);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 4.2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+/* kreska od numeru do miejsca na rycinie: jasny brzeg pod spodem, żeby było ją widać na ciemnych mięśniach */
+.ma-body svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ma-human); }
+.ma-body path { fill: none; stroke: #fff8ea; stroke-width: 5; vector-effect: non-scaling-stroke; }
+.ma-body path + path { stroke: var(--ma-human); stroke-width: 2; }
+.ma-cuts ol { display: grid; gap: var(--space-lg) var(--space-2xl); margin: 0; padding: 0; list-style: none; counter-reset: ma; }
+.ma-cuts li { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); align-items: center; align-content: start; counter-increment: ma; }
+/* na liście obok ryciny te same czerwone kółka co na niej */
+.ma-cuts li::before {
+    content: counter(ma);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--ma-human);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+.ma-cuts li b { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.ma-cuts li span { grid-column: 2; margin-top: var(--space-xs); max-width: 40ch; font-size: var(--text-lg); line-height: 1.5; }
+
+@media (min-width: 640px) and (max-width: 1079px) {
+    .ma-cuts ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1080px) {
+    .ma-cuts { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); }
+}
+
+/* ---------- centaur i odwrócony centaur ---------- */
+.ma-pair { display: grid; gap: var(--space-2xl); }
+.ma-pair figure { margin: 0; }
+.ma-pair img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; padding: var(--art-mat-w); border-radius: var(--art-r); background: var(--art-mat); box-shadow: 0 0 0 1px var(--art-mat-line), var(--art-lift); }
+.ma-pair figcaption { margin-top: 0.9rem; }
+.ma-pair b { display: block; margin-bottom: var(--space-xs); font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+
+/* na telefonie także te obrazy są szersze od tekstu, podpisy zostają na jego marginesach */
+@media (max-width: 639px) {
+    .ma-cuts > figure, .ma-pair > figure { margin-inline: -0.75rem; }
+    :is(.ma-cuts, .ma-pair) figcaption { margin-inline: 0.75rem; }
+}
+
+/* ---------- liczby ---------- */
+.ma-waffles { display: grid; gap: var(--space-2xl); }
+.ma-svg { display: block; width: 100%; height: auto; }
+.ma-waffle strong { display: block; font-family: var(--font-serif); font-size: clamp(3.4rem, 7vw, 5.4rem); font-weight: 700; line-height: 1; color: var(--ma-bar); }
+.ma-waffle--ai strong { color: var(--ma-ai); }
+.ma-waffle p { margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-lg); line-height: 1.5; }
+.ma-dot { fill: var(--ma-empty); }
+.ma-dot--human { fill: var(--ma-bar); }
+.ma-dot--ai { fill: var(--ma-ai); }
+
+.ma-hours { display: grid; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.ma-hour { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); align-items: baseline; font-size: var(--text-lg); line-height: 1.4; }
+.ma-hour b { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+.ma-hour::after { content: ''; grid-column: 1 / -1; width: calc(var(--h) / 2.3 * 100%); height: 2.4rem; border-radius: 0 6px 6px 0; background: var(--ma-gold); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ma-hour--r::after { background: var(--ma-bar); }
+
+@media (min-width: 1080px) {
+    /* odstęp maleje przy 1080–1144 px razem z lewą kolumną wiersza, więc słupki zaczynają się tam, gdzie tekst */
+    .ma-hour { grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr); gap: 0 clamp(2rem, 100% / 3 - 298.7px, 3.5rem); align-items: center; }
+    /* liczba stoi zaraz za swoim słupkiem, a najdłuższy kończy się równo z tekstem */
+    .ma-hour::after { grid-column: 2; grid-row: 1; width: calc(var(--h) / 2.3 * (100% - 8rem)); height: 3.4rem; }
+    .ma-hour b { grid-column: 2; grid-row: 1; margin-left: calc(var(--h) / 2.3 * (100% - 8rem) + 1rem); }
+}
+
+@media (min-width: 640px) {
+    /* podpis w dwóch wierszach nie spycha jednego wykresu poniżej drugiego */
+    .ma-waffle { display: flex; flex-direction: column; }
+    .ma-waffle .ma-svg { margin-top: auto; }
+    .ma-pair, .ma-waffles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+}
+
+@media (min-width: 800px) {
+    .ma-pair, .ma-waffles { gap: var(--space-3xl); }
+}
+
+/* ---------- pokaz „Zostań API” ---------- */
+.ma-demo h3 { margin-block: 0 var(--space-md); font-family: var(--font-serif); font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.1rem); font-weight: 600; line-height: 1.15; }
+.ma-demo-intro { max-width: var(--art-text); margin-block: 0 var(--space-xl); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.15rem); line-height: 1.65; }
+.ma-demo [hidden] { display: none !important; }
+/* wniosek pojawia się po kliknięciu, a nie przy przewijaniu, więc zakreślenie jest od razu całe */
+.ma-demo .art-hl { animation: none !important; }
+.ma-demo [data-after] { scroll-margin-bottom: 28px; }
+
+.ma-log { display: grid; gap: var(--space-md); margin-block: 0; padding: 0; list-style: none; }
+.ma-log li { padding: var(--space-lg); border-radius: var(--art-r); background: var(--ma-paper); color: var(--ma-ink); }
+.ma-log b { display: block; margin-bottom: var(--space-sm); font-size: var(--text-lg); }
+:is(.ma-log, .ma-window) div { font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.6; }
+
+/* człowiek (czerwone pole) stoi między kartkami dwóch asystentów */
+.ma-stage { position: relative; display: grid; scroll-margin-bottom: 12px; }
+.ma-window, .ma-you { padding: var(--space-lg); }
+.ma-window { display: flex; flex-direction: column; min-width: 0; border-radius: var(--art-r) var(--art-r) 0 0; background: var(--ma-paper); box-shadow: var(--art-lift); color: var(--ma-ink); }
+.ma-you ~ .ma-window { border-radius: 0 0 var(--art-r) var(--art-r); } /* zaokrąglone tylko rogi zewnętrzne, przy czerwonym polu kartki stykają się równo */
+/* kartka, z której się kopiuje albo na którą się wkleja */
+.ma-window:has(.is-active) { box-shadow: inset 0 0 0 5px var(--ma-gold), var(--art-lift); }
+.ma-window > b { margin-bottom: var(--space-sm); font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+.ma-screen { flex: 1; }
+.ma-screen.is-waiting { display: grid; place-items: center; border: 2px dashed #b7a98a; border-radius: 8px; }
+
+/* wyrównane do góry: przycisk nie ucieka spod kursora, gdy okno obok rośnie razem z odpowiedzią */
+.ma-you {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-md);
+    z-index: 1;
+    background: var(--ma-human);
+    color: var(--ma-cream);
+}
+.ma-you button { touch-action: manipulation; width: 100%; min-height: 54px; padding: 0 var(--space-md); border-radius: 8px; font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+.ma-you [data-act="next"] { background: var(--ma-gold); color: var(--ma-ink); }
+.ma-you [data-act="next"]:hover { background: #dcc182; }
+.ma-you [data-act="next"].is-sign { background: var(--ma-cream); color: var(--ma-human); }
+.ma-you [data-act="next"].is-sign:hover { background: #fff; }
+.ma-you [data-act="stop"] { background: rgba(48, 6, 12, 0.6); box-shadow: inset 0 0 0 2px var(--ma-cream); color: var(--ma-cream); }
+.ma-you [data-act="stop"]:hover { background: rgba(48, 6, 12, 0.9); }
+.ma-you button:focus-visible { outline: 3px solid var(--ma-cream); outline-offset: 3px; }
+.ma-you button:active { transform: translateY(1px); }
+.ma-clip { margin: 0; padding: var(--space-md) 0; border: 2px dashed var(--ma-cream); border-radius: 8px; background: rgba(48, 6, 12, 0.6); font-size: var(--text-lg); line-height: 1.4; text-align: center; }
+.ma-clip.is-full { border-style: solid; background: var(--ma-paper); color: var(--ma-ink); font-weight: 700; }
+
+.ma-result { scroll-margin-bottom: 20px; max-width: 62ch; margin: 0; font-size: clamp(1.1rem, 1.05rem + 0.4vw, 1.25rem); font-weight: 500; line-height: 1.6; }
+.ma-change { scroll-margin-bottom: 28px; }
+.ma-screen { scroll-margin-top: 3rem; }
+/* w zapisie rozmowy (bez JavaScriptu i na wydruku) nikt nie klika, więc zmiana jest zaznaczona od razu */
+.ma-log .ma-change { font-weight: 700; text-decoration: underline; }
+/* po zakończeniu widać, gdzie przeszła zmiana */
+.is-done .ma-change { padding: 0.05em 0.2em; border-radius: 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--art-mark); color: var(--art-mark-text); font-weight: 700; }
+
+@media (min-width: 1080px) {
+    .ma-stage { grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr); isolation: isolate; }
+    /* jeden cień pod całym pokazem, nie trzy osobne */
+    .ma-stage::before { content: ''; z-index: -1; grid-area: 1 / 1 / 2 / -1; border-radius: var(--art-r); box-shadow: var(--art-lift); }
+    .ma-you { grid-area: 1 / 2; padding-top: calc(var(--space-lg) + 2rem); }
+    .ma-window { grid-area: 1 / 1; padding: var(--space-xl); border-radius: var(--art-r) 0 0 var(--art-r); box-shadow: none; }
+    .ma-window:has(.is-active) { box-shadow: inset 0 0 0 5px var(--ma-gold); }
+    .ma-you ~ .ma-window { grid-area: 1 / 3; border-radius: 0 var(--art-r) var(--art-r) 0; }
+    .ma-screen { min-height: 16.5rem; }
+    .ma-result { position: relative; grid-row: 2; grid-column: 1 / -1; padding-top: var(--space-lg); }
+}
+
+@media (max-width: 1079px) {
+    /* na telefonie i tablecie wynik stoi od razu pod przyciskami, a okna trzymają wysokość, więc przyciski nie uciekają spod palca */
+    .ma-screen { min-height: 11.75rem; }
+    /* miejsce na odpowiedź od początku; gdy i tak wychodzi poza ekran, dowija ją skrypt */
+    .ma-screen[data-screen="right"] { min-height: 15rem; }
+    /* oba okna mają zmieścić się na ekranie, więc przyciski stoją obok siebie */
+    .ma-window { padding: var(--space-md); }
+    .ma-you { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); padding: var(--space-md); }
+    .is-done .ma-result { padding-block: var(--space-lg); }
+    /* wynik rozdziela pokaz na dwa bloki, każdy ma swoje rogi */
+    .is-done .ma-you { border-radius: 0 0 var(--art-r) var(--art-r); }
+    .is-done .ma-you ~ .ma-window { border-radius: var(--art-r); }
+    .ma-clip { grid-column: 1 / -1; padding: var(--space-sm); }
+    .is-done .ma-you button { grid-column: 1 / -1; }
+    .ma-you button { padding-inline: var(--space-sm); }
+    /* podpowiedź sprzed pierwszego ruchu zostaje tylko dla czytnika ekranu */
+    .ma-stage:not(.is-done) .ma-result { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* wysoki kontrast: ramki okien i przycisków są z cienia, którego ten tryb nie rysuje */
+@media (forced-colors: active) {
+    .ma-body b, .ma-paper, .ma-hour::after, .ma-dot { forced-color-adjust: none; }
+    .ma-window, .ma-you button { border: 2px solid CanvasText; }
+    .ma-window:has(.is-active) { outline: 3px solid Highlight; outline-offset: -5px; }
+}
+
+/* na papierze: pełny zapis rozmowy zamiast przycisków */
+@media print {
+    [data-theme="dark"] { --ma-empty: #e5ded3; --ma-ai: var(--color-primary); --ma-bar: #8b2329; }
+    .ma-opening img { max-height: 20rem; }
+    .ma-letter .ma-paper { background: none; border: 1px solid var(--color-border); }
+    [data-theme="dark"] .ma-said p { color: var(--color-burgundy); }
+    .ma-demo .ma-stage, .ma-demo .ma-only-live { display: none !important; }
+    .ma-demo .ma-log[hidden] { display: grid !important; }
+    /* na papierze jest cała rozmowa, więc i wniosek z niej */
+    .ma-demo [data-after="signed"] { display: block !important; }
+    .ma-demo [data-after="stopped"] { display: none !important; }
+    .ma-body { max-width: 22rem; }
+    .ma-pair, .ma-waffles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+    .ma-letter { break-inside: auto; } /* mail jest wysoki: dzieli się między kartkami, nie w środku kartki */
+    .ma-paper, .ma-body, .ma-cuts, .ma-log li, .ma-pair figure { break-inside: avoid; }
+    .ma-body { margin: 0; }
+    .ma-body::before { content: none; }
+    .ma-pair img { padding: 0; }
+    .ma-log li { background: none; border: 1px solid var(--color-border); color: var(--color-text); }
+    .ma-body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

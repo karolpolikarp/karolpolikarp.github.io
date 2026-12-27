@@ -20,7 +20,8 @@ const casePages = [...Deno.readDirSync(new URL(`${L.CASE_DIR}/`, ROOT))]
   .map((e) => `${L.CASE_DIR}/${e.name}/index.html`)
   .filter(exists)
   .sort();
-const assetPages = [...L.PAGES_WITH_ASSETS, ...casePages];
+const articles = L.articlePagePaths(ROOT);
+const assetPages = [...L.PAGES_WITH_ASSETS, ...casePages, ...articles];
 const allPages = [...assetPages, "404.html"];
 
 // ---------- 1. one ?v= value per file across all pages ----------
@@ -53,15 +54,22 @@ Deno.test("negative: broken JSON-LD throws", () => {
 // ---------- 3. one date: sitemap = ProfilePage.dateModified = llms.txt ----------
 Deno.test("repo: sitemap lastmod, ProfilePage dateModified and llms.txt date agree", () => {
   const home = L.profileDateModified(read("index.html"));
-  const sitemap = L.sitemapLastmods(read("sitemap.xml"));
+  const sitemap = L.sitemapDates(read("sitemap.xml"));
   const llms = L.llmsDate(read("llms.txt"));
   assert.ok(home, "ProfilePage.dateModified present");
-  assert.deepEqual([...new Set(sitemap)], [home], "sitemap.xml <lastmod>");
   assert.equal(llms, home, "llms.txt Aktualizacja");
+  // an article has its own date: a later change of the home page does not make the article newer
+  const own = Object.fromEntries(articles.map((p) => { const ld = L.articleData(read(p)); return [ld.url, ld.dateModified]; }));
+  for (const [url, date] of Object.entries(own)) {
+    assert.ok(date, `${url}: dateModified`);
+    assert.equal(sitemap[url], date, `sitemap.xml <lastmod> of ${url}`);
+  }
+  for (const [url, date] of Object.entries(sitemap)) if (!(url in own)) assert.equal(date, home, `sitemap.xml <lastmod> of ${url}`);
 });
 Deno.test("negative: date helpers read what they should", () => {
   assert.equal(L.profileDateModified('<script type="application/ld+json">{"@graph":[{"@type":"ProfilePage","dateModified":"2020-01-02"}]}</script>'), "2020-01-02");
   assert.deepEqual(L.sitemapLastmods("<url><lastmod>2020-01-01</lastmod></url>"), ["2020-01-01"]);
+  assert.deepEqual(L.sitemapDates("<url><loc>https://a.pl/</loc>\n<lastmod>2020-01-01</lastmod></url><url><loc>https://a.pl/b/</loc></url>"), { "https://a.pl/": "2020-01-01", "https://a.pl/b/": null });
   assert.equal(L.llmsDate("# x\r\nAktualizacja: 2020-01-03\r\n"), "2020-01-03");
 });
 

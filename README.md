@@ -14,6 +14,8 @@ tools built along the way.
   - **tools**: smaller open tools and scripts;
   - **Data Science**: notebook projects in a bento grid.
 - **Public talks** (`#wystapienia`): conferences, webinars and expert meetings, 2025-2026.
+- **Writing** (`/teksty/`): articles (`/teksty/<slug>/`, PL and EN, with sources), case studies on how news travels, and the
+  newsletter sign-up.
 - **Contact** (`#kontakt`): email (obfuscated against scrapers), GitHub, LinkedIn.
 - Case studies at `/case/<slug>/` are written but not published yet („wkrótce”, `noindex`).
 - About / Skills / Blog sections exist in the markup but are hidden for now.

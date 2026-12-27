@@ -1,0 +1,510 @@
+/* ================================================
+   ARTYKUŁY (/teksty/<slug>/): układ do czytania, wspólny dla kolejnych tekstów.
+   Kolory, kroje i odstępy bierze z tokenów w /style.css (ładowany wcześniej).
+   Ilustracje danego artykułu mają własny plik obok jego index.html.
+   ================================================ */
+:root {
+    --art-text: 40rem;
+    --art-inset: max(1.25rem, (100% - 40rem) / 2); /* margines pasów: ten sam brzeg co w .art-row */
+    --art-part-gap: clamp(4.25rem, 7.5vw, 6.75rem); /* odstęp nad każdym początkiem części i nad ostatnią myślą */
+    --art-mark: #e6c46c;
+    --art-mark-text: #221703;
+    /* Verde Alpi w układzie z motywu strony i z ostrą fakturą; zasłona trzyma kontrast tekstu */
+    --art-stone: url("/assets/images/materials/verde-wide.webp?v=1");
+    --art-veil: linear-gradient(rgba(2, 32, 19, 0.42), rgba(2, 32, 19, 0.42));
+    --art-stone-base: #182c1e; /* średni kolor płyty: widać go, zanim plik się wczyta albo gdy go zabraknie */
+    --art-on-stone: #fbf3dc;
+    --art-green: #004d2b; /* zieleń strony, w obu motywach ta sama: pas puenty i badge */
+    --art-accent: var(--color-primary); /* numery w spisie treści i puenty */
+    /* oprawa: miękkie rogi, jasne passe-partout i cień, jakby odbitka wisiała tuż przed ścianą */
+    --art-r: clamp(8px, 0.9vw, 12px);
+    --art-mat: #fffefb;
+    --art-mat-line: #ddd3c0;
+    --art-mat-w: clamp(7px, 1.1vw, 15px);
+    --art-lift: 0 2px 5px rgb(52 38 14 / 0.12), 0 26px 44px -20px rgb(52 38 14 / 0.42);
+    --art-cast: linear-gradient(rgb(20 30 18 / 0.24), rgb(20 30 18 / 0.07) 45%, transparent); /* cień pasa marmuru i zielonego pasa na stronę pod nimi, równy na całej szerokości okna */
+    --art-halo: 0 0 0.45em rgb(1 22 13 / 0.95), 0 0 0.16em rgb(1 22 13 / 0.8); /* przygasza żyły tuż przy literach na marmurze */
+}
+
+/* gęsty albo szeroki ekran (także laptop ze skalowaniem 125%): ten sam kamień w dwa razy większym pliku, żeby żyły zostały ostre */
+@media (min-resolution: 1.2dppx), (min-width: 1441px) {
+    :root { --art-stone: url("/assets/images/materials/verde-wide-2x.webp?v=1"); }
+}
+/* pasek nawigacji jest przyklejony do góry: cel linku i element z fokusem nie chowają się pod nim */
+html { scroll-padding-top: 6.25rem; }
+
+/* gładkie tło jak w sekcjach strony głównej: zakrywa siatkę kropek z `body` */
+.article { background: var(--color-bg); overflow-wrap: anywhere; font-variant-numeric: lining-nums; padding: calc(var(--space-3xl) + 32px) 0 var(--space-4xl); }
+
+/* ciemny motyw: w każdej części miękkie zielone i ciepłe światło z dwóch stron, na przemian; gaśnie przed końcem części,
+   więc nie widać żył, kropek ani krawędzi */
+[data-theme="dark"] .art-sec {
+    --art-a: 100%;
+    --art-b: 0%;
+    background:
+        radial-gradient(ellipse 62% 32% at var(--art-a) 34%, var(--art-glow-green), transparent),
+        radial-gradient(ellipse 58% 28% at var(--art-b) 70%, var(--art-glow-warm), transparent);
+}
+[data-theme="dark"] .art-sec:nth-of-type(odd) { --art-a: 0%; --art-b: 100%; }
+[data-theme="dark"] {
+    --art-mat: #211d17;
+    --art-mat-line: rgb(251 241 224 / 0.2);
+    --art-lift: 0 2px 6px rgb(0 0 0 / 0.5), 0 30px 54px -18px rgb(0 0 0 / 0.95);
+    --art-cast: linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.25) 45%, transparent);
+}
+[data-theme="dark"] { --art-accent: #6fc497; --art-glow-green: rgb(24 112 74 / 0.34); --art-glow-warm: rgb(196 166 110 / 0.13); }
+
+/* w tych zakresach menu łamie się na dwa wiersze i pasek jest wyższy, więc okruszki schodzą pod niego */
+@media (max-width: 339px), (min-width: 769px) and (max-width: 869px) {
+    html { scroll-padding-top: 8.25rem; }
+    .article { padding-top: calc(var(--space-3xl) + 72px); }
+}
+
+/* Artykuł to wstęp i numerowane części. Każda część zaczyna się pasem marmuru z numerem i tytułem (.art-chapter),
+   a dalej idą wiersze (.art-row). Na szerokim ekranie tekst stoi w prawej kolumnie (lewa jest na śródtytuł, jeśli część go ma); ilustracje i zestawienia biorą obie kolumny, więc wszystko ma jeden lewy brzeg.
+   Na wąskim ekranie zostaje jedna kolumna. */
+.art-row {
+    display: grid;
+    grid-template-columns:
+        [full-start] minmax(1.25rem, 1fr)
+        [wide-start text-start] min(100% - 2.5rem, var(--art-text)) [text-end wide-end]
+        minmax(1.25rem, 1fr) [full-end];
+}
+
+.art-row > * { grid-column: text; min-width: 0; }
+.art-row > .art-wide { grid-column: wide; }
+.art-row > .art-full { grid-column: full; }
+
+/* znosi globalne `section { padding: 6rem 0; scroll-margin-top: 100px }`: odstęp od paska daje scroll-padding-top */
+.art-sec { margin-top: var(--art-part-gap); padding: 0; scroll-margin-top: 0; }
+.art-row + .art-band { margin-top: var(--art-part-gap); }
+.art-sec--intro { margin-top: clamp(3.5rem, 6vw, 5rem); }
+/* pas styka się z marmurem następnej części, bez wąskiego paska tła między nimi */
+.art-sec:has(> .art-band:last-child) + .art-sec { margin-top: 0; }
+
+@media (min-width: 700px) and (max-width: 1079px) {
+    :root { --art-inset: max(2rem, (100% - 48rem) / 2); }
+    .art-row {
+        grid-template-columns:
+            [full-start] minmax(2rem, 1fr)
+            [wide-start text-start] min(100% - 4rem, var(--art-text)) [text-end] minmax(0, 8rem) [wide-end]
+            minmax(2rem, 1fr) [full-end];
+    }
+}
+
+@media (min-width: 1080px) {
+    :root { --art-inset: max(2.5rem, (100% - 70.5rem) / 2); }
+    .art-row {
+        --art-cols:
+            [full-start] minmax(2.5rem, 1fr)
+            [wide-start] minmax(min(14rem, 22%), 19rem) [head-end] minmax(2rem, 3.5rem)
+            [text-start] minmax(min(34rem, 56%), var(--art-text)) [text-end]
+            minmax(0, 8rem) [wide-end]
+            minmax(2.5rem, 1fr) [full-end];
+        grid-template-columns: var(--art-cols);
+    }
+    .art-row > h3 { grid-column: wide-start / head-end; grid-row: 1; align-self: start; }
+    .art-row > .art-body { grid-row: 1; }
+    /* śródtytuł towarzyszy tekstowi, dopóki ten się przewija */
+    .art-row > h3 { position: sticky; top: 7.25rem; }
+}
+
+/* ---------- nagłówek ---------- */
+.art-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: 1rem;
+}
+
+.art-crumbs a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+[data-theme="dark"] .art-crumbs a { color: var(--color-accent); }
+
+@font-face {
+    font-family: "Playfair zapas"; /* zanim wczyta się Playfair (albo gdy jest zablokowany), Georgia zajmuje tyle samo miejsca */
+    src: local("Georgia Bold"), local("Georgia-Bold");
+    font-weight: 700;
+    size-adjust: 87%;
+}
+
+.art-title {
+    margin: 0;
+    overflow-wrap: normal;
+    font-family: "Playfair Display", "Playfair zapas", serif;
+    font-size: clamp(3rem, 10vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+}
+
+.art-deck {
+    margin: var(--space-lg) 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); }
+
+/* badge: zielona tabliczka z literami AI na złotym polu (dla oka: czytnik ekranu czyta samo zdanie) */
+.art-badge {
+    display: inline-flex;
+    margin: 0;
+    border-radius: var(--art-r);
+    overflow: hidden;
+    background: var(--art-green);
+    box-shadow: var(--art-lift);
+    color: var(--art-on-stone);
+    font-size: clamp(1rem, 0.94rem + 0.28vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+.art-badge::before {
+    content: "AI";
+    content: "AI" / "";
+    display: grid;
+    place-items: center;
+    padding: 0 0.5em;
+    background: var(--art-mark);
+    color: var(--art-mark-text);
+    font-family: var(--font-serif);
+    font-size: 1.45em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.art-badge span { padding: 0.6em 0.85em 0.62em; }
+
+.art-byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-lg);
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+.art-byline b { font-weight: 700; }
+
+/* ---------- tekst ---------- */
+.art-body > p {
+    margin: 0 0 1.2em;
+    font-size: clamp(1.12rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.68;
+    color: var(--color-text);
+}
+
+.art-body > :last-child { margin-bottom: 0; }
+
+/* wniosek z ilustracji: zaraz pod nią i od tej samej krawędzi */
+.art-after { max-width: var(--art-text); margin: var(--space-2xl) 0 0; font-size: clamp(1.12rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.68; }
+.article :is(p, li span) { text-wrap: pretty; }
+.article :is(.art-deck, .art-toc b) { text-wrap: balance; }
+.art-row + .art-row { margin-top: var(--space-2xl); }
+
+/* śródtytuł w części */
+.art-row > h3 {
+    margin: 0 0 var(--space-lg);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+/* ---------- zielony marmur: tylko początek każdej części ---------- */
+.art-chapter {
+    background: var(--art-veil), var(--art-stone) var(--art-cut, 50%) var(--art-cut, 50%) / var(--art-size, cover) var(--art-stone-base);
+    color: var(--art-on-stone);
+}
+
+/* spis treści na tle strony: numer, tytuł i zdanie o tym, co jest w części */
+.art-toc { padding: 0 var(--art-inset); }
+.art-toc p { margin: 0 0 var(--space-lg); font-family: var(--font-serif); font-size: clamp(1.9rem, 1.6rem + 1.1vw, 2.5rem); font-weight: 700; line-height: 1.1; }
+.art-toc ol { display: grid; gap: var(--space-md); margin: 0; padding: 0; list-style: none; counter-reset: art; }
+.art-toc li { counter-increment: art; }
+.art-toc a { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); padding: var(--space-sm) 0; color: inherit; text-decoration: none; }
+.art-toc a::before { content: counter(art); grid-row: 1 / 3; font-family: var(--font-serif); font-size: 2.9rem; font-weight: 700; line-height: 0.8; color: var(--art-accent); }
+.art-toc b { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.22; text-decoration: underline 2px; text-decoration-color: color-mix(in srgb, var(--art-accent) 45%, transparent); text-underline-offset: 0.2em; }
+.art-toc span { margin-top: 0.5em; font-size: var(--text-lg); line-height: 1.45; }
+.art-toc a:hover b { text-decoration-color: var(--art-accent); }
+.art-toc a:focus-visible { outline: 3px solid var(--art-accent); outline-offset: 4px; }
+
+@media (min-width: 700px) { .art-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-2xl); } }
+@media (min-width: 1080px) { .art-toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); } }
+
+/* początek części; płyta ma stałą skalę, więc także na telefonie każda część pokazuje inny jej fragment */
+.art-row > .art-chapter {
+    --art-size: max(100%, 56rem) auto;
+    position: relative;
+    grid-column: full;
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+    padding: clamp(2.5rem, 5.5vw, 4.5rem) var(--art-inset);
+}
+.art-chapter b { font-family: var(--font-serif); font-size: clamp(5rem, 3.6rem + 6vw, 10rem); font-weight: 700; line-height: 0.8; color: var(--art-mark); text-shadow: var(--art-halo); }
+.art-chapter h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.5rem); font-weight: 700; line-height: 1.06; color: inherit; text-wrap: balance; text-shadow: var(--art-halo); }
+
+@media (min-width: 1080px) {
+    /* te same kolumny co w wierszu, więc tytuł zaczyna się tam, gdzie tekst pod nim */
+    .art-row > .art-chapter { grid-template-columns: var(--art-cols); column-gap: 0; padding-inline: 0; }
+    .art-chapter b { grid-column: wide-start / head-end; }
+    .art-chapter h2 { grid-column: text-start / wide-end; }
+}
+
+/* każda część ma inny fragment tej samej płyty */
+.art-sec:nth-of-type(2) { --art-cut: 12%; }
+.art-sec:nth-of-type(3) { --art-cut: 88%; }
+.art-sec:nth-of-type(4) { --art-cut: 34%; }
+.art-sec:nth-of-type(5) { --art-cut: 66%; }
+.art-sec:nth-of-type(6) { --art-cut: 0%; }
+.art-sec:nth-of-type(7) { --art-cut: 78%; }
+
+.art-body a,
+.art-fig figcaption a,
+.art-sources a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+[data-theme="dark"] :is(.art-body a, .art-fig figcaption a, .art-sources a) { color: inherit; text-decoration-color: var(--color-accent); }
+
+:is(.art-body a, .art-fig figcaption a, .art-sources a):hover { text-decoration-thickness: 2px; }
+
+/* ---------- wyróżnienia: zakreślacz w zdaniu i myśl na całą szerokość ---------- */
+.art-hl {
+    padding: 0.06em 0.16em;
+    border-radius: 0.2em;
+    background: linear-gradient(var(--art-mark), var(--art-mark)) 0 100% / 100% 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--art-mark-text);
+    font-weight: 600;
+}
+
+/* puenta: jedno zdanie w każdej części, dużym pismem na szerokość obu kolumn, między dwiema liniami, ze złotą kreską pod sednem */
+.art-row > .art-key {
+    grid-column: wide;
+    margin: 0;
+    padding: var(--space-xl) 0;
+    border-block: 2px solid var(--art-accent);
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+.art-key .art-hl {
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(var(--art-mark), var(--art-mark)) 0 97% / 100% 0.13em no-repeat; /* kreska pod literami, nie za nimi: na złocie kremowe litery byłyby nieczytelne */
+    color: inherit;
+    font-weight: inherit;
+}
+/* teza i ostatnia myśl: największe pismo na gładkim zielonym pasie przez całą stronę */
+.art-row > .art-key--main {
+    grid-column: 1 / -1;
+    padding: clamp(2.6rem, 5vw, 4.2rem) var(--art-inset);
+    position: relative;
+    border: 0;
+    background: var(--art-green);
+    color: var(--art-on-stone);
+    font-size: clamp(2.05rem, 1.25rem + 3vw, 3.75rem);
+    line-height: 1.14;
+}
+.art-key--main .art-hl { background: none; color: var(--art-mark); }
+
+.art-row > :is(.art-chapter, .art-key--main)::after { content: ''; position: absolute; inset: 100% 0 auto; height: 2.2rem; background: var(--art-cast); pointer-events: none; }
+
+/* ---------- ilustracje ---------- */
+.art-fig { margin: 0; }
+
+.art-fig figcaption {
+    max-width: 62ch;
+    text-wrap: balance;
+    margin: 0.9rem 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--color-text);
+}
+
+/* zdjęcia, ryciny i obrazy z archiwów: oprawiona odbitka, przy niej zdanie łączące ją z tekstem, a potem autor i rok.
+   Obraz od brzegu do brzegu nie ma oprawy */
+.art-plate img { display: block; width: 100%; height: auto; }
+.art-plate:not(.art-plate--full) img { padding: var(--art-mat-w); border-radius: var(--art-r); background: var(--art-mat); box-shadow: 0 0 0 1px var(--art-mat-line), var(--art-lift); }
+/* podpis innym krojem niż tekst, żeby pod obrazem na całą szerokość nie wyglądał jak kolejny akapit */
+.art-plate figcaption > span:first-child { display: block; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.art-credit { display: block; margin-top: var(--space-xs); font-size: var(--text-md); }
+
+/* na całą szerokość okna, przycięte tak, żeby obraz mieścił się na ekranie razem z podpisem */
+.art-plate--full img { aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--at, 50% 50%); }
+.art-plate--full figcaption { margin-inline: var(--art-inset); }
+
+@media (min-width: 700px) {
+    .art-plate--full img { aspect-ratio: 2 / 1; max-height: min(56rem, 86svh); }
+}
+
+/* na telefonie obraz dostaje prawie całą szerokość ekranu (rama ma być widoczna z każdej strony), podpis zostaje na marginesach tekstu */
+@media (max-width: 699px) {
+    .art-row > .art-plate { grid-column: full; }
+    .art-row > .art-plate:not(.art-plate--full) img { width: calc(100% - 1rem); margin-inline: 0.5rem; }
+    .art-row > .art-plate figcaption { margin-inline: 1.25rem; }
+}
+
+/* podpis obok obrazu, wyrównany do jego dolnej krawędzi */
+@media (min-width: 900px) {
+    .art-plate--side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.6rem; align-items: end; }
+    .art-plate--side figcaption { margin: 0; }
+    .art-plate--side figcaption > span:first-child { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 1.85rem); line-height: 1.28; }
+    .art-plate--side .art-credit { margin-top: var(--space-md); }
+    .art-plate--flip { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .art-plate--flip img { grid-column: 2; }
+    .art-plate--flip figcaption { grid-area: 1 / 1; text-align: right; } /* tuż przy obrazie, który stoi po prawej */
+}
+
+/* obraz po prawej ma obie krawędzie równo z tekstem, więc wysoka rycina mieści się na ekranie laptopa razem z podpisem */
+@media (min-width: 1080px) {
+    @supports (grid-template-columns: subgrid) {
+        .art-plate--flip { grid-template-columns: subgrid; column-gap: 0; }
+        .art-plate--flip img { grid-area: 1 / text-start / auto / text-end; }
+        .art-plate--flip figcaption { grid-area: 1 / wide-start / auto / text-start; margin-right: 1.6rem; }
+    }
+}
+
+/* pas na całą szerokość, a w nim treść w tych samych granicach co ilustracje */
+.art-band { padding: clamp(4rem, 7vw, 6rem) var(--art-inset); background: var(--color-bg-alt); }
+[data-theme="dark"] .art-band { background: none; } /* jednolity pas ucinałby poświatę ostrą krawędzią */
+
+/* ---------- źródła i autor ---------- */
+.art-row > .art-sources {
+    grid-column: wide;
+    margin-top: var(--space-4xl);
+    padding: 0;
+    font-size: var(--text-md);
+    line-height: 1.6;
+}
+
+.art-sources h2,
+.art-author h2 {
+    margin: 0 0 var(--space-md);
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.art-sources ol { margin: 0; padding-left: 1.6em; }
+@media (min-width: 900px) { .art-sources ol { columns: 2; column-gap: var(--space-3xl); } .art-sources li { break-inside: avoid; } }
+.art-sources li { margin-bottom: 0.7em; padding-left: 0.3em; overflow-wrap: anywhere; }
+.art-sources li::marker { font-weight: 600; font-variant-numeric: tabular-nums; }
+.art-sources h3 { margin: var(--space-xl) 0 var(--space-md); font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 600; line-height: 1.2; }
+.art-sources ul { margin: 0; padding: 0; list-style: none; }
+.art-sources ul li { padding: 0; }
+@media (min-width: 900px) { .art-sources ul { columns: 2; column-gap: var(--space-3xl); } }
+.art-sources > p { margin: var(--space-md) 0 0; }
+
+.art-author {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+    margin-top: var(--space-2xl);
+}
+
+.art-author img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.art-author h2 { margin-bottom: var(--space-xs); }
+.art-author p { margin: 0 0 var(--space-sm); font-size: var(--text-md); line-height: 1.6; }
+
+.art-author-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+
+.art-author-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+[data-theme="dark"] .art-author-links a { color: var(--color-accent); }
+
+@media (max-width: 560px) {
+    .art-author { grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-md); }
+    .art-author img { width: 64px; height: 64px; }
+}
+
+/* ---------- ruch: zakreślacz dojeżdża razem z przewijaniem (bez JS, tylko gdy przeglądarka to umie).
+   Tylko w jasnym motywie: w ciemnym ciemny tekst wyróżnienia byłby nieczytelny, zanim dojedzie złoto. ---------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        [data-theme="light"] :not(.art-key) > .art-hl {
+            animation: art-hl linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 22%;
+        }
+    }
+}
+
+@keyframes art-hl {
+    from { background-size: 0 100%; }
+    to { background-size: 100% 100%; }
+}
+
+/* wysoki kontrast (kolory systemu): <mark> dostaje czarny tekst, więc potrzebuje też tła systemowego */
+@media (forced-colors: active) {
+    .article, [data-theme="dark"] .art-sec { background: Canvas; }
+    .art-hl, .art-key .art-hl { background: Mark; color: MarkText; }
+    .art-badge { background: Canvas; border: 2px solid; }
+    .art-badge::before { background: none; border-right: 2px solid; }
+    .art-chapter, .art-row > .art-key--main { background: Canvas; border-block: 1px solid; color: CanvasText; }
+    .art-row > :is(.art-chapter, .art-key--main)::after { content: none; }
+    .art-toc a::before, .art-chapter b { color: CanvasText; }
+}
+
+/* wydruk: sam artykuł w jednej kolumnie, ciemnym drukiem na białym także z ciemnego motywu */
+@media print {
+    .nav, .skip-link, .footer, .art-toc { display: none !important; }
+    .article { padding-block: 0; background: var(--color-bg); } /* biały druk zakrywa siatkę kropek z `body` */
+    [data-theme="dark"] .art-sec { background: none; }
+    .art-title { color: var(--color-primary); }
+    .art-badge { background: none; border: 2px solid var(--color-primary); color: var(--color-text); }
+    .art-badge::before { background: none; color: var(--color-primary); border-right: 2px solid; }
+    .article * { text-shadow: none !important; box-shadow: none !important; }
+    :root, [data-theme="dark"] {
+        --color-text: #1a1a1a;
+        --color-bg: #fff;
+        --color-bg-alt: #fff;
+        --color-bg-accent: #ede8df;
+        --color-border: #cfc7ba;
+    }
+    [data-theme="dark"] .article :is(.art-body a, .art-fig figcaption a, .art-sources a, .art-crumbs a, .art-author-links a) { color: var(--color-primary); }
+    .art-row > .art-chapter { padding: var(--space-lg) 0; background: none; }
+    .art-row > .art-key { padding: var(--space-md) 0; border-block: 2px solid var(--color-primary); background: none; color: var(--color-text); font-size: 1.6rem; }
+    .art-row > .art-key--main { font-size: 2.1rem; }
+    .art-row > :is(.art-chapter, .art-key--main)::after { content: none; }
+    .art-chapter { color: var(--color-text); }
+    .art-chapter b { color: var(--color-primary); }
+    /* numer i tytuł części zostają na jednej stronie; w siatce zakaz łamania nie działa */
+    .art-row > .art-chapter { display: block; break-inside: avoid; break-after: avoid; }
+    .art-chapter b { display: block; margin-bottom: var(--space-sm); }
+    .art-hl, .art-key--main .art-hl { padding: 0; background: none; color: inherit; }
+    /* w bloku działa zakaz łamania strony zaraz po tytule, w siatce nie */
+    .art-row { display: block; padding-inline: 2rem; }
+    .art-row > h3 { position: static; }
+    .art-sec { margin-top: var(--space-2xl); }
+    .art-band { padding: var(--space-lg) 2rem; }
+    .art-row > .art-plate figcaption { margin-inline: 0; }
+    .art-row > .art-plate:not(.art-plate--full) img { margin-inline: 0; padding: 0; }
+    .art-plate img, .art-row > .art-plate:not(.art-plate--full) img { width: auto; max-width: 100%; max-height: 24rem; aspect-ratio: auto; object-fit: contain; }
+    .art-fig, .art-key, .art-author { break-inside: avoid; }
+    .art-row > h3, .art-sources h3 { break-after: avoid; }
+}

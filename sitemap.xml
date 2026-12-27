@@ -16,4 +16,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://karolwilczynski.com/teksty/meat-api/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://karolwilczynski.com/assets/images/teksty/meat-api/centrala.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

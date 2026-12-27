@@ -2,11 +2,23 @@
 // Every function takes text, not a path, so each check can be tested on a string in memory.
 
 /** Pages checked: explicit list, no *.html glob (untracked HTML files live in the root). */
-export const PAGES_WITH_ASSETS = ["index.html", "teksty/index.html"]; // case pages are appended from case/ at runtime
+export const PAGES_WITH_ASSETS = ["index.html", "teksty/index.html"]; // case pages and articles are appended from case/ and teksty/ at runtime
 export const CASE_DIR = "case";
+export const ARTICLE_DIR = "teksty";
 
 /** Case studies are on hold since 2026-10-26: noindex, out of sitemap, llms.txt and home links. */
 export const CASE_STUDIES_ON_HOLD = true;
+
+/**
+ * Articles: teksty/<slug>/index.html, sorted. Only folders that hold a page: an empty folder left in teksty/ must
+ * not turn the checks red.
+ * @param {URL} root
+ */
+export function articlePagePaths(root) {
+  return [...Deno.readDirSync(new URL(`${ARTICLE_DIR}/`, root))]
+    .filter((e) => e.isDirectory && [...Deno.readDirSync(new URL(`${ARTICLE_DIR}/${e.name}/`, root))].some((f) => f.name === "index.html"))
+    .map((e) => `${ARTICLE_DIR}/${e.name}/index.html`).sort();
+}
 
 /** @param {string} text */
 export const normalize = (text) => text.replace(/\r\n/g, "\n");
@@ -77,6 +89,16 @@ export function profileDateModified(html) {
 
 export function sitemapLastmods(xml) {
   return [...normalize(xml).matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1].trim());
+}
+
+/** Pages of the sitemap with their own dates: { "https://…/": "2026-01-02" }. */
+export function sitemapDates(xml) {
+  return Object.fromEntries([...normalize(xml).matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => [m[1].match(/<loc>([^<]*)<\/loc>/)?.[1].trim(), sitemapLastmods(m[1])[0] ?? null]));
+}
+
+/** What a BlogPosting says about itself in JSON-LD (null when the page has none). */
+export function articleData(html) {
+  return jsonLdNodes(html).find((n) => ofType(n, "BlogPosting")) ?? null;
 }
 
 export function llmsDate(text) {
@@ -247,4 +269,15 @@ export function otherLinkedInUrls(html) {
   return tags(stripNonMarkup(html))
     .map((t) => t.attrs.href ?? "")
     .filter((h) => /linkedin\.com\/in\//i.test(h) && h !== LINKEDIN_URL);
+}
+
+/** Depth left after the last brace of a stylesheet: 0 is right, more is an unclosed block, -1 a stray brace. */
+export function braceBalance(css) {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"[^"\n]*"|'[^'\n]*'/g, "");
+  let depth = 0;
+  for (const ch of code) {
+    if (ch === "{") depth++;
+    if (ch === "}" && --depth < 0) return -1;
+  }
+  return depth;
 }

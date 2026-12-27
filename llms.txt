@@ -13,7 +13,8 @@ Aktualizacja: 2026-12-27
 
 ## Strony
 - [Strona główna](https://karolwilczynski.com/): wprowadzenie, doświadczenie, projekty, analiza danych, wystąpienia publiczne, kontakt.
-- [Teksty i newsletter](https://karolwilczynski.com/teksty/): case studies o tym, jak wiadomości docierają do polskich mediów, zapis na newsletter i na zaproszenia do projektów.
+- [Teksty i newsletter](https://karolwilczynski.com/teksty/): artykuły o prawie i AI, case studies o tym, jak wiadomości docierają do polskich mediów, zapis na newsletter i na zaproszenia do projektów.
+- [Meat API: człowiek między jednym AI a drugim](https://karolwilczynski.com/teksty/meat-api/): artykuł z 27.12.2026 o tym, kto odpowiada za tekst przygotowany z AI, gdy człowiek tylko przenosi go dalej. Prawo Unii (AI Act, RODO z wyrokiem SCHUFA, dyrektywy o produktach wadliwych, pracy platformowej i zamówieniach, prawo autorskie), orzeczenia (Mata v. Avianca, KIO, NSA), sprawa raportu Deloitte, eksperyment z zatwierdzaniem poleceń i badania współpracy człowieka z AI. PL i EN, ze źródłami.
 
 ## Projekty
 - [Zorza](https://zorza.karolwilczynski.com): nasłuch informacyjny w czasie rzeczywistym z wyjaśnialną oceną wiarygodności, self-hosted na Raspberry Pi.
