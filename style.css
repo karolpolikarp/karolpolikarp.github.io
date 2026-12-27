@@ -475,6 +475,7 @@ section {
     position: relative;
     padding: var(--space-xs) var(--space-sm);
     border-radius: var(--radius-sm);
+    white-space: nowrap;
 }
 
 .nav-links a:focus-visible {
@@ -502,6 +503,30 @@ section {
 
 .nav-links a:hover::after {
     width: 100%;
+}
+
+/* tablets and phones held sideways: the whole menu in one line needs tighter spacing, otherwise
+   „Wystąpienia publiczne” wraps, the theme button is squeezed to a sliver and the PL/EN switch leaves the screen */
+@media (min-width: 769px) and (max-width: 960px) {
+    .nav-container {
+        padding-left: var(--space-lg);
+        padding-right: var(--space-lg);
+    }
+    .nav-links {
+        gap: var(--space-xs);
+        margin-left: var(--space-sm);
+    }
+    .nav-container > .theme-toggle { flex: none; }
+}
+@media (min-width: 769px) and (max-width: 799px) {
+    .nav-container {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+    }
+    .nav-links {
+        gap: 0;
+        margin-left: 0;
+    }
 }
 
 .nav-toggle {
