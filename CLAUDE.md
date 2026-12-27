@@ -4,6 +4,7 @@ This file provides guidance for AI assistants working on this repository.
 
 ## Stan
 2026-12-27 (2): pierwszy artykuł, `/teksty/meat-api/` („Meat API: człowiek między jednym AI a drugim”), w sekcji „Artykuły” zakładki „Teksty”. Przeniesiony z gałęzi `overlord/przygotuj-na-strone-artykul-o-1225-003530` (tam pod `/blog/meat-api/`, z pełną historią zmian) bez audytu z 2026-12-18, który nadal czeka na decyzję. Karty na stronie głównej nie ma, wejściem jest zakładka. Przy scalaniu audytu: jego testy porównują menu wszystkich podstron 1:1, a w artykule „Teksty” ma `aria-current="true"`. Zasady: sekcja „Articles”.
+2026-12-27 (3): na gałęzi `claude/teksty-poprawki`: link do zapisu na newsletter na końcu artykułu, gwiazdka logo nie spada pod litery (było do 320 px i od 769 do 900 px), menu podświetla „Teksty” także na liście `/teksty/`; `style.css?v=174`.
 2026-12-27: podstrona `/teksty/` opublikowana (case studies z ZORZY, zapis na newsletter i zaproszenia przez Brevo, marmur w tle zamiast kropek, „Teksty” w nawigacji). Próbny zapis potwierdzony 26.12: newsletter, projekty i źródło zapisują się w Brevo (#22).
 2026-12-14: przegląd `/powrot`: produkcja działa, PR #116 nadal czeka na merge (#20), sprint z `docs/SPRINT.md` (10.12) nierozpoczęty (#21). Raport: STATUS.md.
 2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
@@ -400,6 +401,8 @@ Preserve these features when making changes.
   `mark.art-hl` goes on facts and conclusions, one or two lines at most (three lines of gold read as a block); keep punctuation inside `</mark>` (outside it hides under the gold).
 - Background: `.article` covers the dot grid of `body` (the author's remark, 2026-12-25: no dots). Light theme: plain `--color-bg`. Dark theme: `--color-bg` with soft green and warm light from CSS
   (`--art-glow-*`, gradients on `.art-sec` that fade out before the part ends, so no edge shows). He rejected black marble with veins there (2026-12-26, „poszarpane”): no veins, dots, stripes or images under the text.
+- Every article ends with a link to the newsletter sign-up (`aside.art-next`, right after the last thought, before the sources; the author agreed on 2026-12-27; checked): the same button and
+  the same promise as on `/teksty/`, on the left edge of the wide column, no card and no background.
 - Adding an article: the page, an entry in the „Artykuły” list of `/teksty/` (newest first, picture 960×540 WebP), `sitemap.xml`, `llms.txt`, the OG image
   (1200×630 JPG). `wordCount` = the Polish text without demos, code, drawings and sources (`readingWords` in
   `articles_test.js` prints the number when it differs); divided by 200 it gives the reading time in the article and in the list.

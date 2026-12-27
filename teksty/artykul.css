@@ -411,6 +411,10 @@ html { scroll-padding-top: 6.25rem; }
 @media (min-width: 900px) { .art-sources ul { columns: 2; column-gap: var(--space-3xl); } }
 .art-sources > p { margin: var(--space-md) 0 0; }
 
+/* zapis na newsletter zaraz po ostatniej myśli: przycisk ten sam co na /teksty/, bez ramki i tła */
+.art-row > .art-next { grid-column: wide; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-3xl); }
+.art-next p { margin: 0; font-size: var(--text-md); line-height: 1.5; }
+
 .art-author {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
@@ -472,7 +476,7 @@ html { scroll-padding-top: 6.25rem; }
 
 /* wydruk: sam artykuł w jednej kolumnie, ciemnym drukiem na białym także z ciemnego motywu */
 @media print {
-    .nav, .skip-link, .footer, .art-toc { display: none !important; }
+    .nav, .skip-link, .footer, .art-toc, .art-next { display: none !important; }
     .article { padding-block: 0; background: var(--color-bg); } /* biały druk zakrywa siatkę kropek z `body` */
     [data-theme="dark"] .art-sec { background: none; }
     .art-title { color: var(--color-primary); }
