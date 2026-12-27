@@ -6,6 +6,13 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2026-12-27], czwarte wdrożenie
+
+Źródło: gałąź `claude/newsletter-bez-zaproszen-zorza`, bez PR.
+
+### Dodane
+- Opcja „Zorza” wraca do formularza na `/teksty/`, dla osób, które chcą z niej korzystać w przyszłości. Opis mówi, że nowych kont na razie nie ma. Linki z `?projekt=zorza` znów ją zaznaczają.
+
 ## [2026-12-27], trzecie wdrożenie
 
 Źródło: gałąź `claude/newsletter-bez-zaproszen-zorza`, bez PR.
