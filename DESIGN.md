@@ -44,6 +44,17 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   once on scroll; hovering an event lights its pin and vice versa (`TalksMap`).
 - **Data Science:** green bento tiles with the notebook screenshot under a green veil (author's choice —
   keep the veil).
+- **Artykuły (`/teksty/<slug>/`, list on `/teksty/`):** illustrated with public domain photographs, prints and paintings, at most one work per
+  thought, chosen so that it literally shows the thought next to it (switchboard operators = the connector, the chess automaton with a man
+  inside = the human in the machine). Original colours, black-and-white photographs lightly warmed, no overlays, collages or
+  retouching. A picture that does not reach the window edges is a mounted print: thin mat, soft corners, soft shadow, caption close to it (the author's request, 2026-12-26). Rhythm: edge to edge, then beside its caption, then the width of both columns. Red = human and green = AI only in charts,
+  as flat colours; what an AI assistant writes stands on a light sheet in Playfair, in the opening email and in the demo. No cartoon SVG and no marble as a substitute for an illustration (rejected by the author on 2026-12-25).
+  Fixed structure (the author's request, 2026-12-25 and 26): photograph edge to edge with the title set into its bottom left corner in a block of the page colour with a shadow on the photograph, the caption beside it right under the photograph; deck, AI badge and author under the title, on the
+  same left edge; contents; introduction with the claim; then numbered parts. Verde Alpi stands only under the opening of every part (gold numeral + title), without a gold edge; more marble and gold
+  he called kitsch (2026-12-26). Punchlines: one per part, large serif between two green lines with a gold line under the core; the claim and the last thought on a flat green band edge to edge. Dark theme: soft green and warm
+  light, no veins or dots. He rejected the whole article on rounded sheets, as in an app (2026-12-26): the edge-to-edge layout stays, only its framing may be refined. On wide screens a subheading or one number stands in the left column and the text (~40rem) in the right one; illustrations, key sentences and comparisons take both
+  columns, so everything shares one left edge. Key sentences in Playfair; highlights as solid gold (`--art-mark`)
+  with dark bold text in both themes. Page ground without the dot grid of `body`: plain in the light theme, soft light without an image in the dark one (2026-12-26). No grey captions, no cards around paragraphs. Origin, licence and crop of every picture: `docs/ilustracje-meat-api.md`.
 - **Contact + footer:** unchanged.
 
 ## Rules

@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2026-12-27 (2): pierwszy artykuł, `/teksty/meat-api/` („Meat API: człowiek między jednym AI a drugim”), w sekcji „Artykuły” zakładki „Teksty”. Przeniesiony z gałęzi `overlord/przygotuj-na-strone-artykul-o-1225-003530` (tam pod `/blog/meat-api/`, z pełną historią zmian) bez audytu z 2026-12-18, który nadal czeka na decyzję. Karty na stronie głównej nie ma, wejściem jest zakładka. Przy scalaniu audytu: jego testy porównują menu wszystkich podstron 1:1, a w artykule „Teksty” ma `aria-current="true"`. Zasady: sekcja „Articles”.
 2026-12-27: podstrona `/teksty/` opublikowana (case studies z ZORZY, zapis na newsletter i zaproszenia przez Brevo, marmur w tle zamiast kropek, „Teksty” w nawigacji). Próbny zapis potwierdzony 26.12: newsletter, projekty i źródło zapisują się w Brevo (#22).
 2026-12-14: przegląd `/powrot`: produkcja działa, PR #116 nadal czeka na merge (#20), sprint z `docs/SPRINT.md` (10.12) nierozpoczęty (#21). Raport: STATUS.md.
 2026-12-06 (2): audyt 6 wymiarów z weryfikacją, 5 potwierdzonych błędów naprawionych w PR #116 (czeka na merge). Odrzucone przez weryfikatorów: „martwy CSS” karuzeli i kafli, obraz marmuru 207 KB, 4 h cache, nieużywane obrazy. PL/EN bez błędów.
@@ -79,6 +80,8 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── 404.html        # Custom 404 page (Polish, self-contained styles)
 ├── case/<slug>/index.html # Case-study subpages (zorza, jakieprawo, parawan, urzednik-i-ai, upfor, automargiela, majeranek, aigets, narzedzia, analizy-danych; ~390-450 lines each) - see "Case studies"
 ├── teksty/         # /teksty/: articles list + newsletter and invitation sign-up (own teksty.css, zapis.js with their own ?v=)
+│   ├── artykul.css # Layout shared by all articles (columns, highlights, key sentences, sources, author's note)
+│   └── <slug>/     # One article: index.html + figures.css + article.js (only if it has a demo) - see "Articles"
 ├── robots.txt      # Search engine crawl rules
 ├── sitemap.xml     # XML sitemap for SEO
 ├── llms.txt        # Plain-text site summary for LLM crawlers (pages, case studies, projects)
@@ -210,12 +213,13 @@ Decorative layer added on top of the existing design (nothing else in the layout
 ## Cache busting (`?v=`)
 
 - **Changing `style.css` or `script.js` requires bumping its `?v=` in `index.html` AND in every
-  `case/*/index.html`, all to one shared value** (the case pages load the same files by absolute path, so a
+  `case/*/index.html`, in `teksty/index.html` and `teksty/*/index.html`, all to one shared value** (the case pages load the same files by absolute path, so a
   page left on the old value serves a stale stylesheet/script from cache). Check before committing - each file
   must show exactly one value across all 11 pages (`deno task test` checks it):
   ```bash
-  grep -n 'style.css?v=\|script.js?v=' index.html case/*/index.html
+  grep -n 'style.css?v=\|script.js?v=' index.html case/*/index.html teksty/index.html teksty/*/index.html
   ```
+- `teksty/artykul.css`, `figures.css` and `article.js` have their own `?v=`; bump it when the file changes after deploy.
 - `404.html` has its own inline styles and does not load `style.css` / `script.js`.
 - Images use their own `?v=` on the `src` when a file is replaced under the same name.
 
@@ -349,6 +353,58 @@ Preserve these features when making changes.
 - Use `loading="lazy"` on images below the fold
 - IntersectionObserver used for efficient scroll animations
 - Particle modules are fetched only after the `load` event, so they never compete with the first paint
+
+## Articles
+
+- `teksty/<slug>/index.html` links `/style.css`, `/teksty/artykul.css` and its own `figures.css`; navigation, footer, fonts and the
+  theme script are copied 1:1 from the case pages, except `aria-current="true"` on „Teksty” in the menu (checked). An article is: opening (photograph edge to edge, the title set into its bottom left corner in a block of the page colour that casts a shadow on the photograph; the caption right under
+  the photograph, beside the title; under the title, on the same left edge, deck and AI badge with author and date; below 1080px in one column: photograph, caption, title), contents (`nav.art-toc`: number, title, one phrase per part), introduction with the claim, then 4 to 6 numbered parts
+  (150 to 300 words each). In the code the title comes before the photograph (screen readers). Every part is a `section.art-sec` and opens the same way: `.art-chapter` (gold numeral + `h2` on green marble), a paragraph, at least one
+  picture, one highlight and one punchline. Punchlines: `.art-key` = one sentence per part (part 4 of `meat-api` has two: the rulings and the product directive), large serif across both columns between two green lines, a gold line under its core (`mark.art-hl`); `.art-key--main` = only the
+  claim and the last thought, the largest type on a flat green band (`--art-green`) edge to edge. Framing: every picture that does not touch the window edges is a mounted print (`--art-mat`, `--art-r`, `--art-lift`), marble and green bands cast a soft shadow (`--art-cast`), captions stand 0.9rem from the frame. The author praised this layout
+  and wanted it only better framed (2026-12-26), after rejecting the same article rebuilt on rounded sheets on a green ground, as in his Overlord app („okropnie”, commit `58683bc`): no sheets, cards or panels, change it in small steps. He asked for less gold and marble („kiczowato”) and stronger punchlines on 2026-12-26: he had just
+  rejected a title in gold leaf on marble, marble under the contents and the ending, gold-foil edges. So marble stands only under `.art-chapter`; gold is the numerals, the highlights and the „AI” field.
+  `--art-stone` = `assets/images/materials/verde-wide.webp`, 1440 px, or `verde-wide-2x.webp`, 2880 px, from 1.2 dppx or 1441 px up: the site's Verde Alpi rebuilt with sharp CC0 textures, recipe in
+  `docs/ilustracje-meat-api.md`, under `--art-veil`. He also rejected an upscaled, soft slab (2026-12-25): check new stone at 200%.
+  When the image or the veil changes, measure the contrast again (cream text ≥ 4.5, big gold numerals ≥ 3); text on the marble is serif 700 with `--art-halo` (a dark glow that quiets the veins right at the letters).
+  Aim at 8 minutes or less (the author's wish). `meat-api` is the exception: his later requests (more legal theses, then the Deloitte case, the BetterUp survey and the 97% put back) took it to 10 minutes (up to 2099 words); do not let it grow further, a longer sentence there needs a cut elsewhere. A part is a list of
+  `.art-row`: from 1080px `.art-body` sits in the right column (the left one is for an `h3`, if a part needs it), below that it is one
+  column. The text is continuous prose: no lists, timelines, cards or big numbers beside it (removed 2026-12-25, see Voice). Classes: `.art-key` (see above), `mark.art-hl` (highlight inside a paragraph), `.art-after` (the conclusion on a beige band, right under its illustration), `.art-fig`, `.art-wide` / `.art-full` / `.art-band` (wider than the text; `--art-inset` keeps the same left edge), `.art-sources`.
+- Illustrations of `meat-api` are public domain photographs, prints and paintings (`assets/images/teksty/meat-api/<name>.webp` + `<name>-900.webp`
+  in `srcset`; origin, licence and crop of each: `docs/ilustracje-meat-api.md`). At most one work per thought, and it has to show that thought
+  literally. Classes: `.art-plate` (text width of both columns), `--side` (caption beside it; `--flip` puts it on the left and the picture in the text column; alternate the two down the page), `--full` (edge to edge; `--at` sets the
+  crop); the caption links the picture with the text, `.art-credit` names the author unless the sentence already does, and every work is listed with a link in `.art-sources`. The author rejected cartoon SVG and marble slabs
+  as illustrations (both 2026-12-25; marble is for structure, see above), and paid image generators are out: do not propose any of these again. In charts red = human, green = AI, flat colours; whatever an assistant writes
+  (the email, the demo) stands on a light sheet in Playfair.
+  Archive photos may only be cropped and toned, never retouched or combined.
+- Voice (the author's latest request, late 2026-12-25: „bardziej profesjonalny, a nie osobisty”): an expert article for a legal and business daily. No „ja”,
+  no anecdotes about the author, no jokes. This replaces the „rozkmina” (a first-person column) he had asked for earlier the same evening and then rejected.
+  He accepted this direction the same evening („jest znacznie, znacznie lepiej, ale jeszcze trochę pracy”): polish it in small steps, no new concept.
+  The question of `meat-api` is who answers for a text **prepared with AI**, not for a signed one (the author, 2026-12-26): the deck, part 4, part 6 and the last sentence all
+  answer it, and a paragraph that does not touch it goes out.
+  He then asked for more expert legal theses based on EU law (2026-12-26). How they are built: the provision or the judgment with its date, what it means for the person who passes the text on, the limit of that
+  conclusion (an opinion does not bind the Court, guidelines are not binding, the Court has not ruled yet). Law beats surveys: when space runs out, a vendor survey goes first. Texts of EU acts come from Cellar
+  (`http://publications.europa.eu/resource/celex/<CELEX>`) when EUR-Lex is down; drafts (Digital Omnibus changes to the GDPR) are not mentioned as law.
+- A text written with the help of AI says so right under the title, in a badge (`p.art-badge`, „Tekst przygotowany z pomocą AI”; the author asked for a nice one, 2026-12-26), not only at the end: the Commission guidelines on Article 50 of the AI Act (C/2026/6005,
+  section 7.2) want the information at the start. The badge is not a link; the gold „AI” field is decoration for the eye only.
+  How it is done: open with a real case that has a date and a consequence; one argument runs from the claim to the last sentence, and evidence that weakens the
+  claim narrows it in the text; each part ends in something the next one uses; practical conditions at the end; neutral, specific titles.
+- What still reads as AI in a formal text (measured by a reviewer, who sent the first draft back): most paragraphs opening with a sentence of under ten words that
+  announces the topic (16 of 24; now 4 of 25); all sentences of a similar length; every paragraph built as fact, number, caveat; „fakt, a fakt” clauses;
+  mirrored pairs; closing one-liners; calques and fillers. Start with the finding or the person, give the date and the
+  institution later, mix long sentences with short ones. Rewrite from the facts, never patch single sentences, then let a fresh reader check it.
+- Never invent the author's experience, no internal matters of the ministry. Every conclusion that is the author's own and not a source's goes into the report
+  for him to confirm.
+- Text: every number and quotation has a source in `.art-sources` and is checked at the source; caveats that change the meaning stay in the text, the
+  rest goes to the source note. Conclusions of the author are worded as advice or an inference („można zostawić”, „trzeba zawęzić”), never as a finding of a source and never stronger than the evidence beside them (the 2026-12-26 review took out „trzeba znać się na sprawie lepiej niż AI”: the study cited measured joint results, and the article's own New York case needed less). PL is primary, every string has its English version.
+  `mark.art-hl` goes on facts and conclusions, one or two lines at most (three lines of gold read as a block); keep punctuation inside `</mark>` (outside it hides under the gold).
+- Background: `.article` covers the dot grid of `body` (the author's remark, 2026-12-25: no dots). Light theme: plain `--color-bg`. Dark theme: `--color-bg` with soft green and warm light from CSS
+  (`--art-glow-*`, gradients on `.art-sec` that fade out before the part ends, so no edge shows). He rejected black marble with veins there (2026-12-26, „poszarpane”): no veins, dots, stripes or images under the text.
+- Adding an article: the page, an entry in the „Artykuły” list of `/teksty/` (newest first, picture 960×540 WebP), `sitemap.xml`, `llms.txt`, the OG image
+  (1200×630 JPG). `wordCount` = the Polish text without demos, code, drawings and sources (`readingWords` in
+  `articles_test.js` prints the number when it differs); divided by 200 it gives the reading time in the article and in the list.
+- An article keeps its own `dateModified` and sitemap `lastmod`; the home page date changes only when the home page does.
+- The demo of `meat-api` reads its messages from `ol.ma-log`, so without JavaScript the reader sees the plain exchange.
 
 ## Case studies
 
