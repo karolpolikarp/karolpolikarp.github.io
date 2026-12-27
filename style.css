@@ -2178,6 +2178,18 @@ section {
     font-size: var(--text-sm);
 }
 
+/* Privacy link: reads as a link without shouting, in both themes */
+.footer-privacy {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+}
+
+.footer-privacy:hover {
+    color: var(--color-accent-dark);
+}
+
 .footer-clock {
     padding: var(--space-sm) var(--space-md);
     background: var(--color-surface);
@@ -2365,7 +2377,8 @@ section {
         gap: var(--space-md);
     }
 
-    .footer-center {
+    /* Narrow screens drop the copyright line but keep the privacy link between Start and the clock */
+    .footer-copy {
         display: none;
     }
 
