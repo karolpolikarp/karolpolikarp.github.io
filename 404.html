@@ -13,11 +13,14 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- same async pattern as index.html: the page must not stay blank while Google Fonts is slow or blocked -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;600&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"></noscript>
     <style>
         :root {
             --color-primary: #004d2b;
-            --color-phthalo: #1d5c43;
+            --color-phthalo-mid: #1d5c43;
             --color-accent: #c9a962;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,7 +61,7 @@
         a {
             display: inline-block;
             padding: 0.75rem 2rem;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-phthalo) 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-phthalo-mid) 100%);
             color: #fff;
             text-decoration: none;
             border-radius: 8px;

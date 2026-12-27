@@ -4187,7 +4187,7 @@ section {
 /* Evidence: numbers with a date and a source */
 .case-evidence {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
     gap: var(--space-md);
     margin-top: var(--space-lg);
 }
@@ -6827,6 +6827,7 @@ body::before { content: none; }
 @media print {
     .fade-in-up,
     .reveal,
+    .section-header,
     .is-motion > :is(.g-tile, .g-tools, .ds-tile),
     .talks-map .tm-pin-in,
     .case-chart :is(.cc-value, .cc-dot, .cc-area, .cc-hbar-value) {

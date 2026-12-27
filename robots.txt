@@ -4,11 +4,15 @@
 
 User-agent: *
 Allow: /
-# Notatki robocze repo (serwowane przez GitHub Pages, bez wartości dla wyszukiwarki).
+# Notatki repo nie są publikowane od 2026-12-06 (pages.yml). Reguły zostają na wypadek
+# powrotu do wdrożenia prosto z gałęzi (build_type=legacy), które publikuje całe repo.
 Disallow: /CLAUDE.md
 Disallow: /BACKLOG.md
 Disallow: /DESIGN.md
 Disallow: /README.md
+Disallow: /HANDOFF.md
+Disallow: /ROADMAP.md
+Disallow: /CHANGELOG.md
 Disallow: /deno.json
 Disallow: /docs/
 
@@ -29,6 +33,9 @@ Disallow: /CLAUDE.md
 Disallow: /BACKLOG.md
 Disallow: /DESIGN.md
 Disallow: /README.md
+Disallow: /HANDOFF.md
+Disallow: /ROADMAP.md
+Disallow: /CHANGELOG.md
 Disallow: /deno.json
 Disallow: /docs/
 
