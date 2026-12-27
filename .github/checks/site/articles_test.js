@@ -80,6 +80,14 @@ Deno.test("repo: the head of an article agrees with its JSON-LD, and the page li
     if (L.CASE_STUDIES_ON_HOLD) assert.deepEqual(L.homeLinksToCase(html), [], `${p}: links to /case/`);
   }
 });
+Deno.test("repo: every article ends with a link to the newsletter sign-up, and the sign-up is there", () => {
+  assert.ok(L.tags(markup("teksty/index.html")).some((tag) => tag.attrs.id === "zapis"), "/teksty/#zapis exists");
+  for (const p of articles) {
+    const html = markup(p);
+    const end = html.slice(html.lastIndexOf("art-key--main"), html.indexOf("art-sources"));
+    assert.equal(L.tags(end).filter((tag) => tag.attrs.href === "/teksty/#zapis").length, 1, p);
+  }
+});
 Deno.test("repo: scripts of the articles are loaded as modules, because they export functions to the tests", () => {
   for (const p of articles) {
     const own = L.tags(markup(p)).filter((t) => t.name === "script" && (t.attrs.src ?? "").startsWith("/teksty/"));
