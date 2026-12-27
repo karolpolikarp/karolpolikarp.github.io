@@ -64,11 +64,11 @@ Ta sama gałąź `auto/2026-12-14-sprint` (PR #117). PR #116 nadal otwarty, baza
 3. Zadanie 01 (kontrole). Gotowe, gdy: `deno task ci` zielone, 10 kontroli z przypadkami negatywnymi, brak `deno.lock`, workflow Checks. **Zrobione** (`6f154b6`), 22 testy zielone.
 
 ## Co zrobiono
-- Sesja 6: 4 zadania (testy TalksMap, GablotaVideo, ScrollMotion, CaseVisuals: 15 testów), 4 zaparkowane (merge #116, hero, zrzuty, particles.js). `deno task ci`: 85/85. Bez zmian w kodzie strony. Każdy moduł `script.js` ma teraz testy.
+- Sesja 6: 4 zadania (testy TalksMap, GablotaVideo, ScrollMotion, CaseVisuals: 15 testów), 4 zaparkowane (merge #116, hero, zrzuty, particles.js). `deno task ci`: 85/85. Bez zmian w kodzie strony. Każdy widoczny na stronie moduł interakcji `script.js` ma teraz testy. (Sprostowanie 2026-12-18: `ProjectShowcase`, `ScrollProgress`, efekt paska nawigacji i zegar przechodziły wtedy tylko test ładowania na pustej stronie, a `particles.js` nie miał żadnego.)
 - Sesja 5: 5 zadań (testy interakcji, 11 testów, mutacja 3 linii w script.js daje 3 czerwone), 3 zaparkowane (merge #116, hero, zrzuty). `deno task ci`: 70/70. Bez zmian w kodzie strony.
 - Sesja 4: 7 zadań z 8 (1 zaparkowane do merge PR #116). `deno task ci`: lint 9 plików, check OK, 59/59. `script.js?v=69`, `style.css?v=173`. Widoczna zmiana tylko jedna: po angielsku „Counsellor” zamiast „Counselor” w zakładce Doświadczenie.
 - Sesja 2: zadania 02, 05, 06. `deno task ci`: lint 8 plików, check OK, 43/43 testów (22 site + 21 js).
-- Znaleziona wada: `ScrollAnimations.init()` (`script.js:312`) tworzy `IntersectionObserver` bez sprawdzenia, więc w przeglądarce bez IO skrypt staje i nie działają e-mail, zakładki, koty. Test w `script_test.js` przypina to zachowanie i padnie po poprawce (wtedy zamienić na zwykły wariant).
+- (Naprawione w sesji 4, `4ece64c`.) Znaleziona wada: `ScrollAnimations.init()` (`script.js:312`) tworzy `IntersectionObserver` bez sprawdzenia, więc w przeglądarce bez IO skrypt staje i nie działają e-mail, zakładki, koty. Test w `script_test.js` przypina to zachowanie i padnie po poprawce (wtedy zamienić na zwykły wariant).
 - PR (draft): zobacz sekcję „PR” niżej.
 - `deno task ci`: lint 5 plików czysty, check OK, 22/22 testów. Zmiana `?v=` w `case/zorza` daje czerwony wynik z nazwą pliku (cofnięte).
 - Niesprawdzone w przeglądarce: blok `@media print` i prefiksy Safari. Uruchomienie lokalnego serwera zostało zablokowane przez tryb uprawnień (tak samo 6.12).
@@ -90,6 +90,8 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 3. Po merge PR #117 do `master` (`style.css?v=173` już jest) sprawdzić `/` 200, `/.well-known/security.txt` 200, `/CLAUDE.md` 404, `/deno.json` 404.
 
 ## Następny krok
-`/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z style.css?v=174; jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
+Dopisek 2026-12-27: PR #116 i #117 są na produkcji od 2026-12-22. Aktualna kolejność prac: `ROADMAP.md` i backlog w `CLAUDE.md`.
+
+`/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z kolejnym wolnym numerem style.css (174 zajęła gałąź audytu, więc 175); jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
 
 Uwaga: źródła zadań są wyczerpane. Bez merge PR #116, decyzji o hero albo zgody na lokalny serwer kolejna sesja /dalej nie ma pracy w tym repo.

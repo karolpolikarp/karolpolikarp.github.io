@@ -38,7 +38,7 @@ ukryte sekcje i kod dawnej karuzeli zostają, studia przypadku wstrzymane, bez n
 
 | nr | gałąź | co da | czas | pliki na wyłączność | status |
 |---|---|---|---|---|---|
-| 01 | `sprint/01-kontrole-ci` | jedna komenda i automat na GitHubie sprawdzają reguły pilnowane dziś ręcznie | 2,5–3 h | `.github/checks/site/**`, `.github/workflows/checks.yml`, `deno.json` | zrobione 14.12 (PR #117) |
+| 01 | `sprint/01-kontrole-ci` | jedna komenda i automat na GitHubie sprawdzają reguły pilnowane dziś ręcznie | 2,5–3 h | `.github/checks/site/**`, `.github/workflows/checks.yml`, `deno.json` | zrobione 14.12 (PR #117); kontrole dodatkowe 18.12 (gałąź `audyt/2026-12-18`) poza porównaniem `?v=` z `origin/master`, które wymaga kroku w workflow |
 | 02 | `sprint/02-testy-js` | pierwsze testy JS, bez zmian w kodzie strony | 2 h | `.github/checks/js/**` | zrobione 14.12 (PR #117) |
 | 03 | `sprint/03-pages-yml` | wdrożenie, które samo się zatrzyma przy błędzie i nie zgubi plików | 1,5–2 h | `.github/workflows/pages.yml` | zrobione 14.12 (PR #117) |
 | 04 | `sprint/04-css-naprawy` | marmur w hero na telefonie zgodny z projektem, treść widoczna na wydruku, rozmycie menu w starszym Safari | 2 h | `style.css` | commity 1–2 zrobione 14.12 (PR #117), 3 czeka na decyzję autora |
@@ -291,7 +291,7 @@ do odwiedzających ze starym `?v=`. Po wdrożeniu sprawdzić: `/` 200, `/.well-k
 - 404 po angielsku: trzy nowe napisy do zatwierdzenia przez autora.
 - Arkusz wydruku z prawdziwego zdarzenia (menu, kolory na papierze).
 - Narzędzie do zrzutów przed i po bez npm: kandydat na następny sprint.
-- Drobne w `script.js`, mała wartość: izolacja błędów modułów, „Counselor” kontra „Counsellor” w tłumaczeniu, martwe selektory tłumaczeń.
+- Drobne w `script.js`, mała wartość: izolacja błędów modułów, „Counselor” kontra „Counsellor” w tłumaczeniu, martwe selektory tłumaczeń. Wszystkie trzy zrobione 14.12 (`2175628`, `03b2c73`, `2515d3f`).
 - Porządki w nadpisanych warstwach `style.css`: ryzyko regresji wyglądu większe niż zysk.
 - Ochrona gałęzi `master` z wymaganą kontrolą: zmiana ustawień repo, decyzja autora.
 - W innych repo albo ręcznie: #13, #14, #17, #18, #19.
