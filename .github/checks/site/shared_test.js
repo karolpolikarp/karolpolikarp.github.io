@@ -40,20 +40,22 @@ Deno.test("repo: footer, fonts and theme script of the home page equal those of 
   }
 });
 
-/** Section links of the navigation: ["#projekty Projekty", …]; a case page points to the home page ("/#…"). */
+/** Links of the navigation: ["#projekty Projekty", "teksty/ Teksty", …]; a subpage points to the home page ("/#…"). */
 export function menu(html) {
   const links = block(html, 'class="nav-links"', "</ul>");
-  return [...links.matchAll(/<a href="\/?(#[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => `${m[1]} ${m[2].replace(/<[^>]*>/g, "").trim()}`);
+  return [...links.matchAll(/<a href="\/?(#[^"]+|teksty\/)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => `${m[1]} ${m[2].replace(/<[^>]*>/g, "").trim()}`);
 }
-Deno.test("repo: the menu lists the same sections on the home page and on the subpages", () => {
+Deno.test("repo: the menu lists the same entries, „Teksty” included, on the home page and on the subpages", () => {
   const home = menu(read("index.html"));
   assert.ok(home.length >= 3, "menu found");
+  assert.ok(home.includes("teksty/ Teksty"), "„Teksty” is the only way from the home page to the articles");
   for (const p of subpages) assert.deepEqual(menu(read(p)), home, p);
 });
 Deno.test("negative: a menu entry missing on one page is seen", () => {
   const nav = (items) => `<ul class="nav-links">${items.map(([h, t]) => `<li><a href="${h}"><span data-en="x">${t}</span></a></li>`).join("")}</ul>`;
   assert.deepEqual(menu(nav([["/#a", "A"], ["/#b", "B"]])), ["#a A", "#b B"]);
   assert.notDeepEqual(menu(nav([["/#a", "A"]])), menu(nav([["#a", "A"], ["#b", "B"]])));
+  assert.notDeepEqual(menu(nav([["/#a", "A"], ["/teksty/", "Teksty"]])), menu(nav([["#a", "A"]])));
 });
 
 // ---------- one title and one description per page, repeated for search engines and social cards ----------
