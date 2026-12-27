@@ -5125,9 +5125,9 @@ html { scrollbar-color: var(--color-phthalo-mid) transparent; }
 [data-theme="dark"] .nav-links a::after {
     background: linear-gradient(90deg, var(--color-phthalo-light), var(--color-accent));
 }
-.nav-links a[aria-current="true"] { color: var(--color-phthalo-mid); }
-[data-theme="dark"] .nav-links a[aria-current="true"] { color: var(--color-primary-on-dark); }
-.nav-links a[aria-current="true"]::after { width: 100%; }
+.nav-links a:is([aria-current="true"], [aria-current="page"]) { color: var(--color-phthalo-mid); }
+[data-theme="dark"] .nav-links a:is([aria-current="true"], [aria-current="page"]) { color: var(--color-primary-on-dark); }
+.nav-links a:is([aria-current="true"], [aria-current="page"])::after { width: 100%; }
 
 /* scroll progress: phthalo into gold */
 .scroll-progress-bar,
@@ -5872,7 +5872,7 @@ main > #kontakt.s1-section { padding-top: var(--space-4xl); padding-bottom: var(
 .g-tools-title { color: var(--g-ink); }
 
 /* logo: just "kpw" with its sparkle, a size up now that the phonetic line is gone */
-.logo-main { font-size: clamp(2.6rem, 3.4vw, 3.1rem); line-height: 1; }
+.logo-main { font-size: clamp(2.6rem, 3.4vw, 3.1rem); line-height: 1; white-space: nowrap; } /* the sparkle never drops under the letters */
 .logo-sparkle svg { width: 26px; height: 26px; }
 
 /* no grain over the page: the fixed noise layer (body::before, z-index 98) sat on top of the project tiles too —
