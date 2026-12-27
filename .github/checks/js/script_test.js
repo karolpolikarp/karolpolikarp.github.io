@@ -160,7 +160,9 @@ Deno.test("isolation: a module whose init() throws does not stop the modules aft
   // EmailProtection.init reads #emailLink; make that lookup throw, then check a later module still ran.
   const page = loadScript({
     byId: new Proxy({}, { get: (_t, id) => { if (id === "emailLink") throw new Error("boom"); return undefined; } }),
+    allowInitErrors: true,
   });
+  assert.deepEqual(page.logs.error.map(([msg]) => msg), ["EmailProtection.init failed"]);
   assert.equal(typeof page.mods.TechHighlighter.re, "object", "TechHighlighter.init ran after the failure");
   assert.equal(typeof page.window.cats?.show, "function");
 });

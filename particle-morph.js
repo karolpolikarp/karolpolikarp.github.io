@@ -171,10 +171,12 @@ export function lineRects(el) {
 
 /**
  * Draws a shape at half resolution and returns `count` target points (design coordinates).
+ * With count 0 (a scene of dust only) nothing is drawn or read back.
  * @param {DrawFn} draw @param {number} W @param {number} H @param {number} count
  * @returns {Targets}
  */
 function sample(draw, W, H, count) {
+    if (count === 0) return { x: new Float32Array(0), y: new Float32Array(0), c: new Uint8Array(0) };
     const OW = Math.ceil(W / 2);
     const OH = Math.ceil(H / 2);
     const off = document.createElement('canvas');
@@ -226,7 +228,10 @@ class Morph {
     constructor(canvas, o) {
         this.canvas = canvas;
         this.o = o;
-        this.ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+        const ctx = canvas.getContext('2d');
+        // refuse here, where the caller can catch it: an error in the shared loop would stop every canvas
+        if (!ctx) throw new Error('particle-morph: no 2d context');
+        this.ctx = ctx;
         this.W = o.width;
         this.H = o.height;
         const n = this.N = MOBILE.matches ? (o.mobileCount ?? Math.round(o.count / 2)) : o.count;

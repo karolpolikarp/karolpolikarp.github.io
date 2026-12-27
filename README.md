@@ -45,24 +45,29 @@ tools built along the way.
 ```bash
 python -m http.server 8000
 # or
-npx serve
+npx serve -l 8000
 ```
 
 Then open <http://localhost:8000/>. Use a local server rather than opening files directly: the case-study pages
 load styles, scripts and images by absolute paths (`/style.css`, `/script.js`), so they will not render from
 `file://`.
 
-Checks (needs [Deno](https://deno.com); config in `deno.json`): lint, typecheck and the tests in `.github/checks/`.
+Checks need [Deno](https://deno.com) 2.8 (the version CI uses); nothing else to install.
 
 ```bash
-deno task ci
+deno task ci      # everything CI runs: lint, typecheck, tests
+deno task test    # only the tests in .github/checks/
+deno test --allow-read .github/checks/js/script_test.js --filter konami   # one file, one topic
 ```
+
+The tests read the repo files and never open a browser, so check layout changes by eye at 375, 768 and 1440 px,
+in both themes and both languages.
 
 ## Deployment
 
 Pushing to `master` deploys the site through GitHub Pages via `.github/workflows/pages.yml`, which publishes the site files without the repo notes. Files are served as they are; there is nothing to
 build. After changing `style.css` or `script.js`, bump the `?v=` cache-busting query in `index.html` and in
-every `case/*/index.html`.
+every `case/*/index.html`, `teksty/index.html` and `teksty/*/index.html` (the checks fail if the values differ). A red check stops the deploy.
 
 ## Project structure
 
@@ -81,8 +86,12 @@ every `case/*/index.html`.
 ├── .well-known/security.txt
 ├── deno.json              # Lint config and tasks (no build)
 ├── .github/               # Deploy and checks workflows, tests in checks/
-├── docs/                  # Plans and handoffs (not published)
+├── docs/                  # Plans, older handoffs, image sources (not published)
+├── CHANGELOG.md           # Changes by deploy date
+├── ROADMAP.md             # Now / Next / Later
 ├── BACKLOG.md             # Deferred tasks
+├── DESIGN.md              # Visual system
+├── HANDOFF.md             # Current session handoff
 └── CLAUDE.md              # Notes for AI coding assistants
 ```
 

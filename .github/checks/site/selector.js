@@ -5,13 +5,14 @@ import { stripNonMarkup } from "./lib.js";
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 
-/** Parse markup into a tree of { name, attrs, children, parent }. */
+/** Parse markup into a tree of { name, attrs, classes, children, parent }; the root also has `all` (document order). */
 export function parseTree(html) {
-  const root = { name: "#root", attrs: {}, children: [], parent: null };
+  const root = { name: "#root", attrs: {}, classes: [], children: [], parent: null, all: [] };
   let cur = root;
   const re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+  const markup = stripNonMarkup(html);
   let m;
-  while ((m = re.exec(stripNonMarkup(html)))) {
+  while ((m = re.exec(markup))) {
     const name = m[2].toLowerCase();
     if (m[1]) {
       for (let n = cur; n && n !== root; n = n.parent) {
@@ -25,8 +26,9 @@ export function parseTree(html) {
     }
     // an open <li> / <p> closes at the next sibling of the same kind
     if ((name === "li" || name === "p") && cur.name === name) cur = cur.parent;
-    const node = { name, attrs, children: [], parent: cur };
+    const node = { name, attrs, classes: (attrs.class ?? "").split(/\s+/), children: [], parent: cur };
     cur.children.push(node);
+    root.all.push(node);
     if (!VOID.has(name) && !/\/\s*$/.test(m[3])) cur = node;
   }
   return root;
@@ -52,33 +54,28 @@ function parseCompound(part) {
 function matches(node, c) {
   if (c.tag && node.name !== c.tag) return false;
   if (c.id && node.attrs.id !== c.id) return false;
-  const cls = (node.attrs.class ?? "").split(/\s+/);
-  if (!c.classes.every((x) => cls.includes(x))) return false;
+  if (!c.classes.every((x) => node.classes.includes(x))) return false;
   if (!c.attrs.every(([k, v]) => (v === undefined ? k in node.attrs : node.attrs[k] === v))) return false;
   if (c.nth !== null && node.parent.children.indexOf(node) + 1 !== c.nth) return false;
   return true;
 }
 
-function* walk(node) {
-  for (const ch of node.children) {
-    yield ch;
-    yield* walk(ch);
-  }
+/** A test for one selector without commas ("a b"): node => does it match. */
+export function matcher(sel) {
+  const parts = sel.split(/\s+/).map(parseCompound);
+  const last = parts.pop();
+  return (node) => {
+    if (!matches(node, last)) return false;
+    let i = parts.length - 1;
+    for (let a = node.parent; a && i >= 0; a = a.parent) if (matches(a, parts[i])) i--;
+    return i < 0;
+  };
 }
 
 /** Number of elements matching a selector list ("a b, c"). */
 export function countMatches(tree, selectorList) {
   let total = 0;
-  for (const sel of selectorList.split(",").map((s) => s.trim())) {
-    const parts = sel.split(/\s+/).map(parseCompound);
-    const last = parts.pop();
-    for (const node of walk(tree)) {
-      if (!matches(node, last)) continue;
-      let i = parts.length - 1;
-      for (let a = node.parent; a && i >= 0; a = a.parent) if (matches(a, parts[i])) i--;
-      if (i < 0) total++;
-    }
-  }
+  for (const sel of selectorList.split(",").map((s) => s.trim())) total += tree.all.filter(matcher(sel)).length;
   return total;
 }
 

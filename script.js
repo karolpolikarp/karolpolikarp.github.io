@@ -72,34 +72,8 @@ const LanguageManager = {
         ['.hero-tab[data-tab="education"]', 'Education'],
         ['.hero-tab[data-tab="skills"]', 'Skills'],
 
-        // Employment
-        ['#panel-employment li:nth-child(1) .emp-date', '2026–present'],
-        ['#panel-employment li:nth-child(1) .emp-title', 'Counsellor, Implementation Division'],
-        ['#panel-employment li:nth-child(1) .emp-company', 'Ministry of Digital Affairs'],
-        ['#panel-employment li:nth-child(2) .emp-title', 'Chief Specialist, Innovative Public Policies Division'],
-        ['#panel-employment li:nth-child(2) .emp-company', 'Ministry of Digital Affairs'],
-        ['#panel-employment li:nth-child(3) .emp-title', 'Head of CEEB Department'],
-        ['#panel-employment li:nth-child(3) .emp-company', 'General Office of Building Supervision'],
-        ['#panel-employment li:nth-child(4) .emp-title', 'Deputy Head of Service Development Team'],
-        ['#panel-employment li:nth-child(4) .emp-company', 'Educational Research Institute'],
-        ['#panel-employment li:nth-child(5) .emp-title', 'Senior Legal Specialist'],
-        ['#panel-employment li:nth-child(5) .emp-company', 'Educational Research Institute'],
-        ['#panel-employment li:nth-child(6) .emp-title', 'Senior Specialist, Portal RP Project'],
-        ['#panel-employment li:nth-child(6) .emp-company', 'Ministry of Digital Affairs'],
-
-        // Education
-        ['#panel-education li:nth-child(1) .edu-title', 'Big Data: Large-Scale Data Engineering'],
-        ['#panel-education li:nth-child(1) .edu-school', 'Polish-Japanese Academy of Information Technology'],
-        ['#panel-education li:nth-child(2) .edu-title', 'Artificial Intelligence in Business and Public Sector'],
-        ['#panel-education li:nth-child(2) .edu-school', 'SGH Warsaw School of Economics'],
-        ['#panel-education li:nth-child(3) .edu-title', 'Python AI Developer'],
-        ['#panel-education li:nth-child(3) .edu-school', 'Polish-Japanese Academy of Information Technology'],
-        ['#panel-education li:nth-child(4) .edu-title', 'IT Systems, Applications and Databases'],
-        ['#panel-education li:nth-child(4) .edu-school', 'Polish-Japanese Academy of Information Technology'],
-        ['#panel-education li:nth-child(5) .edu-title', 'Law'],
-        ['#panel-education li:nth-child(5) .edu-school', 'University of Warsaw'],
-
-        // Skills bento Law/Certificates labels + Prawo chips translate via data-en attributes
+        // Jobs, schools and skills translate via data-en attributes next to the Polish text.
+        // Do not match list items here by position (:nth-child): a new entry would shift every title.
 
         // Section titles (Projekty, Kontakt) translate via data-en on their <h2>
     ],
@@ -153,11 +127,16 @@ const LanguageManager = {
         this.currentLang = lang;
         document.documentElement.lang = lang;
 
+        // a revealed e-mail address replaces the translated "show address" text and label
+        const emailDisplay = document.getElementById('emailDisplay');
+        const emailLink = document.getElementById('emailLink');
+        const emailRevealed = emailLink?.dataset.revealed === 'true';
+        const isRevealedEmail = (el) => emailRevealed && (el === emailLink || el === emailDisplay);
+
         this.attrTranslations.forEach(([sel, attr, pl, en]) => {
             document.querySelectorAll(sel).forEach(el => {
-                // a revealed e-mail link is named by its address, not by "show address"
-                if (el.id === 'emailLink' && el.dataset.revealed === 'true') {
-                    const address = document.getElementById('emailDisplay')?.textContent || '';
+                if (isRevealedEmail(el)) {
+                    const address = emailDisplay?.textContent || '';
                     el.setAttribute(attr, (lang === 'en' ? 'Email: ' : 'E-mail: ') + address);
                     return;
                 }
@@ -173,6 +152,7 @@ const LanguageManager = {
                 });
             });
             this.dataEls?.forEach(el => {
+                if (isRevealedEmail(el)) return;
                 if (el.hasAttribute('data-en-html')) el.innerHTML = el.getAttribute('data-en-html');
                 else el.textContent = el.getAttribute('data-en');
             });
@@ -189,21 +169,20 @@ const LanguageManager = {
             });
             this.dataEls?.forEach(el => {
                 const original = this.originals.get(el);
-                if (original === undefined) return;
+                if (original === undefined || isRevealedEmail(el)) return;
                 if (el.hasAttribute('data-en-html')) el.innerHTML = original;
                 else el.textContent = original;
             });
         }
 
         this.attrEls?.forEach(({ el, attr, pl, en }) => {
+            if (isRevealedEmail(el)) return;
             const value = lang === 'en' ? en : pl;
             if (value !== null) el.setAttribute(attr, value);
         });
 
-        // Email display
-        const emailDisplay = document.getElementById('emailDisplay');
-        const emailLink = document.getElementById('emailLink');
-        if (emailDisplay && (!emailLink || emailLink.dataset.revealed !== 'true')) {
+        // Home page only: elsewhere the hidden address has its own data-en text
+        if (emailDisplay && !emailRevealed && !emailDisplay.hasAttribute('data-en')) {
             emailDisplay.textContent = lang === 'en' ? '[click]' : '[kliknij]';
         }
 
@@ -260,8 +239,9 @@ if (navToggle && navLinks) {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
-        // Skip if href is just "#" or empty
-        if (!href || href === '#') return;
+        // Skip if href is just "#" or empty. Read at click time: #emailLink starts as "#" and
+        // becomes mailto: once the address is revealed, which is no selector.
+        if (!href || href === '#' || !href.startsWith('#')) return;
 
         let target;
         try {
@@ -347,8 +327,9 @@ const ScrollAnimations = {
 
         // Section headers animation — skipped where CSS scroll-driven animations
         // (animation-timeline: view()) take over, see "SCROLL-DRIVEN REVEAL" in style.css
-        const cssScrollReveal = !prefersReducedMotion && CSS.supports('animation-timeline: view()');
-        const sectionHeaders = cssScrollReveal ? [] : document.querySelectorAll('.section-header');
+        // Under reduced motion the headers are simply there: nothing is hidden first.
+        const noReveal = prefersReducedMotion || CSS.supports('animation-timeline: view()');
+        const sectionHeaders = noReveal ? [] : document.querySelectorAll('.section-header');
         const headerObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -500,8 +481,8 @@ window.cats = cats;
 // EMAIL PROTECTION - Anti-Scraper Obfuscation
 // ================================================
 const EmailProtection = {
-    // Email encoded as character codes (harder for scrapers to parse)
-    // Encoded: czesc@karolwilczynski.com
+    // The contact address as character codes, so simple scrapers do not find it.
+    // Never write it here in plain text (checked by .github/checks/site/publish_test.js).
     encoded: [99,122,101,115,99,64,107,97,114,111,108,119,105,108,99,122,121,110,115,107,105,46,99,111,109],
 
     init() {
@@ -979,8 +960,8 @@ const TechHighlighter = {
         'Selenium', 'Supabase', 'Postgres', 'Cloudflare', 'Discordzie', 'Discord', 'Whisperze',
         'Whisper', 'Béziera', 'Bézier', 'Telegrama', 'Telegram', 'OpenAI', 'Claude', 'macOS', 'PLLuM', 'Python', 'SQLite',
         'Flask', 'React', 'tRPC', 'Swing', 'Java', 'ISAP', 'CLI', 'GPT', 'MCP', 'CSV',
-        'JSON', 'ONNX', 'NER', 'RLS', 'RSS', 'Bielik', 'HTML', 'ISAP', 'Gemini', 'ChatGPT'],
-    selector: '.showcase-panel p, .tools-card p, .showcase-subtitle, .g-decision, .g-tool-line',
+        'JSON', 'ONNX', 'NER', 'RLS', 'RSS', 'Bielik', 'HTML', 'Gemini', 'ChatGPT'],
+    selector: '.showcase-panel p, .showcase-subtitle, .g-tool-line',
 
     init() {
         const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1037,29 +1018,37 @@ const GablotaVideo = {
             const tile = shot.closest('.g-tile, .ds-tile');
             if (!tile) return;
             let video = null;
+            let hasPlayed = false;
             const play = () => {
                 if (!fine.matches || reduce.matches) return;
                 if (!video) {
                     video = document.createElement('video');
                     video.className = 'g-video';
-                    video.src = shot.dataset.video;
                     video.muted = true;
                     video.loop = true;
                     video.playsInline = true;
                     video.preload = 'auto';
                     video.setAttribute('aria-hidden', 'true');
-                    video.addEventListener('playing', () => shot.classList.add('is-playing'));
+                    video.addEventListener('playing', () => { hasPlayed = true; shot.classList.add('is-playing'); });
                     video.addEventListener('error', () => { shot.classList.remove('is-playing'); });
                     shot.appendChild(video);
                 }
+                if (!video.hasAttribute('src')) video.src = shot.dataset.video;
                 const p = video.play();
                 if (p && p.catch) p.catch(() => {});
             };
             const stop = () => {
                 if (!video) return;
                 video.pause();
-                video.currentTime = 0;
                 shot.classList.remove('is-playing');
+                if (!hasPlayed) {
+                    // Only passing over the tile (also while scrolling): pause() would keep downloading,
+                    // dropping the source and load() abort it. The next hover starts over.
+                    video.removeAttribute('src');
+                    video.load();
+                    return;
+                }
+                video.currentTime = 0;
             };
             tile.addEventListener('pointerenter', play);
             tile.addEventListener('pointerleave', stop);
@@ -1491,7 +1480,8 @@ initSafely('CaseVisuals', CaseVisuals);
 window.addEventListener('load', () => {
     // Only the home page has particle scenes; case-study pages skip the fetch.
     if (!document.getElementById('heroParticles') && !document.getElementById('finaleParticles')) return;
-    import('/particles.js?v=30').catch(() => {
+    import('/particles.js?v=31').catch((err) => {
         // decoration only — the page is complete without it
+        console.warn('particles not loaded', err);
     });
 }, { once: true });

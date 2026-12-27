@@ -5,3 +5,15 @@ seo-raport-*.md
 /stats.*
 /_site/
 /.env.local
+
+# sekrety i ustawienia lokalne (pages.yml publikuje każdy śledzony plik spoza listy wykluczeń)
+.env
+.env.*
+!.env.example
+/.mcp.json
+/.claude/
+/.impeccable/
+/.vscode/
+.DS_Store
+Thumbs.db
+/od-paragrafu-referencja.html

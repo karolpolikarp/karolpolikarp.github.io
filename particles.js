@@ -6,13 +6,14 @@
 
 /*
  * particles.js — the two particle scenes of the site (decoration only, aria-hidden canvases):
- *   hero:    dust gathers into "§", then "{ § }", and settles as "§" on the left, "{ }" on the right
+ *   hero:    drifting dust only (count: 0 in heroScene since 2026-10-25); with a count the dust gathers
+ *            into "§", then "{ § }", and settles as "§" on the left, "{ }" on the right
  *   contact: the finale — "§" splits into "§ … { }" when the section comes into view
  * Serif (Playfair Display) = law, mono (JetBrains Mono) = code.
  * Colours come from --pm-* custom properties (style.css), so both themes are covered.
  */
 
-import { createMorph, INK, lineRects } from './particle-morph.js?v=15';
+import { createMorph, INK, lineRects } from './particle-morph.js?v=16';
 
 const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 const MONO = "'JetBrains Mono', 'Fira Code', Consolas, monospace";
@@ -283,7 +284,7 @@ function heroShapes(L) {
 }
 
 /**
- * Hero scene: dust -> "§" -> "{ § }" -> "§ … { }", then a quiet watermark.
+ * Hero scene: today only dust (count: 0). With particles: dust -> "§" -> "{ § }" -> "§ … { }", then a quiet watermark.
  * @param {HTMLCanvasElement} hero @param {ReturnType<typeof heroLayout>} L
  */
 function heroScene(hero, L) {
@@ -307,7 +308,7 @@ function heroScene(hero, L) {
         quiet: {
             selector: '#hero .hero-greeting, #hero .hero-avatar, #hero .hero-title, #hero .hero-subtitle, ' +
                 '#hero .hero-cta a, #hero .hero-tabs, #hero .hero-tab-panel.active li, ' +
-                '#hero .hero-tab-panel.active .skills-bento-card',
+                '#hero .hero-tab-panel.active .skills-row',
             factor: 0.22,
             pad: 6
         },
@@ -382,7 +383,8 @@ function initHero(hero) {
                 }
                 L = next;
                 scene.reshape({ width: L.cw, height: L.ch, shapes: heroShapes(L) });
-            } catch {
+            } catch (err) {
+                console.warn('particles: hero scene stopped', err);
                 stop();   // the canvas can no longer be read back: drop the effect, keep the page as it is
             }
         }, delay);
@@ -406,7 +408,8 @@ async function init() {
         // then simply keeps its static look — the hero decoration and the contact formula stay
         try {
             if (hero) onFonts.push(initHero(hero));
-        } catch {
+        } catch (err) {
+            console.warn('particles: hero scene not started', err);
             hero?.classList.remove('is-live');
         }
         try {
@@ -416,13 +419,15 @@ async function init() {
                 onFonts.push(() => {
                     try {
                         scene.reshape({});
-                    } catch {
+                    } catch (err) {
+                        console.warn('particles: contact scene stopped', err);
                         scene.destroy();
                         finale.parentElement?.classList.remove('is-live');
                     }
                 });
             }
-        } catch {
+        } catch (err) {
+            console.warn('particles: contact scene not started', err);
             finale?.parentElement?.classList.remove('is-live');
         }
         // the fonts gave up waiting: once they do arrive, re-sample the glyphs and re-place the sign

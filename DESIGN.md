@@ -11,13 +11,13 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   Never as a page ground (the author rejected green grounds that drift to blue/grey). No cyan/mint.
 - **Type:** Playfair Display (names, headings), DM Sans (text, UI), JetBrains Mono (numbers, measurements
   and code only — not as decoration).
-- **Signature:** the § → { } particle sign in the hero (only there), the contact motto „Od paragrafu do
+- **Signature:** the § → { } particle sign (since 2026-10-25 in the contact section only; the hero keeps drifting dust), the contact motto „Od paragrafu do
   parametru”. Win95 clock + Start button in the footer.
 
 ## Sections
 - **Hero:** name, claim, photo, Experience / Education / Skills tabs. Untouched by later polish passes.
-- **Projekty → „Gablota” (`section.gablota#studia`):** one full-bleed deep-green band (dark in both
-  themes: `--g-field`), a 12-column bento of exhibit tiles. Every project appears once. A tile =
+- **Projekty → „Gablota” (`div.gablota#studia`):** no band of its own since 2026-10-24
+  (`--g-field: transparent`): the tiles stand on the page background in both themes, in a 12-column bento. Every project appears once. A tile =
   real screenshot (the lit object; a short silent clip plays over it on hover, `data-video`) + badges
   (status in gold outline, then 2–3 stack chips) + name in Playfair + one-line kind in gold + one
   decision sentence with 1–2 key phrases in gold (`.g-hl`) + one number (Playfair gold value, label
@@ -34,6 +34,9 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   the 5-column tiles, 1024×576 for the small ones); extra height in a row goes to the screenshot. Tile order (the
   author's): Zorza + UpFor.pl, Urzędnik i AI + Parawan, AutoMargiela, Kamerton (formerly AIgets.me), Majeranek, Nimbuhold + Candor (6 + 6 columns, added 26.11.2026), then the
   „Narzędzia” box (8 columns: three cards, two wider below; `/case/narzedzia/#<anchor>`) + a small JakiePrawo.pl.
+  **As built (checked 2026-12-18):** the kind line is DM Sans, upright, and one `.g-desc` paragraph replaced the two points
+  (since `187bff6`, 2026-10-25); tiles carry no stack chips. While the case studies are on hold, the closing bar is
+  „Studium przypadku · wkrótce” without a link and the tool cards link to their GitHub repos.
 - **Wystąpienia (`#wystapienia`):** dot-matrix map of Europe (static inline SVG generated offline from
   Natural Earth 1:50m, gold pins sized by event count). Wide screens: the map is the quiet, pinned
   background of the whole list (cropped to the pins, faint land, dimmed names, a barely drawn year in the
@@ -65,8 +68,8 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
 - The author dislikes grey (mono) small print: labels in DM Sans at near-full ink, not grey mono.
 - No sparkles/AI glyphs, no eyebrow labels above headings, no gradient top stripes on cards, no
   icon-tile + h3 + text card grids.
-- Motion: one authored moment per element — tile screenshot scales 1.03 and caption lifts 3px on
-  hover/focus (200 ms, ease-out `cubic-bezier(0.23,1,0.32,1)`); nothing under `prefers-reduced-motion`.
+- Motion: one authored moment per element. On a Gablota tile only the clip moves, inside a fixed frame
+  (no zoom, no lifted caption); on hover the frame of the tile changes; nothing moves under `prefers-reduced-motion`.
 - Every visible string has a `data-en` / `data-en-html` / `data-en-aria` / `data-en-alt` counterpart.
 
 
