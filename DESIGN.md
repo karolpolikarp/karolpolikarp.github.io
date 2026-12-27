@@ -61,3 +61,4 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
 
 ## Zaakceptowane
 - 2026-11-26: materiały „Gmach” (wariant 1): zielony marmur Verde Alpi (ciemny motyw) i Calacatta (jasny) u góry hero, rozmyty w dół; marmurowe przyciski ze złotą krawędzią, złota kreska pod tytułami sekcji, złote ramki kafli, motto z płatków złota, marmur za Kontaktem. Blok `MATERIALS "GMACH"` na końcu `style.css`. Nie zmieniać bez prośby autora.
+- 2026-12-27: `/teksty/` ma w tle całej strony wolno przesuwający się marmur (`.tlo` w `teksty/teksty.css`: Verde Alpi w ciemnym, Calacatta w jasnym) zamiast siatki kropek; odrzucone warianty: trasy, warstwice, zorza.

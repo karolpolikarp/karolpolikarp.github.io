@@ -4,3 +4,4 @@ seo-raport-*.md
 /analytics.js
 /stats.*
 /_site/
+/.env.local

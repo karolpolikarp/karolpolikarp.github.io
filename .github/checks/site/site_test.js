@@ -238,3 +238,11 @@ Deno.test("negative: selector engine counts and misses as it should", () => {
   assert.equal(countMatches(tree, "#q .t"), 0);
   assert.throws(() => countMatches(tree, "a > b"), /unsupported/);
 });
+
+// ---------- extra: sign-up form on /teksty/ ----------
+Deno.test("repo: sign-up form posts nowhere or to the mailing list provider, and nothing is pre-ticked", () => {
+  const form = read("teksty/index.html").match(/<form[\s\S]*?<\/form>/)?.[0] ?? "";
+  assert.match(form, /action="(https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\/[^"]+)?"/);
+  assert.doesNotMatch(form, /\schecked\b/, "consent must be the reader's own action");
+  assert.match(form, /name="NEWSLETTER"/);
+});

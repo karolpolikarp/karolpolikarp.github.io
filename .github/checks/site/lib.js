@@ -2,7 +2,7 @@
 // Every function takes text, not a path, so each check can be tested on a string in memory.
 
 /** Pages checked: explicit list, no *.html glob (untracked HTML files live in the root). */
-export const PAGES_WITH_ASSETS = ["index.html"]; // case pages are appended from case/ at runtime
+export const PAGES_WITH_ASSETS = ["index.html", "teksty/index.html"]; // case pages are appended from case/ at runtime
 export const CASE_DIR = "case";
 
 /** Case studies are on hold since 2026-10-26: noindex, out of sitemap, llms.txt and home links. */
