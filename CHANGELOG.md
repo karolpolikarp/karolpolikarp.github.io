@@ -6,6 +6,13 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2026-12-27], trzecie wdrożenie
+
+Źródło: gałąź `claude/newsletter-bez-zaproszen-zorza`, bez PR.
+
+### Usunięte
+- Prośba o zaproszenie do Zorzy w formularzu na `/teksty/`. Zorza na razie nie zakłada nowych kont, więc jej strona i raport „Milion sygnałów” kierują na sam newsletter. Dawne linki z `?projekt=zorza` dalej otwierają formularz, tylko niczego nie zaznaczają.
+
 ## [2026-12-27], drugie wdrożenie
 
 Źródło: audyt z 2026-12-18 i dwie poprawki z 2026-12-27, gałąź `claude/audyt-wdrozenie`.
