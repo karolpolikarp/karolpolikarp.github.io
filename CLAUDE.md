@@ -99,7 +99,7 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 │   ├── workflows/pages.yml  # Deploy (build job on PRs too, deploy job on master)
 │   ├── workflows/checks.yml # `deno task ci` on every PR, on pushes to master, sprint/**, auto/**, and before a deploy
 │   └── checks/      # Deno tests: site/ (HTML consistency, repeated facts, what gets published), js/ (script.js, particles.js, particle-morph.js)
-├── docs/           # Plans, older handoffs, audyt/ = audit reports (not published)
+├── docs/           # Plans, older handoffs, image sources (not published)
 ├── HANDOFF.md      # Current session handoff
 ├── CHANGELOG.md    # Keep a Changelog, by deploy date (the project has no version numbers)
 ├── ROADMAP.md      # Now / Next / Later
@@ -370,7 +370,7 @@ Preserve these features when making changes.
 
 - No build process overhead
 - Minimal external dependencies (only Google Fonts)
-- Images should be optimized before adding (WebP preferred; `assets/images/` is ~5.4 MB, `assets/videos/` ~4 MB in total)
+- Images should be optimized before adding (WebP preferred; `assets/images/` is ~9.4 MB, `assets/videos/` ~4 MB in total)
 - Use `loading="lazy"` on images below the fold
 - IntersectionObserver used for efficient scroll animations
 - Particle modules are fetched only after the `load` event, so they never compete with the first paint

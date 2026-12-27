@@ -67,7 +67,7 @@ in both themes and both languages.
 
 Pushing to `master` deploys the site through GitHub Pages via `.github/workflows/pages.yml`, which publishes the site files without the repo notes. Files are served as they are; there is nothing to
 build. After changing `style.css` or `script.js`, bump the `?v=` cache-busting query in `index.html` and in
-every `case/*/index.html` (the checks fail if the values differ). A red check stops the deploy.
+every `case/*/index.html`, `teksty/index.html` and `teksty/*/index.html` (the checks fail if the values differ). A red check stops the deploy.
 
 ## Project structure
 
@@ -86,7 +86,7 @@ every `case/*/index.html` (the checks fail if the values differ). A red check st
 ├── .well-known/security.txt
 ├── deno.json              # Lint config and tasks (no build)
 ├── .github/               # Deploy and checks workflows, tests in checks/
-├── docs/                  # Plans, older handoffs, audit reports (not published)
+├── docs/                  # Plans, older handoffs, image sources (not published)
 ├── CHANGELOG.md           # Changes by deploy date
 ├── ROADMAP.md             # Now / Next / Later
 ├── BACKLOG.md             # Deferred tasks

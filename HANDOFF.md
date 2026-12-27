@@ -92,6 +92,6 @@ https://github.com/karolpolikarp/karolpolikarp.github.io/pull/117 (draft, baza `
 ## Następny krok
 Dopisek 2026-12-27: PR #116 i #117 są na produkcji od 2026-12-22. Aktualna kolejność prac: `ROADMAP.md` i backlog w `CLAUDE.md`.
 
-`/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z kolejnym wolnym numerem style.css (174 zajęła gałąź audytu, więc 175); jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
+`/dalej po merge PR #116: zmień bazę PR #117 na master i oznacz go jako gotowy do przeglądu; jeśli Karol zdecydował o hero (pytanie 1), zrealizuj commit 3 zadania 04 z kolejnym wolnym numerem style.css; jeśli lokalny serwer jest dozwolony, zrób zrzuty 375/1440 px w obu motywach i podgląd wydruku`
 
 Uwaga: źródła zadań są wyczerpane. Bez merge PR #116, decyzji o hero albo zgody na lokalny serwer kolejna sesja /dalej nie ma pracy w tym repo.

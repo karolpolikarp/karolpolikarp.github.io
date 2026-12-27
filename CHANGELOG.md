@@ -25,7 +25,7 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 ### Zaplecze (testy, kontrole, wdrożenie)
 
 #### Dodane
-- 96 nowych testów (122 przed, 218 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 11 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
+- 96 nowych testów (122 przed, 218 po): pliki trafiające na produkcję, `robots.txt`, sitemap i metadane, równość kopii wspólnych bloków na 13 stronach, elementy szukane przez skrypt, polskie teksty i etykiety bez angielskiej wersji, przełącznik języka, efekty strony, sceny cząsteczek.
 - `ROADMAP.md` i ten plik.
 
 #### Zmienione
@@ -447,7 +447,7 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 - **Brak tagów i wersji.** `git tag` nie zwraca nic, więc wydania to daty wdrożeń, a nie numery.
 - **Daty w czasie polskim a UTC.** 12 PR scalono przed północą UTC, czyli po północy w Polsce; `mergedAt` z GitHub podaje dla nich dzień wcześniejszy: #13, #14, #50-#52, #57, #58, #101, #102, #107 i #109 (2026-10-25T23:43Z), #110 (2026-10-26T23:49Z). Dotyczy nagłówków 2026-01-19, 2026-02-13, 2026-10-26 i 2026-10-27.
-- **Historia `master` zaczyna się 2026-03-12.** `master` ma 249 commitów (gałąź sprintu 282), najstarszy to `0715160`; commity scalające PR #1-#103 do niej nie należą. Wcześniejsze 303 commity (2019-02-28 do 2026-03-04) są osiągalne tylko z `origin/claude/review-changes-mm9sqyt4bgrh05gn-FVv6M` (`4039196`), bez wspólnego przodka z `master`, a commit scalający #103 (`2aa0692`) nie jest osiągalny z żadnej gałęzi. Drzewo `0715160` różni się od wyniku #103 tylko w `index.html`, `script.js` i `style.css`, więc przepisano historię, nie treść. Wpisy sprzed 2026-03-12 powstały z opisów PR i z tej gałęzi.
+- **Historia `master` zaczyna się 2026-03-12.** `master` ma 296 commitów (stan na 2026-12-27), najstarszy to `0715160`; commity scalające PR #1-#103 do niej nie należą. Wcześniejsze 303 commity (2019-02-28 do 2026-03-04) są osiągalne tylko z `origin/claude/review-changes-mm9sqyt4bgrh05gn-FVv6M` (`4039196`), bez wspólnego przodka z `master`, a commit scalający #103 (`2aa0692`) nie jest osiągalny z żadnej gałęzi. Drzewo `0715160` różni się od wyniku #103 tylko w `index.html`, `script.js` i `style.css`, więc przepisano historię, nie treść. Wpisy sprzed 2026-03-12 powstały z opisów PR i z tej gałęzi.
 - **Rok 2019 bez wpisów.** 22 commity z 2019 r. (`5303a73` do `f09fa4b`, ćwiczeniowa strona CRUD z jQuery) nie są opisane.
 - **Commity bezpośrednio na `master`.** Od `0715160` (2026-03-12) do `9da8a65` (2026-09-23) jest 112 commitów bez PR, w tym lokalne scalenie bez numeru (`4e17d4b`), wbrew zasadzie „PR workflow” z CLAUDE.md. Git nie zapisuje daty wypchnięcia, więc datą wydania jest data commita. W dawnej historii 40 commitów trafiło na `master` między PR (np. `2e48437`, `4902f74`).
 - **Commity i PR bez opisu.** 11 commitów obecnej historii ma tematy typu „Add files via upload” albo „Delete assets/…” (np. `1ae2edb`, `a0bea5a`), w dawnej historii jest ich 36. 16 PR ma tytuł z nazwy gałęzi i pusty opis (#12, #19, #20, #21, #32, #35, #40, #61, #78, #87, #89, #90, #92, #95, #98, #102); ich treść odczytano z commitów.
@@ -460,6 +460,5 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 - **Tytuł #103.** Brzmi „Remove tech stack section”, choć sekcję usunął #88, a #103 usuwa pozostały po niej CSS.
 - **Data commita a data wdrożenia.** #109 wdrożył commity pisane od 2026-10-03, a #112 teksty i studia z 2026-11-07 i 2026-11-08 (`1e3c41b` do `41057b9`); na produkcji pojawiły się dopiero w dniu merge.
 - **Zadanie 04 sprintu.** Nie ma trzeciego commita (hero na telefonie w ciemnym motywie), bo zmienia wygląd i czeka na decyzję autora.
-- **Lokalny `master` w tyle.** Wskazuje `2a7ceb4` (PR #106, 2026-09-29) i jest 115 commitów za `origin/master` (`eb15cf7`).
 - **Bilans PR (2026-12-27).** Scalonych jest 118 (#1-#120 bez #31 i #108) i każdy ma wydanie. Celowo pominięte: #31 (zamknięty bez scalenia 2026-01-09), #108 (zamknięty, treść w wydaniu 2026-10-26).
 - **Niescalone warianty wyglądu.** Gałęzie `claude/gmach-2` do `claude/gmach-5`, `claude/material-v1` do `claude/material-v8`, `claude/wersja-zielona` i `claude/redesign-od-paragrafu` nie trafiły na produkcję i nie mają wpisów.
