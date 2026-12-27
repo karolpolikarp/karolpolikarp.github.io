@@ -55,3 +55,43 @@ Deno.test("lineRects: no text and a zero box gives nothing", () => {
   walkerNodes = [];
   assert.deepEqual(mod.lineRects(el({ width: 0, height: 0 })), []);
 });
+
+// ---------- createMorph on a canvas whose pixels cannot be read back (anti-fingerprinting) ----------
+class Observer { observe() {} disconnect() {} }
+g.ResizeObserver ??= Observer;
+g.IntersectionObserver ??= Observer;
+g.MutationObserver ??= Observer;
+g.document.documentElement ??= {};
+g.devicePixelRatio ??= 1;
+/** A canvas whose 2D context accepts every call; getImageData is counted and throws. */
+function blockedCanvas() {
+  const calls = { read: 0 };
+  const ctx = new Proxy({}, {
+    get: (t, k) => k in t ? t[k] : k === "getImageData" ? () => { calls.read++; throw new Error("blocked"); } : () => {},
+  });
+  const canvas = { getContext: () => ctx, clientWidth: 400, clientHeight: 200, width: 0, height: 0, addEventListener() {}, removeEventListener() {}, ...el(BOX) };
+  return { canvas, ctx, calls };
+}
+function morph(count, noContext = false) {
+  const { canvas, ctx, calls } = blockedCanvas();
+  if (noContext) canvas.getContext = () => null;
+  const before = [g.document.createElement, g.getComputedStyle];
+  g.document.createElement = () => ({ getContext: () => ctx });
+  g.getComputedStyle = () => ({ visibility, getPropertyValue: () => "" });
+  try {
+    mod.createMorph(canvas, { width: 400, height: 200, shapes: [() => {}, () => {}], count, mobileCount: count, dust: 10, colorVars: ["--pm-0"], sequence: [{ shape: 0, at: 0 }, { shape: 1, at: 1 }] });
+  } finally {
+    [g.document.createElement, g.getComputedStyle] = before;
+  }
+  return calls;
+}
+Deno.test("particle-morph: a dust-only scene never reads the canvas, so a blocked readback does not stop it", () => {
+  assert.equal(morph(0).read, 0);
+});
+Deno.test("particle-morph: a scene with a sign still reports a blocked readback", () => {
+  assert.throws(() => morph(5), /blocked/);
+});
+// Without this the dust-only scene starts, throws in the shared animation loop and stops the other canvas too.
+Deno.test("particle-morph: a canvas without a 2D context is refused at the start, not in the animation loop", () => {
+  assert.throws(() => morph(0, true), /no 2d context/);
+});

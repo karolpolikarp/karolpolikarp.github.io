@@ -1,5 +1,5 @@
 // Site consistency checks. Run: deno task test (needs only --allow-read).
-// Each rule has a "repo" test on the real files and a "negative" test on a string in memory.
+// "repo" tests run on the real files; a rule with its own parser also has a "negative" test on a string in memory.
 import assert from "node:assert/strict";
 import * as L from "./lib.js";
 import { countMatches, languageSelectors, parseTree } from "./selector.js";
@@ -15,11 +15,7 @@ const exists = (path) => {
   }
 };
 
-const casePages = [...Deno.readDirSync(new URL(`${L.CASE_DIR}/`, ROOT))]
-  .filter((e) => e.isDirectory)
-  .map((e) => `${L.CASE_DIR}/${e.name}/index.html`)
-  .filter(exists)
-  .sort();
+const casePages = L.casePagePaths(ROOT);
 const articles = L.articlePagePaths(ROOT);
 const assetPages = [...L.PAGES_WITH_ASSETS, ...casePages, ...articles];
 const allPages = [...assetPages, "404.html"];
@@ -223,7 +219,22 @@ Deno.test("negative: an old LinkedIn URL is seen", () => {
 Deno.test("repo: job title spelled 'Counsellor' everywhere (no American 'Counselor')", () => {
   for (const p of [...allPages, "script.js", "llms.txt"]) assert.doesNotMatch(read(p), /\bCounselor\b/, p);
   assert.match(read("index.html"), /Counsellor, Implementation Division/);
-  assert.match(read("script.js"), /Counsellor, Implementation Division/);
+});
+
+// ---------- extra: the English text of a job or a school stands next to the Polish one ----------
+// It used to live in script.js, matched by position on the list: a new first job took over the titles
+// of the next one in the English version, and every selector still matched.
+Deno.test("repo: English texts are not matched to list items by their position", () => {
+  const { text } = languageSelectors(read("script.js"));
+  assert.deepEqual(text.filter((s) => /:nth/.test(s)), []);
+});
+Deno.test("repo: every job and school on the timeline carries its English text", () => {
+  assert.deepEqual(L.timelineWithoutEnglish(read("index.html")), []);
+  assert.ok((read("index.html").match(/class="(emp|edu)-title"/g) ?? []).length >= 11, "timeline found");
+});
+Deno.test("negative: a timeline entry without English is seen, a bare year range is fine", () => {
+  const html = '<div id="panel-employment"><ul><span class="emp-date">2026–obecnie</span><span class="edu-date">2013–2018</span><span class="emp-title" data-en="Law">Prawo</span><span class="edu-school">Uniwersytet</span><span class="emp-company" data-en="">Urząd</span></ul></div>';
+  assert.deepEqual(L.timelineWithoutEnglish(html), ["2026–obecnie", "Uniwersytet", "Urząd"]);
 });
 
 // ---------- extra: LanguageManager selectors still hit something on the home page ----------

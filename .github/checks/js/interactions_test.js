@@ -142,3 +142,16 @@ Deno.test("nav spy: the section in the middle band marks its link with aria-curr
   io.cb([{ target: sections[1], isIntersecting: false }, { target: sections[2], isIntersecting: false }]);
   assert.deepEqual(links.map((a) => a.getAttribute("aria-current")), [null, null, null]);
 });
+
+Deno.test("e-mail: the link of a revealed address is left alone by the in-page link handler", () => {
+  const emailLink = new FakeElement({ id: "emailLink", attrs: { href: "#" } });
+  Object.defineProperty(emailLink, "href", { get: () => emailLink.getAttribute("href"), set: (v) => emailLink.setAttribute("href", v) });
+  const page = loadScript({ byId: { emailLink, emailDisplay: new FakeElement() }, elements: { 'a[href^="#"]': [emailLink] } });
+  page.document.querySelector = (sel) => { throw new SyntaxError(`not a selector: ${sel}`); }; // as a browser does for "mailto:…"
+  const press = () => emailLink.listeners.click.forEach((fn) => fn.call(emailLink, { preventDefault() {} }));
+  press();
+  press();
+  assert.match(page.window.location.href, /^mailto:/, "the second click opens the mail program");
+  // the count only: the warning itself would print the address in a public CI log
+  assert.equal(page.logs.warn.length, 0, "no false warning with the address in the console");
+});

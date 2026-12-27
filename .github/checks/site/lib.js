@@ -10,15 +10,20 @@ export const ARTICLE_DIR = "teksty";
 export const CASE_STUDIES_ON_HOLD = true;
 
 /**
- * Articles: teksty/<slug>/index.html, sorted. Only folders that hold a page: an empty folder left in teksty/ must
- * not turn the checks red.
+ * Pages of one section (<dir>/<slug>/index.html), sorted. Only folders that hold a page: an empty folder or a
+ * .DS_Store left in the directory must not turn the checks red.
  * @param {URL} root
+ * @param {string} dir
  */
-export function articlePagePaths(root) {
-  return [...Deno.readDirSync(new URL(`${ARTICLE_DIR}/`, root))]
-    .filter((e) => e.isDirectory && [...Deno.readDirSync(new URL(`${ARTICLE_DIR}/${e.name}/`, root))].some((f) => f.name === "index.html"))
-    .map((e) => `${ARTICLE_DIR}/${e.name}/index.html`).sort();
+function sectionPagePaths(root, dir) {
+  return [...Deno.readDirSync(new URL(`${dir}/`, root))]
+    .filter((e) => e.isDirectory && [...Deno.readDirSync(new URL(`${dir}/${e.name}/`, root))].some((f) => f.name === "index.html"))
+    .map((e) => `${dir}/${e.name}/index.html`).sort();
 }
+/** Case studies: case/<slug>/index.html. @param {URL} root */
+export const casePagePaths = (root) => sectionPagePaths(root, CASE_DIR);
+/** Articles: teksty/<slug>/index.html. @param {URL} root */
+export const articlePagePaths = (root) => sectionPagePaths(root, ARTICLE_DIR);
 
 /** @param {string} text */
 export const normalize = (text) => text.replace(/\r\n/g, "\n");
@@ -280,4 +285,16 @@ export function braceBalance(css) {
     if (ch === "}" && --depth < 0) return -1;
   }
   return depth;
+}
+
+/**
+ * Dates, titles, companies and schools of the hero timelines (the two list panels) that contain letters
+ * but no data-en text. The hidden #o-mnie section repeats the lists in Polish only and is left out.
+ */
+export function timelineWithoutEnglish(html) {
+  const re = /<span class="(?:emp-date|emp-title|emp-company|edu-date|edu-title|edu-school)"([^>]*)>([^<]*)<\/span>/g;
+  const panels = [...stripNonMarkup(html).matchAll(/id="panel-(?:employment|education)"[\s\S]*?<\/ul>/g)].map((m) => m[0]).join("\n");
+  return [...panels.matchAll(re)]
+    .filter(([, attrs, text]) => /\p{L}/u.test(text) && !/\bdata-en="[^"]+"/.test(attrs))
+    .map((m) => m[2]);
 }

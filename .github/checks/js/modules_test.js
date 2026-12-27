@@ -106,6 +106,30 @@ Deno.test("gablota video: the clip loads on first hover and stops on leave", () 
   fire(tile, "pointerenter");
   assert.equal(shot.children.length, 1, "same clip reused");
 });
+Deno.test("gablota video: leaving before the clip starts cancels its download", () => {
+  const { tile, shot, video } = videoPage();
+  fire(tile, "pointerenter");
+  const v = video();
+  fire(tile, "pointerleave");
+  // pause() alone keeps downloading; dropping src and calling load() is what aborts the request
+  assert.equal(v.hasAttribute("src"), false);
+  assert.equal(v.loads, 1);
+  fire(tile, "pointerenter");
+  assert.equal(v.src, "/assets/videos/zorza.mp4", "the next hover starts over");
+  assert.ok(v.playing);
+  assert.equal(shot.children.length, 1);
+});
+Deno.test("gablota video: a clip that has played once is kept", () => {
+  const { tile, video } = videoPage();
+  fire(tile, "pointerenter");
+  const v = video();
+  fire(v, "playing");
+  fire(tile, "pointerleave");
+  fire(tile, "pointerenter");
+  fire(tile, "pointerleave"); // left again before it resumed
+  assert.equal(video(), v);
+  assert.equal(v.src, "/assets/videos/zorza.mp4");
+});
 Deno.test("gablota video: no clip on touch screens or under reduced motion", () => {
   for (const opts of [{ fine: false }, { reducedMotion: true }]) {
     const { tile, video } = videoPage(opts);
@@ -224,4 +248,32 @@ Deno.test("case visuals: English labels, and nothing armed under reduced motion"
   const still = casePage({ reducedMotion: true });
   assert.equal(still.chart.classList.contains("is-armed"), false);
   assert.equal(still.button(), undefined);
+});
+
+// ---------- what happens later: rotation, errors, a hidden tab, another language ----------
+Deno.test("talks map: turning to a wide screen crops the map, a narrow one ignores the scroll position", () => {
+  const t = talksPage({ wide: false });
+  t.page.io.instances.find((i) => i.options?.rootMargin === "-48% 0px -48% 0px").cb([{ isIntersecting: true, target: t.items[0] }]);
+  assert.equal(t.active(), "00");
+  t.page.setMedia("(min-width: 960px)", true);
+  assert.equal(t.svg.getAttribute("viewBox"), "100 40 410 290");
+});
+Deno.test("gablota video: a clip that fails to load gives the screenshot back", () => {
+  const { tile, shot, video } = videoPage();
+  fire(tile, "pointerenter");
+  fire(video(), "playing");
+  fire(video(), "error");
+  assert.equal(shot.classList.contains("is-playing"), false);
+});
+Deno.test("case visuals: hidden tab pauses, label follows the language, a broken clip loses its button", () => {
+  const c = casePage();
+  c.ioWith(0.35).cb([{ target: c.video, isIntersecting: true }]);
+  c.page.document.hidden = true;
+  c.page.document.fire("visibilitychange");
+  assert.equal(c.video.playing, false);
+  c.page.mods.LanguageManager.setLanguage("en", false);
+  assert.equal(c.button().getAttribute("aria-label"), "Pause the clip");
+  const b = c.button();
+  fire(c.video, "error");
+  assert.equal(b.isConnected, false);
 });

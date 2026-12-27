@@ -80,6 +80,9 @@ export class FakeElement {
   contains(x) { return x === this || this.children.some((c) => c.contains(x)); }
   play() { this.playing = true; return Promise.resolve(); }
   pause() { this.playing = false; }
+  load() { this.loads = (this.loads ?? 0) + 1; }
+  get src() { return this.getAttribute("src") ?? undefined; }
+  set src(v) { this.setAttribute("src", v); }
   get paused() { return !this.playing; }
   cloneNode() { return new FakeElement({ attrs: Object.fromEntries(this.attributes) }); }
   after(x) { this.afterEl = x; if (this.parent) this.parent.appendChild(x); }
@@ -111,6 +114,8 @@ function makeEventTarget() {
  * @param {boolean} [o.storageThrows]
  * @param {Record<string,string>} [o.storage]
  * @param {string} [o.source] script text (default: script.js from the repo)
+ * @param {string} [o.clock] fixed local time for `new Date()`, e.g. "2026-01-02T09:05:00"
+ * @param {boolean} [o.allowInitErrors] do not throw when a module's init() failed (initSafely only logs it)
  */
 export function loadScript(o = {}) {
   const elements = o.elements ?? {};
@@ -118,6 +123,7 @@ export function loadScript(o = {}) {
   const docTarget = makeEventTarget();
   const winTarget = makeEventTarget();
   const rafQueue = [];
+  const logs = { warn: [], error: [] };
   const store = new Map(Object.entries(o.storage ?? {}));
   let now = 0;
 
@@ -143,13 +149,20 @@ export function loadScript(o = {}) {
     createTreeWalker: () => ({ nextNode: () => null }),
   };
 
-  const matchMedia = (q) => ({
-    matches: o.media && q in o.media ? o.media[q] : /reduce/.test(q) ? !!o.reducedMotion : false,
-    media: q,
-    addEventListener() {},
-    removeEventListener() {},
-    addListener() {},
-  });
+  const queries = new Map();
+  const matchMedia = (q) => {
+    if (!queries.has(q)) {
+      queries.set(q, {
+        matches: o.media && q in o.media ? o.media[q] : /reduce/.test(q) ? !!o.reducedMotion : false,
+        media: q,
+        fns: [],
+        addEventListener(_type, fn) { this.fns.push(fn); },
+        removeEventListener(_type, fn) { this.fns = this.fns.filter((f) => f !== fn); },
+        addListener(fn) { this.fns.push(fn); },
+      });
+    }
+    return queries.get(q);
+  };
 
   class FakeIO {
     constructor(cb, options) { this.cb = cb; this.options = options; FakeIO.instances.push(this); }
@@ -192,14 +205,20 @@ export function loadScript(o = {}) {
     history: window.history,
     location: window.location,
     NodeFilter: { SHOW_TEXT: 4 },
+    Date: o.clock ? class extends Date { constructor(...a) { super(...(a.length ? a : [o.clock])); } } : Date,
     CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
-    console: { log() {}, warn() {}, error() {} },
+    console: { log() {}, warn: (...a) => logs.warn.push(a), error: (...a) => logs.error.push(a) },
   };
 
   const source = o.source ?? readRepo("script.js");
   const names = Object.keys(globals);
   const body = `${source}\n;return { ${EXPORTS.map((n) => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(", ")} };`;
   const mods = new Function(...names, body)(...names.map((n) => globals[n]));
+  // initSafely swallows the exception so that the page keeps working; a test must not miss it
+  const failed = logs.error.filter(([msg]) => /init failed/.test(String(msg)));
+  if (failed.length && !o.allowInitErrors) {
+    throw new Error(failed.map(([msg, err]) => `${msg} ${err?.stack ?? err ?? ""}`).join("\n"));
+  }
 
   return {
     mods,
@@ -207,6 +226,7 @@ export function loadScript(o = {}) {
     window,
     html,
     store,
+    logs,
     io: FakeIO,
     /** advance fake time and run queued animation frames until none are left (or limit) */
     runFrames(stepMs = 50, limit = 200) {
@@ -218,6 +238,8 @@ export function loadScript(o = {}) {
       }
       return n;
     },
+    /** change the answer to a media query and tell its listeners */
+    setMedia(q, matches) { const m = matchMedia(q); m.matches = matches; m.fns.forEach((fn) => fn(m)); },
     key(k) { docTarget.fire("keydown", { key: k }); },
   };
 }
