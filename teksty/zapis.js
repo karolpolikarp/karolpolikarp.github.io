@@ -1,5 +1,5 @@
 // Zapis na listę na /teksty/. Bez JavaScriptu formularz też działa (zwykłe wysłanie POST do dostawcy).
-// Adresy wejścia: ?projekt=zorza zaznacza projekt, ?z=<skąd> zapisuje źródło, ?zapis=wyslane|potwierdzone
+// Adresy wejścia: ?projekt=candor zaznacza projekt (nieznany, w tym dawny „zorza”, nic nie zaznacza), ?z=<skąd> zapisuje źródło, ?zapis=wyslane|potwierdzone
 // to powroty z listy mailingowej.
 (() => {
     const form = document.getElementById('zapisForm');
