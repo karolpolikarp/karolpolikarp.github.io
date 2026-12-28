@@ -4421,11 +4421,40 @@ section {
     color: var(--g-gold);
 }
 .g-index ul { margin: 0.35rem 0 0; padding: 0; list-style: none; }
-.g-index a { display: block; padding: 0.4rem 0; color: var(--g-ink); text-decoration: none; }
+.g-index a {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.75rem;
+    padding: 0.45rem 0;
+    color: var(--g-ink);
+    text-decoration: none;
+}
+/* the project's own app icon; the hairline keeps white and black icons visible on both grounds */
+.g-index-ico {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    box-shadow: 0 0 0 1px var(--g-tile-edge);
+}
+.g-index-ico--round { border-radius: 50%; }
+.g-index-ico--line { padding: 0.45rem; background: var(--g-shot-bg); color: var(--g-gold); }
+.g-index-name { align-self: end; }
 .g-index-name { display: block; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; line-height: 1.25; }
-.g-index-kind { display: block; font-size: 0.9rem; line-height: 1.35; }
+.g-index-kind { display: block; font-size: 0.9rem; line-height: 1.35; text-wrap: balance; }
 .g-index a:hover .g-index-name { color: var(--g-gold); text-decoration: underline 1px; text-underline-offset: 0.2em; }
 .g-index a:focus-visible { outline: 2px solid var(--g-gold); outline-offset: 2px; }
+@media (max-width: 767px) {
+    .g-index { gap: var(--space-md); }
+    .g-index a { grid-template-columns: 2.1rem minmax(0, 1fr); column-gap: 0.6rem; padding: 0.35rem 0; }
+    .g-index-ico { width: 2.1rem; height: 2.1rem; border-radius: 0.5rem; }
+    .g-index-ico--round { border-radius: 50%; }
+    .g-index-ico--line { padding: 0.35rem; }
+    .g-index-name { font-size: 1.05rem; }
+    .g-index-kind { font-size: 0.85rem; line-height: 1.3; }
+}
 @media (min-width: 768px) { .g-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); } }
 @media (min-width: 1100px) { .g-index { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 /* clear of the nav when reached from the list; the heading still moves up a little as it is revealed */

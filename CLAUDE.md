@@ -284,7 +284,8 @@ Decorative layer added on top of the existing design (nothing else in the layout
    While the case studies are on hold the bar is `<span class="g-read g-read--soon">` without a link (a link to `/case/` on the
    home page fails `deno task ci`); after publication it is a link „Czytaj studium przypadku … N min →” (~200 words/min)
 3. Small tools go into the `.g-tools-list` (link to the GitHub repo; `/case/narzedzia/#<anchor>` after publication)
-4. The tile gets `id="projekt-<slug>"` and an entry in its group of `nav.g-index` above the tiles, at the same place in the order (checked)
+4. The tile gets `id="projekt-<slug>"` and an entry in its group of `nav.g-index` above the tiles, at the same place in the order (checked),
+   with the project's own app icon (`assets/images/icons/<slug>.webp`, 96×96)
 5. Same commit: a `WebApplication` node in the `ItemList` JSON-LD (the checks compare it with the tiles), a line in `llms.txt`,
    the list in `README.md`, the dates from "SEO", then `deno task ci`
 
