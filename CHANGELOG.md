@@ -6,6 +6,16 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2026-12-28]
+
+Źródło: gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR.
+
+### Dodane
+- Kafle Overlord i „Ostatni gasi światło” w Projektach, po polsku i angielsku.
+
+### Usunięte
+- Kafel Nimbuhold w Projektach.
+
 ## [2026-12-27], czwarte wdrożenie
 
 Źródło: gałąź `claude/newsletter-bez-zaproszen-zorza`, bez PR.
