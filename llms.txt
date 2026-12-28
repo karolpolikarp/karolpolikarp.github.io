@@ -4,7 +4,7 @@
 
 Strona osobista (portfolio) po polsku, z przełącznikiem PL/EN po stronie klienta. Jeden kanoniczny URL na stronę. Znany też jako: Karol Wilczyński.
 
-Aktualizacja: 2026-12-27
+Aktualizacja: 2026-12-28
 
 ## Kim jestem
 - Prawnik (Uniwersytet Warszawski); dalsze kształcenie w AI, big data i programowaniu (SGH, PJATK).
@@ -25,7 +25,8 @@ Aktualizacja: 2026-12-27
 - [AutoMargiela](https://replica.karolwilczynski.com): śledzenie cen perfum w trzech sklepach; analityka cen: https://replica.karolwilczynski.com/analytics
 - [Majeranek](https://majeranek.karolwilczynski.com): rankingi filmów, gier, książek i muzyki (online, rejestracja otwarta).
 - [Kamerton](https://kamerton.karolwilczynski.com): kreator instrukcji systemowej dla asystentów AI.
-- [Nimbuhold](https://nimbuhold.karolwilczynski.com): gra tower defense w przeglądarce, w której z wież budujesz labirynt dla wrogów.
+- [Overlord](https://overlord.karolwilczynski.com): panel do zlecania zadań agentom AI (sesje Claude Code na komputerze i Raspberry Pi); działa lokalnie u autora, pod adresem jest strona projektu.
+- [Ostatni gasi światło](https://ogs.karolwilczynski.com): gra imprezowa w przeglądarce dla 2–8 osób, 20 krótkich konkurencji, po polsku i angielsku („Last One Gets the Lights”), za darmo i bez konta.
 - [Candor](https://candor.karolwilczynski.com): analiza wyników inwestora z wyciągów brokera (podgląd na danych przykładowych).
 - Narzędzia (kod publiczny na https://github.com/karolpolikarp): Claude Usage (Stream Deck), ISAP-scraper, Stefka, Anonimizator AI, Multi-Sequence Clicker.
 - Analiza danych (kod publiczny na https://github.com/karolpolikarp): prognozy z raportów ESPI, rynek gier wideo, Airbnb (Winnipeg, Waszyngton), segmentacja.

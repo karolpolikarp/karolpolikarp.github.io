@@ -10,7 +10,7 @@ tools built along the way.
 - **Hero**: introduction with Experience / Education / Skills tabs (keyboard-navigable) and calls to action.
 - **Projects** (`#projekty`):
   - the „Gablota”: one tile per project (Zorza, UpFor.pl, Urzędnik i AI, Parawan, AutoMargiela, Kamerton,
-    Majeranek, Nimbuhold, Candor, JakiePrawo.pl), each linking to its live site;
+    Majeranek, Overlord, Ostatni gasi światło, Candor, JakiePrawo.pl), each linking to its live site;
   - **tools**: smaller open tools and scripts;
   - **Data Science**: notebook projects in a bento grid.
 - **Public talks** (`#wystapienia`): conferences, webinars and expert meetings, 2025-2026.
