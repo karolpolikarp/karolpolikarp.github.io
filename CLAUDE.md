@@ -282,8 +282,7 @@ Decorative layer added on top of the existing design (nothing else in the layout
    (`width`/`height`, `alt` + `data-en-alt`), `.g-cap` with `.g-status`, `.g-name`, `.g-kind`, one `.g-desc` paragraph with one or two `strong.g-hl` phrases, then `.g-foot`: optionally one number
    (`.g-num` with `.g-num-v`, `.g-num-k`, `.g-num-d`) and the `.g-ext` live/repo links in `.g-links`; last, the closing bar.
    While the case studies are on hold the bar is `<span class="g-read g-read--soon">` without a link (a link to `/case/` on the
-   home page fails `deno task ci`); after publication it is a link „Czytaj studium przypadku … N min →” (~200 words/min).
-   Overlord and Ostatni gasi światło carry no bar (the author, 2026-12-28)
+   home page fails `deno task ci`); after publication it is a link „Czytaj studium przypadku … N min →” (~200 words/min)
 3. Small tools go into the `.g-tools-list` (link to the GitHub repo; `/case/narzedzia/#<anchor>` after publication)
 4. Same commit: a `WebApplication` node in the `ItemList` JSON-LD (the checks compare it with the tiles), a line in `llms.txt`,
    the list in `README.md`, the dates from "SEO", then `deno task ci`
