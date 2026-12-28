@@ -6,6 +6,16 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2026-12-28], drugie wdrożenie
+
+Źródło: gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR.
+
+### Dodane
+- Spis projektów według tematów nad kaflami, z ikoną każdego projektu i linkiem do jego kafla, po polsku i angielsku.
+
+### Zmienione
+- Kolejność kafli w Projektach: najpierw prawo i urząd, na końcu projekty po godzinach. JakiePrawo.pl ma duży kafel z nowym zrzutem, UpFor.pl mały.
+
 ## [2026-12-28]
 
 Źródło: gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR.
