@@ -122,6 +122,14 @@ export function itemListVsTiles(html) {
   return { ld: [...new Set(fromLd)].sort(), tiles: [...new Set(fromTiles)].sort() };
 }
 
+/** Project ids in page order: links of the list above the Gablota (`.g-index`) and the tiles themselves. */
+export function projectListVsTiles(html) {
+  const all = tags(stripNonMarkup(html));
+  const list = all.filter((t) => t.name === "a" && /^#projekt-/.test(t.attrs.href ?? "")).map((t) => t.attrs.href.slice(1));
+  const tiles = all.filter((t) => (t.attrs.class ?? "").split(/\s+/).some((c) => c === "g-tile" || c === "g-tools")).map((t) => t.attrs.id ?? "(no id)");
+  return { list, tiles };
+}
+
 /** Local asset references (absolute or relative), without query or hash. */
 export function localRefs(html) {
   const out = [];

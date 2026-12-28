@@ -83,6 +83,17 @@ Deno.test("negative: a tile missing from ItemList is seen", () => {
   assert.deepEqual(tiles, ["https://a.pl", "https://b.pl"]);
 });
 
+Deno.test("repo: the list of projects names every tile, in the order of the tiles", () => {
+  const { list, tiles } = L.projectListVsTiles(read("index.html"));
+  assert.ok(tiles.length > 0, "tiles found");
+  assert.deepEqual(list, tiles);
+});
+Deno.test("negative: a tile missing from the list of projects is seen", () => {
+  const { list, tiles } = L.projectListVsTiles('<a href="#projekt-a">A</a><article class="g-tile x" id="projekt-a"></article><article class="g-tile"></article>');
+  assert.deepEqual(list, ["projekt-a"]);
+  assert.deepEqual(tiles, ["projekt-a", "(no id)"]);
+});
+
 // ---------- 5. local assets exist ----------
 Deno.test("repo: local src/href/srcset/poster/data-* targets and manifest icons exist", () => {
   const missing = [];

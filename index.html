@@ -404,7 +404,7 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="style.css?v=177">
+    <link rel="stylesheet" href="style.css?v=178">
 </head>
 <body>
     <!-- Skip to main content link for accessibility -->
@@ -629,38 +629,51 @@
             <div class="gablota" id="studia">
                 <div class="gablota-inner">
 
+                    <!-- Spis projektów: the same groups and order as the tiles below -->
+                    <nav class="g-index" aria-label="Spis projektów" data-en-aria="List of projects">
+                        <div class="g-index-group">
+                            <p class="g-index-title" data-en="Law and public administration">Prawo i&nbsp;urząd</p>
+                            <ul>
+                                <li><a href="#projekt-urzednik-i-ai"><span class="g-index-name" data-en="Civil Servant &amp; AI">Urzędnik i&nbsp;AI</span> <span class="g-index-kind" data-en="prompts for civil servants">prompty dla urzędników</span></a></li>
+                                <li><a href="#projekt-parawan"><span class="g-index-name">Parawan</span> <span class="g-index-kind" data-en="removes personal data from text">usuwa dane osobowe z&nbsp;tekstu</span></a></li>
+                                <li><a href="#projekt-jakieprawo"><span class="g-index-name">JakiePrawo.pl</span> <span class="g-index-kind" data-en="legal search with AI">wyszukiwarka prawa z&nbsp;AI</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="g-index-group">
+                            <p class="g-index-title" data-en="News and data">Informacje i&nbsp;dane</p>
+                            <ul>
+                                <li><a href="#projekt-zorza"><span class="g-index-name">Zorza</span> <span class="g-index-kind" data-en="news from many sources">wiadomości z&nbsp;wielu źródeł</span></a></li>
+                                <li><a href="#projekt-automargiela"><span class="g-index-name">AutoMargiela</span> <span class="g-index-kind" data-en="perfume prices in three shops">ceny perfum w&nbsp;trzech sklepach</span></a></li>
+                                <li><a href="#projekt-candor"><span class="g-index-name">Candor</span> <span class="g-index-kind" data-en="an investor’s results">wyniki inwestora</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="g-index-group">
+                            <p class="g-index-title" data-en="Working with AI">Praca z&nbsp;AI</p>
+                            <ul>
+                                <li><a href="#projekt-overlord"><span class="g-index-name">Overlord</span> <span class="g-index-kind" data-en="tasks for AI agents">zadania dla agentów AI</span></a></li>
+                                <li><a href="#projekt-kamerton"><span class="g-index-name">Kamerton</span> <span class="g-index-kind" data-en="a standing instruction for AI chat">stała instrukcja dla czatu AI</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="g-index-group">
+                            <p class="g-index-title" data-en="After hours">Po godzinach</p>
+                            <ul>
+                                <li><a href="#projekt-ostatni-gasi-swiatlo"><span class="g-index-name" data-en="Last One Gets the Lights">Ostatni gasi światło</span> <span class="g-index-kind" data-en="a game for 2–8 people">gra dla 2–8&nbsp;osób</span></a></li>
+                                <li><a href="#projekt-majeranek"><span class="g-index-name">Majeranek</span> <span class="g-index-kind" data-en="rankings of films, games and books">rankingi filmów, gier i&nbsp;książek</span></a></li>
+                                <li><a href="#projekt-upfor"><span class="g-index-name">UpFor.pl</span> <span class="g-index-kind" data-en="times to play together">terminy wspólnych gier</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="g-index-group">
+                            <p class="g-index-title" data-en="Smaller projects">Mniejsze projekty</p>
+                            <ul>
+                                <li><a href="#projekt-narzedzia"><span class="g-index-name" data-en="Tools">Narzędzia</span> <span class="g-index-kind" data-en="small programs on GitHub">małe programy na GitHubie</span></a></li>
+                                <li><a href="#ds-heading"><span class="g-index-name" data-en="Data science">Analiza danych</span> <span class="g-index-kind" data-en="analyses in Python and R">analizy w&nbsp;Pythonie i&nbsp;R</span></a></li>
+                            </ul>
+                        </div>
+                    </nav>
+
                     <div class="gablota-grid">
 
-                        <article class="g-tile g-tile--xl g-zorza">
-                            <a class="g-main" href="https://zorza.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Zorza: strona projektu (nowa karta)" data-en-aria="Zorza: project site (new tab)"></a>
-                            <div class="g-shot" data-video="assets/videos/zorza.mp4"><img src="assets/images/shots/zorza.webp" width="1440" height="810" alt="Zrzut ekranu: pulpit Zorzy" data-en-alt="Screenshot: the Zorza dashboard" loading="lazy"></div>
-                            <div class="g-cap">
-                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · waitlist">Online · lista oczekujących</span></p>
-                                <h3 class="g-name">Zorza</h3>
-                                <p class="g-kind" data-en="A desk that collects news from many sources as it comes in">Pulpit, który na bieżąco zbiera wiadomości z&nbsp;wielu źródeł</p>
-                                <p class="g-desc" data-en-html="It gathers posts from 110 channels on Telegram, X and RSS, plus sensor data, on one desk. Reposts fold into a counter next to the original. Every item shows &lt;strong class=&quot;g-hl&quot;&gt;a credibility score&lt;/strong&gt; and &lt;strong class=&quot;g-hl&quot;&gt;the open rules&lt;/strong&gt; that set it, without an AI model.">Zbiera na jednym pulpicie wpisy ze 110 kanałów na Telegramie, X i&nbsp;w&nbsp;RSS oraz dane z&nbsp;czujników. Przedruki zwija w&nbsp;licznik przy oryginale. Przy każdym wpisie pokazuje <strong class="g-hl">ocenę wiarygodności</strong> i&nbsp;<strong class="g-hl">jawne reguły</strong>, które ją ustaliły, bez udziału modelu AI.</p>
-                                <div class="g-foot">
-                                    <p class="g-num"><span class="g-num-v" data-en="507,132">507&nbsp;132</span> <span class="g-num-k" data-en="items in the archive">wpisy w&nbsp;archiwum</span> <span class="g-num-d" data-en="from 110 content channels, as of 31 Oct 2026">ze 110 kanałów treści, stan na 31.10.2026</span></p>
-                                    <span class="g-links"><a class="g-ext" href="https://zorza.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
-                                </div>
-                            </div>
-                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
-                        </article>
-                        <article class="g-tile g-tile--xl g-upfor">
-                            <a class="g-main" href="https://upfor.pl" target="_blank" rel="noopener" aria-label="UpFor.pl: strona projektu (nowa karta)" data-en-aria="UpFor.pl: project site (new tab)"></a>
-                            <div class="g-shot" data-video="assets/videos/upfor.mp4"><img src="assets/images/shots/upfor.webp" width="1120" height="882" alt="Zrzut ekranu: UpFor.pl" data-en-alt="Screenshot: UpFor.pl" loading="lazy"></div>
-                            <div class="g-cap">
-                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · closed beta">Online · zamknięta beta</span></p>
-                                <h3 class="g-name">UpFor.pl</h3>
-                                <p class="g-kind" data-en="A calendar for crews who play together">Kalendarz dla ekip, które grają razem</p>
-                                <p class="g-desc" data-en-html="“Who’s playing?” got lost in the chat. Here everyone marks their week on a grid of half-hour slots. A simple program &lt;strong class=&quot;g-hl&quot;&gt;finds the times when everyone is free&lt;/strong&gt;. The AI model gets those times and only suggests games for them, so it cannot invent a time. The game invite is posted in the group’s Discord channel.">Pytanie „kto gra?” ginęło na czacie. Tu każdy zaznacza swój tydzień na siatce półgodzinnych okienek. Wspólne terminy <strong class="g-hl">liczy zwykły program</strong>. Model AI dostaje gotowe terminy i&nbsp;tylko dobiera do nich gry, więc nie wymyśli terminu. Zaproszenie na grę trafia na kanał grupy na Discordzie.</p>
-                                <div class="g-foot">
-                                    <span class="g-links"><a class="g-ext" href="https://upfor.pl" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
-                                </div>
-                            </div>
-                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
-                        </article>
-                        <article class="g-tile g-tile--xl g-urzednik">
+                        <article class="g-tile g-tile--xl g-urzednik" id="projekt-urzednik-i-ai">
                             <a class="g-main" href="https://promptyurzednika.karolwilczynski.com/" target="_blank" rel="noopener" aria-label="Urzędnik i AI: strona projektu (nowa karta)" data-en-aria="Civil Servant &amp; AI: project site (new tab)"></a>
                             <div class="g-shot" data-video="assets/videos/urzednik-i-ai.mp4"><img src="assets/images/shots/urzednik.webp" width="1440" height="810" alt="Zrzut ekranu: Urzędnik i AI, mapa zastosowań" data-en-alt="Screenshot: Civil Servant &amp; AI, the map of uses" loading="lazy"></div>
                             <div class="g-cap">
@@ -675,7 +688,8 @@
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
-                        <article class="g-tile g-tile--xl g-parawan">
+
+                        <article class="g-tile g-tile--xl g-parawan" id="projekt-parawan">
                             <a class="g-main" href="https://parawan.karolwilczynski.com/" target="_blank" rel="noopener" aria-label="Parawan: strona projektu (nowa karta)" data-en-aria="Parawan: project site (new tab)"></a>
                             <div class="g-shot" data-video="assets/videos/parawan.mp4"><img src="assets/images/shots/parawan.webp" width="1120" height="882" alt="Zrzut ekranu: Parawan" data-en-alt="Screenshot: Parawan" loading="lazy"></div>
                             <div class="g-cap">
@@ -690,7 +704,40 @@
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
-                        <article class="g-tile g-tile--m g-margiela">
+
+                        <article class="g-tile g-tile--xl g-jakieprawo" id="projekt-jakieprawo">
+                            <a class="g-main" href="https://jakieprawo.karolwilczynski.com" target="_blank" rel="noopener" aria-label="JakiePrawo.pl: strona projektu (nowa karta)" data-en-aria="JakiePrawo.pl: project site (new tab)"></a>
+                            <div class="g-shot" data-video="assets/videos/jakieprawo.mp4"><img src="assets/images/shots/jakieprawo.webp?v=2" width="1120" height="882" alt="Zrzut ekranu: strona główna JakiePrawo.pl" data-en-alt="Screenshot: the JakiePrawo.pl home page" loading="lazy"></div>
+                            <div class="g-cap">
+                                <p class="g-status g-status--beta"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Beta · open, daily question limit">Beta · otwarta, dzienny limit pytań</span></p>
+                                <h3 class="g-name">JakiePrawo.pl</h3>
+                                <p class="g-kind" data-en="A Polish law finder with AI">Wyszukiwarka polskiego prawa z&nbsp;AI</p>
+                                <p class="g-desc" data-en-html="Ask about the law in plain language and get &lt;strong class=&quot;g-hl&quot;&gt;the exact article and a link to it in ISAP&lt;/strong&gt;, the Sejm’s database of legal acts. A quotation it cannot confirm is never shown as a provision.">Pytasz o&nbsp;prawo zwykłym językiem i&nbsp;dostajesz <strong class="g-hl">konkretny artykuł i&nbsp;link do niego w&nbsp;ISAP</strong>, sejmowej bazie aktów prawnych. Cytatu, którego nie da się potwierdzić, nie pokazuje jako przepisu.</p>
+                                <div class="g-foot">
+                                    <p class="g-num"><span class="g-num-v" data-en="79,747">79&nbsp;747</span> <span class="g-num-k" data-en="acts in force in the catalogue, searched by title">obowiązujących aktów w&nbsp;spisie, wyszukiwanych po tytule</span> <span class="g-num-d" data-en="from the ELI server and desktop version catalogue, as of 18 Jul 2026">według serwera ELI i&nbsp;wersji desktopowej, stan z&nbsp;18.07.2026</span></p>
+                                    <span class="g-links"><a class="g-ext" href="https://jakieprawo.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Live">Na żywo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
+                                </div>
+                            </div>
+                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
+                        </article>
+
+                        <article class="g-tile g-tile--xl g-zorza" id="projekt-zorza">
+                            <a class="g-main" href="https://zorza.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Zorza: strona projektu (nowa karta)" data-en-aria="Zorza: project site (new tab)"></a>
+                            <div class="g-shot" data-video="assets/videos/zorza.mp4"><img src="assets/images/shots/zorza.webp" width="1440" height="810" alt="Zrzut ekranu: pulpit Zorzy" data-en-alt="Screenshot: the Zorza dashboard" loading="lazy"></div>
+                            <div class="g-cap">
+                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · waitlist">Online · lista oczekujących</span></p>
+                                <h3 class="g-name">Zorza</h3>
+                                <p class="g-kind" data-en="A desk that collects news from many sources as it comes in">Pulpit, który na bieżąco zbiera wiadomości z&nbsp;wielu źródeł</p>
+                                <p class="g-desc" data-en-html="It gathers posts from 110 channels on Telegram, X and RSS, plus sensor data, on one desk. Reposts fold into a counter next to the original. Every item shows &lt;strong class=&quot;g-hl&quot;&gt;a credibility score&lt;/strong&gt; and &lt;strong class=&quot;g-hl&quot;&gt;the open rules&lt;/strong&gt; that set it, without an AI model.">Zbiera na jednym pulpicie wpisy ze 110 kanałów na Telegramie, X i&nbsp;w&nbsp;RSS oraz dane z&nbsp;czujników. Przedruki zwija w&nbsp;licznik przy oryginale. Przy każdym wpisie pokazuje <strong class="g-hl">ocenę wiarygodności</strong> i&nbsp;<strong class="g-hl">jawne reguły</strong>, które ją ustaliły, bez udziału modelu AI.</p>
+                                <div class="g-foot">
+                                    <p class="g-num"><span class="g-num-v" data-en="507,132">507&nbsp;132</span> <span class="g-num-k" data-en="items in the archive">wpisy w&nbsp;archiwum</span> <span class="g-num-d" data-en="from 110 content channels, as of 31 Oct 2026">ze 110 kanałów treści, stan na 31.10.2026</span></p>
+                                    <span class="g-links"><a class="g-ext" href="https://zorza.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
+                                </div>
+                            </div>
+                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
+                        </article>
+
+                        <article class="g-tile g-tile--m g-margiela" id="projekt-automargiela">
                             <a class="g-main" href="https://replica.karolwilczynski.com" target="_blank" rel="noopener" aria-label="AutoMargiela: strona projektu (nowa karta)" data-en-aria="AutoMargiela: project site (new tab)"></a>
                             <div class="g-shot" data-video="assets/videos/automargiela.mp4"><img src="assets/images/shots/margiela.webp?v=2" width="1024" height="576" alt="Zrzut ekranu: AutoMargiela" data-en-alt="Screenshot: AutoMargiela" loading="lazy"></div>
                             <div class="g-cap">
@@ -705,7 +752,34 @@
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
-                        <article class="g-tile g-tile--m g-aigets">
+
+                        <article class="g-tile g-tile--m g-candor" id="projekt-candor">
+                            <a class="g-main" href="https://candor.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Candor: strona projektu (nowa karta)" data-en-aria="Candor: project site (new tab)"></a>
+                            <div class="g-shot"><img src="assets/images/shots/candor.webp" width="1024" height="576" alt="Zrzut ekranu: Candor na danych przykładowych" data-en-alt="Screenshot: Candor on sample data" loading="lazy"></div>
+                            <div class="g-cap">
+                                <p class="g-status g-status--beta"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · preview on sample data">Online · podgląd na danych przykładowych</span></p>
+                                <h3 class="g-name">Candor</h3>
+                                <p class="g-kind" data-en="Analysis of an investor’s results from broker statements">Analiza wyników inwestora z&nbsp;wyciągów brokera</p>
+                                <p class="g-desc" data-en-html="You upload a brokerage statement and Candor computes the net result after all costs. It shows &lt;strong class=&quot;g-hl&quot;&gt;which instruments and hours make you money&lt;/strong&gt; and which lose it and &lt;strong class=&quot;g-hl&quot;&gt;what your mistakes cost you&lt;/strong&gt;.">Wgrywasz wyciąg z&nbsp;rachunku maklerskiego, a&nbsp;Candor liczy wynik netto po wszystkich kosztach. Pokazuje, <strong class="g-hl">na których instrumentach i&nbsp;w&nbsp;jakich godzinach zarabiasz</strong>, a&nbsp;na których tracisz i&nbsp;<strong class="g-hl">ile kosztowały cię błędy</strong>.</p>
+                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://candor.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="See the example">Zobacz przykład</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
+                            </div>
+                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
+                        </article>
+
+                        <article class="g-tile g-tile--m g-overlord" id="projekt-overlord">
+                            <a class="g-main" href="https://overlord.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Overlord: strona projektu (nowa karta)" data-en-aria="Overlord: project site (new tab)"></a>
+                            <div class="g-shot" data-video="assets/videos/overlord.mp4"><img src="assets/images/shots/overlord.webp" width="1024" height="576" alt="Zrzut ekranu: decyzja w panelu Overlord, projekty są zmyślone" data-en-alt="Screenshot: a decision in the Overlord panel, with made-up projects" loading="lazy"></div>
+                            <div class="g-cap">
+                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Runs locally · only on my devices">Działa lokalnie · tylko na moich urządzeniach</span></p>
+                                <h3 class="g-name">Overlord</h3>
+                                <p class="g-kind" data-en="One window for assigning tasks to AI agents">Jedno okno do zlecania zadań agentom&nbsp;AI</p>
+                                <p class="g-desc" data-en-html="I assign a task and Claude Code, an AI coding agent, works on it in the background, in a separate copy of the project. When the result depends on my choice, &lt;strong class=&quot;g-hl&quot;&gt;I get a question with options and a recommendation&lt;/strong&gt;. One window shows the sessions from my PC and Raspberry Pi, and &lt;strong class=&quot;g-hl&quot;&gt;code is merged only when I say so&lt;/strong&gt;.">Zlecam zadanie, a&nbsp;Claude Code, agent AI do programowania, robi je w&nbsp;tle, w&nbsp;osobnej kopii projektu. Gdy wynik zależy od mojego wyboru, <strong class="g-hl">dostaję pytanie z&nbsp;wariantami i&nbsp;rekomendacją</strong>. W&nbsp;jednym oknie widzę sesje z&nbsp;komputera i&nbsp;Raspberry Pi, a&nbsp;<strong class="g-hl">kod scala się dopiero po moim poleceniu</strong>.</p>
+                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://overlord.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
+                            </div>
+                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
+                        </article>
+
+                        <article class="g-tile g-tile--m g-aigets" id="projekt-kamerton">
                             <a class="g-main" href="https://kamerton.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Kamerton: strona projektu (nowa karta)" data-en-aria="Kamerton: project site (new tab)"></a>
                             <div class="g-shot" data-video="assets/videos/aigets.mp4"><img src="assets/videos/aigets.webp" width="960" height="540" alt="Zrzut ekranu: strona główna Kamertona" data-en-alt="Screenshot: the Kamerton home page" loading="lazy"></div>
                             <div class="g-cap">
@@ -717,7 +791,21 @@
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
-                        <article class="g-tile g-tile--m g-majeranek">
+
+                        <article class="g-tile g-tile--m g-swiatlo" id="projekt-ostatni-gasi-swiatlo">
+                            <a class="g-main" href="https://ogs.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Ostatni gasi światło: zagraj w przeglądarce (nowa karta)" data-en-aria="Last One Gets the Lights: play in the browser (new tab)"></a>
+                            <div class="g-shot" data-video="assets/videos/ostatni-gasi-swiatlo.mp4"><img src="assets/images/shots/ostatni-gasi-swiatlo.webp" width="1024" height="576" alt="Zrzut ekranu: konkurencja „Sumo na talerzu” w grze Ostatni gasi światło" data-en-alt="Screenshot: the sumo contest on a plate in Last One Gets the Lights" loading="lazy"></div>
+                            <div class="g-cap">
+                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · free, no account">Online · za darmo, bez konta</span></p>
+                                <h3 class="g-name" data-en="Last One Gets the Lights">Ostatni gasi światło</h3>
+                                <p class="g-kind" data-en="A browser party game for 2–8 people">Gra imprezowa w&nbsp;przeglądarce dla 2–8&nbsp;osób</p>
+                                <p class="g-desc" data-en-html="You send your friends a link and play together, on computers and phones. There are &lt;strong class=&quot;g-hl&quot;&gt;20 quick contests&lt;/strong&gt;, including sumo on a plate, hot potato and the floor is lava. &lt;strong class=&quot;g-hl&quot;&gt;Whoever wins a contest turns off the light&lt;/strong&gt;, and whoever comes last in the match does the dishes. You can also play against bots.">Wysyłasz znajomym link i&nbsp;gracie razem, na komputerach i&nbsp;telefonach. W&nbsp;grze jest <strong class="g-hl">20 krótkich konkurencji</strong>, między innymi sumo na talerzu, gorący kartofel i&nbsp;podłoga to lawa. <strong class="g-hl">Kto wygra konkurencję, gasi światło</strong>, a&nbsp;ostatni po całej partii zmywa naczynia. Możesz też zagrać z&nbsp;botami.</p>
+                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://ogs.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Play">Zagraj</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
+                            </div>
+                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
+                        </article>
+
+                        <article class="g-tile g-tile--m g-majeranek" id="projekt-majeranek">
                             <a class="g-main" href="https://majeranek.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Majeranek: strona projektu (nowa karta)" data-en-aria="Majeranek: project site (new tab)"></a>
                             <div class="g-shot" data-video="assets/videos/majeranek.mp4"><img src="assets/images/shots/majeranek.webp" width="1024" height="576" alt="Zrzut ekranu: Majeranek" data-en-alt="Screenshot: Majeranek" loading="lazy"></div>
                             <div class="g-cap">
@@ -731,59 +819,23 @@
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
-                        <article class="g-tile g-tile--m g-overlord">
-                            <a class="g-main" href="https://overlord.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Overlord: strona projektu (nowa karta)" data-en-aria="Overlord: project site (new tab)"></a>
-                            <div class="g-shot" data-video="assets/videos/overlord.mp4"><img src="assets/images/shots/overlord.webp" width="1024" height="576" alt="Zrzut ekranu: decyzja w panelu Overlord, projekty są zmyślone" data-en-alt="Screenshot: a decision in the Overlord panel, with made-up projects" loading="lazy"></div>
+
+                        <article class="g-tile g-tile--s g-upfor" id="projekt-upfor">
+                            <a class="g-main" href="https://upfor.pl" target="_blank" rel="noopener" aria-label="UpFor.pl: strona projektu (nowa karta)" data-en-aria="UpFor.pl: project site (new tab)"></a>
+                            <div class="g-shot" data-video="assets/videos/upfor.mp4"><img src="assets/images/shots/upfor.webp" width="1120" height="882" alt="Zrzut ekranu: UpFor.pl" data-en-alt="Screenshot: UpFor.pl" loading="lazy"></div>
                             <div class="g-cap">
-                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Runs locally · only on my devices">Działa lokalnie · tylko na moich urządzeniach</span></p>
-                                <h3 class="g-name">Overlord</h3>
-                                <p class="g-kind" data-en="One window for assigning tasks to AI agents">Jedno okno do zlecania zadań agentom&nbsp;AI</p>
-                                <p class="g-desc" data-en-html="I assign a task and Claude Code, an AI coding agent, works on it in the background, in a separate copy of the project. When the result depends on my choice, &lt;strong class=&quot;g-hl&quot;&gt;I get a question with options and a recommendation&lt;/strong&gt;. One window shows the sessions from my PC and Raspberry Pi, and &lt;strong class=&quot;g-hl&quot;&gt;code is merged only when I say so&lt;/strong&gt;.">Zlecam zadanie, a&nbsp;Claude Code, agent AI do programowania, robi je w&nbsp;tle, w&nbsp;osobnej kopii projektu. Gdy wynik zależy od mojego wyboru, <strong class="g-hl">dostaję pytanie z&nbsp;wariantami i&nbsp;rekomendacją</strong>. W&nbsp;jednym oknie widzę sesje z&nbsp;komputera i&nbsp;Raspberry Pi, a&nbsp;<strong class="g-hl">kod scala się dopiero po moim poleceniu</strong>.</p>
-                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://overlord.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
-                            </div>
-                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
-                        </article>
-                        <article class="g-tile g-tile--m g-swiatlo">
-                            <a class="g-main" href="https://ogs.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Ostatni gasi światło: zagraj w przeglądarce (nowa karta)" data-en-aria="Last One Gets the Lights: play in the browser (new tab)"></a>
-                            <div class="g-shot" data-video="assets/videos/ostatni-gasi-swiatlo.mp4"><img src="assets/images/shots/ostatni-gasi-swiatlo.webp" width="1024" height="576" alt="Zrzut ekranu: konkurencja „Sumo na talerzu” w grze Ostatni gasi światło" data-en-alt="Screenshot: the sumo contest on a plate in Last One Gets the Lights" loading="lazy"></div>
-                            <div class="g-cap">
-                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · free, no account">Online · za darmo, bez konta</span></p>
-                                <h3 class="g-name" data-en="Last One Gets the Lights">Ostatni gasi światło</h3>
-                                <p class="g-kind" data-en="A browser party game for 2–8 people">Gra imprezowa w&nbsp;przeglądarce dla 2–8&nbsp;osób</p>
-                                <p class="g-desc" data-en-html="You send your friends a link and play together, on computers and phones. There are &lt;strong class=&quot;g-hl&quot;&gt;20 quick contests&lt;/strong&gt;, including sumo on a plate, hot potato and the floor is lava. &lt;strong class=&quot;g-hl&quot;&gt;Whoever wins a contest turns off the light&lt;/strong&gt;, and whoever comes last in the match does the dishes. You can also play against bots.">Wysyłasz znajomym link i&nbsp;gracie razem, na komputerach i&nbsp;telefonach. W&nbsp;grze jest <strong class="g-hl">20 krótkich konkurencji</strong>, między innymi sumo na talerzu, gorący kartofel i&nbsp;podłoga to lawa. <strong class="g-hl">Kto wygra konkurencję, gasi światło</strong>, a&nbsp;ostatni po całej partii zmywa naczynia. Możesz też zagrać z&nbsp;botami.</p>
-                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://ogs.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Play">Zagraj</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
-                            </div>
-                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
-                        </article>
-                        <article class="g-tile g-tile--m g-candor">
-                            <a class="g-main" href="https://candor.karolwilczynski.com" target="_blank" rel="noopener" aria-label="Candor: strona projektu (nowa karta)" data-en-aria="Candor: project site (new tab)"></a>
-                            <div class="g-shot"><img src="assets/images/shots/candor.webp" width="1024" height="576" alt="Zrzut ekranu: Candor na danych przykładowych" data-en-alt="Screenshot: Candor on sample data" loading="lazy"></div>
-                            <div class="g-cap">
-                                <p class="g-status g-status--beta"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · preview on sample data">Online · podgląd na danych przykładowych</span></p>
-                                <h3 class="g-name">Candor</h3>
-                                <p class="g-kind" data-en="Analysis of an investor’s results from broker statements">Analiza wyników inwestora z&nbsp;wyciągów brokera</p>
-                                <p class="g-desc" data-en-html="You upload a brokerage statement and Candor computes the net result after all costs. It shows &lt;strong class=&quot;g-hl&quot;&gt;which instruments and hours make you money&lt;/strong&gt; and which lose it and &lt;strong class=&quot;g-hl&quot;&gt;what your mistakes cost you&lt;/strong&gt;.">Wgrywasz wyciąg z&nbsp;rachunku maklerskiego, a&nbsp;Candor liczy wynik netto po wszystkich kosztach. Pokazuje, <strong class="g-hl">na których instrumentach i&nbsp;w&nbsp;jakich godzinach zarabiasz</strong>, a&nbsp;na których tracisz i&nbsp;<strong class="g-hl">ile kosztowały cię błędy</strong>.</p>
-                                <div class="g-foot"><span class="g-links"><a class="g-ext" href="https://candor.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="See the example">Zobacz przykład</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span></div>
-                            </div>
-                            <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
-                        </article>
-                        <article class="g-tile g-tile--s g-jakieprawo">
-                            <a class="g-main" href="https://jakieprawo.karolwilczynski.com" target="_blank" rel="noopener" aria-label="JakiePrawo.pl: strona projektu (nowa karta)" data-en-aria="JakiePrawo.pl: project site (new tab)"></a>
-                            <div class="g-shot" data-video="assets/videos/jakieprawo.mp4"><img src="assets/images/shots/jakieprawo.webp" width="1024" height="576" alt="Zrzut ekranu: strona główna JakiePrawo.pl" data-en-alt="Screenshot: the JakiePrawo.pl home page" loading="lazy"></div>
-                            <div class="g-cap">
-                                <p class="g-status g-status--beta"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Beta · open, daily question limit">Beta · otwarta, dzienny limit pytań</span></p>
-                                <h3 class="g-name">JakiePrawo.pl</h3>
-                                <p class="g-kind" data-en="A Polish law finder with AI">Wyszukiwarka polskiego prawa z&nbsp;AI</p>
-                                <p class="g-desc" data-en-html="Ask about the law in plain language and get &lt;strong class=&quot;g-hl&quot;&gt;the exact article and a link to it in ISAP&lt;/strong&gt;, the Sejm’s database of legal acts. A quotation it cannot confirm is never shown as a provision.">Pytasz o&nbsp;prawo zwykłym językiem i&nbsp;dostajesz <strong class="g-hl">konkretny artykuł i&nbsp;link do niego w&nbsp;ISAP</strong>, sejmowej bazie aktów prawnych. Cytatu, którego nie da się potwierdzić, nie pokazuje jako przepisu.</p>
+                                <p class="g-status g-status--live"><span class="g-status-dot" aria-hidden="true"></span><span data-en="Online · closed beta">Online · zamknięta beta</span></p>
+                                <h3 class="g-name">UpFor.pl</h3>
+                                <p class="g-kind" data-en="A calendar for crews who play together">Kalendarz dla ekip, które grają razem</p>
+                                <p class="g-desc" data-en-html="“Who’s playing?” got lost in the chat. Here everyone marks their week on a grid of half-hour slots. A simple program &lt;strong class=&quot;g-hl&quot;&gt;finds the times when everyone is free&lt;/strong&gt;. The AI model gets those times and only suggests games for them, so it cannot invent a time. The game invite is posted in the group’s Discord channel.">Pytanie „kto gra?” ginęło na czacie. Tu każdy zaznacza swój tydzień na siatce półgodzinnych okienek. Wspólne terminy <strong class="g-hl">liczy zwykły program</strong>. Model AI dostaje gotowe terminy i&nbsp;tylko dobiera do nich gry, więc nie wymyśli terminu. Zaproszenie na grę trafia na kanał grupy na Discordzie.</p>
                                 <div class="g-foot">
-                                    <p class="g-num"><span class="g-num-v" data-en="79,747">79&nbsp;747</span> <span class="g-num-k" data-en="acts in force in the catalogue, searched by title">obowiązujących aktów w&nbsp;spisie, wyszukiwanych po tytule</span> <span class="g-num-d" data-en="from the ELI server and desktop version catalogue, as of 18 Jul 2026">według serwera ELI i&nbsp;wersji desktopowej, stan z&nbsp;18.07.2026</span></p>
-                                    <span class="g-links"><a class="g-ext" href="https://jakieprawo.karolwilczynski.com" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Live">Na żywo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
+                                    <span class="g-links"><a class="g-ext" href="https://upfor.pl" target="_blank" aria-describedby="nt-desc" rel="noopener"><svg class="g-ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span data-en="Project page">Strona projektu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a></span>
                                 </div>
                             </div>
                             <span class="g-read g-read--soon"><span data-en="Case study · coming soon">Studium przypadku · wkrótce</span></span>
                         </article>
 
-                        <div class="g-tools">
+                        <div class="g-tools" id="projekt-narzedzia">
                             <h3 class="g-tools-title"><span data-en="Tools">Narzędzia</span></h3>
                             <ul class="g-tools-list">
                                 <li><a href="https://github.com/karolpolikarp/claude-usage-streamdeck" target="_blank" aria-describedby="nt-desc" rel="noopener"><span class="g-tool-shot"><img src="assets/images/tools/claude-usage.webp" width="960" height="540" alt="Zrzut ekranu: klawisze Stream Decka z limitami Claude" data-en-alt="Screenshot: Stream Deck keys with Claude limits" loading="lazy"></span><span class="g-tool-name">Claude Usage</span><span class="g-tool-line" data-en="Claude Code limits always in view on Stream Deck keys">Limity Claude Code stale widoczne na klawiszach Stream Decka</span></a></li>

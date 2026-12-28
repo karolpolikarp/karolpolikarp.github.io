@@ -31,9 +31,11 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   key phrase each) -> one number that means something to a reader, or none (value, label, then source and date)
   + link buttons -> case-study bar. No stack chips on tiles (they live on the case pages). Screenshots in
   `assets/images/shots/`, captured from the live sites at a window matched to the tile (16:9 large, 80:63 for
-  the 5-column tiles, 1024×576 for the small ones); extra height in a row goes to the screenshot. Tile order (the
-  author's): Zorza + UpFor.pl, Urzędnik i AI + Parawan, AutoMargiela, Kamerton (formerly AIgets.me), Majeranek, then Overlord, Ostatni gasi światło, Candor (4 + 4 + 4 columns, since 28.12.2026), then the
-  „Narzędzia” box (8 columns: three cards, two wider below; `/case/narzedzia/#<anchor>`) + a small JakiePrawo.pl.
+  the 5-column tiles, 1024×576 for the small ones); extra height in a row goes to the screenshot. Tile order (by theme,
+  since 28.12.2026): law and public administration (Urzędnik i AI 7 + Parawan 5, JakiePrawo.pl 5), news and data (Zorza 7, AutoMargiela, Candor), working with AI (Overlord, Kamerton),
+  after hours (Ostatni gasi światło, Majeranek, UpFor.pl), then the „Narzędzia” box (8 columns, beside UpFor.pl: three cards, two wider below; `/case/narzedzia/#<anchor>`).
+  Above the tiles stands the list of projects (`nav.g-index`): the same groups in the same order, name in Playfair + a few words, each a link to its tile (`#projekt-<slug>`);
+  five columns from 1100px, three from 768px, two on a phone, where it fits one screen. No filter: with 11 tiles it would hide projects and break the 7 + 5 rows.
   **As built (checked 2026-12-18):** the kind line is DM Sans, upright, and one `.g-desc` paragraph replaced the two points
   (since `187bff6`, 2026-10-25); tiles carry no stack chips. While the case studies are on hold, the closing bar is
   „Studium przypadku · wkrótce” without a link and the tool cards link to their GitHub repos.

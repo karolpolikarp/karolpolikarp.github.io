@@ -126,7 +126,7 @@ side effect. Links to them in this file work only on the author's computer.
 ### index.html
 - Complete page structure with semantic HTML5
 - Sections: nav, hero (Experience / Education / Skills tabs), projects (`#projekty`: the „Gablota” band
-  `div.gablota#studia` with one tile per project, then the Data Science bento), talks (`#wystapienia`, map + list),
+  `div.gablota#studia` with the list of projects `nav.g-index` and one tile per project, then the Data Science bento), talks (`#wystapienia`, map + list),
   contact (`#kontakt`, motto + tiles), footer. Nav order: Projekty, Wystąpienia publiczne, Teksty (`/teksty/`), Kontakt
 - Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`; `#blog` (teasers for
   articles that do not exist yet) also sits inside `<template id="tpl-blog">` so search engines do not index it. Their markup, CSS and
@@ -284,7 +284,8 @@ Decorative layer added on top of the existing design (nothing else in the layout
    While the case studies are on hold the bar is `<span class="g-read g-read--soon">` without a link (a link to `/case/` on the
    home page fails `deno task ci`); after publication it is a link „Czytaj studium przypadku … N min →” (~200 words/min)
 3. Small tools go into the `.g-tools-list` (link to the GitHub repo; `/case/narzedzia/#<anchor>` after publication)
-4. Same commit: a `WebApplication` node in the `ItemList` JSON-LD (the checks compare it with the tiles), a line in `llms.txt`,
+4. The tile gets `id="projekt-<slug>"` and an entry in its group of `nav.g-index` above the tiles, at the same place in the order (checked)
+5. Same commit: a `WebApplication` node in the `ItemList` JSON-LD (the checks compare it with the tiles), a line in `llms.txt`,
    the list in `README.md`, the dates from "SEO", then `deno task ci`
 
 ### Modifying Colors
