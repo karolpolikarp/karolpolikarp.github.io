@@ -200,6 +200,27 @@ Deno.test("pomiar: nothing is sent off the production host, under automation or 
   assert.equal(browser({ host: "www.karolwilczynski.com" }).sent.length, 0);
 });
 
+Deno.test("pomiar: robots that give their name are not counted, people are", () => {
+  const count = (userAgent) => {
+    const b = browser({ nav: { userAgent } });
+    b.advance(60_000);
+    return b.sent.length;
+  };
+  for (const ua of [
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse",
+    "Mozilla/5.0 (compatible; Yahoo! Slurp; http://help.yahoo.com/help/us/ysearch/slurp)",
+    "Baiduspider/2.0", "SomeCrawler/1.0",
+  ]) assert.equal(count(ua), 0, ua);
+  for (const ua of [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [LinkedInApp]/9.31",
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  ]) assert.ok(count(ua) > 0, ua);
+});
+
 Deno.test("pomiar: no cookies, no storage, no text from the page, no field values", () => {
   const code = kod.replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
   for (const forbidden of [/\bcookie\b/i, /localStorage/, /sessionStorage/, /indexedDB/, /textContent/, /innerText/, /innerHTML/, /\.value\b/]) assert.doesNotMatch(code, forbidden);
