@@ -249,5 +249,5 @@ Deno.test("pomiar: every page loads the same pomiar.js version and links to the 
   }
   assert.equal(versions.size, 1, `pomiar.js ?v= differs: ${[...versions]}`);
   const privacy = readRepo("prywatnosc/index.html");
-  for (const must of ["nie używa plików cookie", "kliknięcia", "jak daleko przewinięto", "Global Privacy Control", "uses no cookies", "clicks:", "how far the page was scrolled"]) assert.ok(privacy.includes(must), must);
+  for (const must of ["nie używa plików cookie", "kliknięcia", "jak daleko przewinięto", "Global Privacy Control", "błędy skryptów", "kopię na własnych urządzeniach", "uses no cookies", "clicks:", "how far the page was scrolled", "errors in the page's scripts", "copy of it on his own devices"]) assert.ok(privacy.includes(must), must);
 });
