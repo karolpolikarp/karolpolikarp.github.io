@@ -6,6 +6,14 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2026-12-29]
+
+Źródło: PR #123 (gałąź `claude/pomiar-2026-12-29`).
+
+### Zmienione
+- Strona `/prywatnosc/` mówi, po polsku i angielsku, że autor trzyma kopię bazy odwiedzin na własnych urządzeniach w domu i że zapisywane są błędy skryptów.
+- Pomiar odwiedzin nie liczy robotów, które przedstawiają się z nazwy (na przykład Googlebota).
+
 ## [2026-12-28], drugie wdrożenie
 
 Źródło: gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR.

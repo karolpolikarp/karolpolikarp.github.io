@@ -3,7 +3,7 @@
 // Czego tu nie ma: plików cookie, zapisu na urządzeniu (localStorage, sessionStorage), tekstu z ekranu,
 // wartości pól formularzy i adresu IP w zapisie. Numer odsłony jest losowy i żyje tylko w pamięci karty,
 // więc druga podstrona to nowa, niepowiązana odsłona. Przeglądarka, która prosi o brak śledzenia
-// (Global Privacy Control albo Do Not Track), nie wysyła niczego.
+// (Global Privacy Control albo Do Not Track), nie wysyła niczego. Robot, który przedstawia się z nazwy, też nie.
 //
 // Dane idą do tego samego serwera pomiaru co gra „Ostatni gasi światło” (ogs.karolwilczynski.com/api/dane,
 // repo karmaul, packages/swiatlo). Lista zdarzeń i ich kształt muszą się zgadzać z ZDARZENIA_STRONY
@@ -147,6 +147,7 @@
   const nav = okno.navigator;
   if (!dok || !nav || HOSTY.indexOf(okno.location.hostname) < 0) return; // kopia lokalna i podglądy nie liczą się do ruchu
   if (nav.webdriver || nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
+  if (/bot\b|crawl|spider|slurp|headless|lighthouse/i.test(nav.userAgent)) return; // ten sam wzór co w klient/pomiar.js w repo statystyki
 
   const start = okno.performance && okno.performance.timeOrigin ? okno.performance.timeOrigin : Date.now();
   const teraz = function () { return Date.now() - start; };
