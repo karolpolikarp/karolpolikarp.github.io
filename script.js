@@ -1474,6 +1474,246 @@ const CaseVisuals = {
 initSafely('CaseVisuals', CaseVisuals);
 
 // ================================================
+// GITHUB ACTIVITY — #github-activity: the contribution grid of the last 12 months, in the site's colours.
+// The data is /assets/data/github-contributions.json, written by pages.yml at every deploy and once a day
+// (.github/scripts/github-contributions.sh); without it the section keeps its `hidden`. Weeks run Monday to
+// Sunday. The cells fill in once, in a diagonal wave, when the grid comes into view (not under reduced motion).
+// ================================================
+const GitHubActivity = {
+    url: '/assets/data/github-contributions.json',
+    // older data (the API failed and the deploy kept the live copy, or GitHub paused the daily run) shows only its date
+    staleAfter: 3 * 24 * 60 * 60 * 1000,
+    now() { return Date.now(); },
+    words: {
+        pl: {
+            total: { one: 'kontrybucja w ostatnich 12 miesiącach', few: 'kontrybucje w ostatnich 12 miesiącach', other: 'kontrybucji w ostatnich 12 miesiącach' },
+            count: { one: 'kontrybucja', few: 'kontrybucje', other: 'kontrybucji' },
+            active: { one: 'aktywny dzień z ', few: 'aktywne dni z ', other: 'aktywnych dni z ' },
+            streak: { one: 'dzień w najdłuższej serii', other: 'dni w najdłuższej serii' },
+            none: 'Brak kontrybucji',
+            days: ['pn', 'śr', 'pt'],
+            // for screen readers: the colours say nothing to them, the total and the busiest day do
+            grid: (total) => 'Kontrybucje dzień po dniu z ostatnich 12 miesięcy, razem ' + total + '.',
+            peak: (count, date) => ' Najwięcej, ' + count + ', było ' + date + '.',
+            asof: (when, fresh) => 'Stan na ' + when + (fresh ? ' · odświeżane codziennie' : ''),
+        },
+        en: {
+            total: { one: 'contribution in the last 12 months', other: 'contributions in the last 12 months' },
+            count: { one: 'contribution', other: 'contributions' },
+            active: { one: 'active day out of ', other: 'active days out of ' },
+            streak: { one: 'day in the longest streak', other: 'days in the longest streak' },
+            none: 'No contributions',
+            days: ['Mon', 'Wed', 'Fri'],
+            grid: (total) => 'Contributions day by day over the last 12 months, ' + total + ' in total.',
+            peak: (count, date) => ' The busiest day was ' + date + ', with ' + count + '.',
+            asof: (when, fresh) => 'As of ' + when + (fresh ? ' · refreshed daily' : ''),
+        },
+    },
+
+    init() {
+        const section = document.getElementById('github-activity');
+        if (!section || typeof fetch !== 'function') return;
+        // no-cache: asks the server each time (a cheap 304 when nothing changed), so a new day shows up at once
+        fetch(this.url, { cache: 'no-cache' })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+            .then((raw) => this.show(section, raw))
+            .catch((err) => console.warn('GitHub activity not loaded', err));
+    },
+
+    /** The file as the grid needs it, or null when it is not usable (the section then stays hidden). */
+    parse(raw) {
+        if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw.start) || !Array.isArray(raw.counts) || !Array.isArray(raw.levels)) return null;
+        // a day that is not on the calendar (2025-02-30) would quietly roll over into the next month
+        if (this.day(raw.start, 0).toISOString().slice(0, 10) !== raw.start) return null;
+        const counts = raw.counts.map(Number);
+        const levels = raw.levels.map(Number);
+        const whole = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+        if (counts.length < 7 || counts.length > 371 || levels.length !== counts.length) return null;
+        if (!counts.every((c) => whole(c, 1e6)) || !levels.every((l) => whole(l, 4))) return null;
+        const sum = counts.reduce((a, b) => a + b, 0);
+        const total = whole(raw.total, 1e7) ? raw.total : sum;
+        const updated = new Date(raw.updated);
+        return { start: raw.start, counts, levels, total, updated: isNaN(updated) ? null : updated };
+    },
+
+    /** Day i after start, at midnight UTC (dates are calendar days, never shifted by the time zone). */
+    day(start, i) {
+        const [y, m, d] = start.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d + i));
+    },
+
+    /** Monday-first weeks: empty slots before the first day, the number of week columns, month labels. */
+    layout(start, n) {
+        const lead = (this.day(start, 0).getUTCDay() + 6) % 7;
+        const weeks = Math.ceil((lead + n) / 7);
+        const months = [];
+        for (let col = 0, prev = -1; col < weeks; col++) {
+            const first = this.day(start, Math.max(0, col * 7 - lead));
+            if (first.getUTCMonth() === prev) continue;
+            prev = first.getUTCMonth();
+            months.push({ col, date: first });
+        }
+        // a month that shows three weeks or fewer at the start would crowd the label of the next one
+        if (months.length > 1 && months[1].col - months[0].col < 4) months.shift();
+        return { lead, weeks, months };
+    },
+
+    /** Days with any activity, the longest run of such days, the busiest day. */
+    stats(counts) {
+        let active = 0, run = 0, longest = 0, peak = 0, peakAt = -1;
+        counts.forEach((c, i) => {
+            if (c > 0) { active++; run++; longest = Math.max(longest, run); } else run = 0;
+            if (c > peak) { peak = c; peakAt = i; }
+        });
+        return { active, longest, peak, peakAt };
+    },
+
+    lang() { return document.documentElement.lang === 'en' ? 'en' : 'pl'; },
+
+    /** "10 482" / "10,482" */
+    num(n, lang) { return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'pl-PL').format(n); },
+
+    /** The right form after a number: 1 kontrybucja, 2 kontrybucje, 5 kontrybucji, 22 kontrybucje. */
+    plural(n, forms, lang) {
+        const rule = new Intl.PluralRules(lang === 'en' ? 'en-GB' : 'pl-PL').select(n);
+        return forms[rule] ?? forms.other;
+    },
+
+    show(section, raw) {
+        const data = this.parse(raw);
+        const graph = section.querySelector('.gh-graph');
+        if (!data || !graph) return;
+        this.data = data;
+        this.section = section;
+        this.graph = graph;
+        this.view = this.layout(data.start, data.counts.length);
+        this.facts = this.stats(data.counts);
+        this.build();
+        this.render();
+        section.hidden = false;
+        document.addEventListener('languagechange', () => this.render());
+        this.arm();
+    },
+
+    /** The cells, once: they do not depend on the language. */
+    build() {
+        const { counts, levels } = this.data;
+        const { lead, weeks } = this.view;
+        const cells = [];
+        for (let i = 0; i < lead; i++) cells.push('<span class="gh-cell is-pad"></span>');
+        counts.forEach((_, i) => {
+            const slot = lead + i;
+            cells.push('<span class="gh-cell" data-i="' + i + '" data-l="' + levels[i] + '" style="--c:' + Math.floor(slot / 7) + ';--r:' + (slot % 7) + '"></span>');
+        });
+        const part = (tag, className, hidden) => {
+            const el = document.createElement(tag);
+            el.className = className;
+            if (hidden) el.setAttribute('aria-hidden', 'true');
+            return el;
+        };
+        this.monthsEl = part('div', 'gh-months', true);
+        this.daysEl = part('div', 'gh-days', true);
+        this.grid = part('div', 'gh-grid', false);
+        this.grid.setAttribute('role', 'img');
+        this.grid.innerHTML = cells.join('');
+        this.tipEl = part('p', 'gh-tip', true);
+        this.graph.style.setProperty('--gh-weeks', String(weeks));
+        this.graph.append(this.monthsEl, this.daysEl, this.grid, this.tipEl);
+
+        // Mouse: the day under the pointer. Touch: a tap shows the day, a tap outside the grid hides it.
+        this.grid.addEventListener('pointerover', (e) => {
+            const cell = e.target.closest?.('.gh-cell[data-i]');
+            if (cell) this.tip(cell);
+        });
+        this.grid.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') this.hideTip(); });
+        document.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' && !this.grid.contains(e.target)) this.hideTip();
+        });
+    },
+
+    /** Everything that is text: stats, month and day labels, the grid's name, the date of the data. */
+    render() {
+        const lang = this.lang();
+        const w = this.words[lang];
+        const { total, counts, updated } = this.data;
+        const { active, longest, peak, peakAt } = this.facts;
+        const stat = (value, label) => '<p class="gh-stat"><span class="gh-stat-v">' + value + '</span> <span>' + label + '</span></p>';
+        const stats = this.section.querySelector('.gh-stats');
+        if (stats) {
+            stats.innerHTML =
+                stat(this.num(total, lang), this.plural(total, w.total, lang)) +
+                stat(this.num(active, lang), this.plural(active, w.active, lang) + this.num(counts.length, lang)) +
+                stat(this.num(longest, lang), this.plural(longest, w.streak, lang));
+        }
+
+        const month = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL', { month: 'short', timeZone: 'UTC' });
+        // a label spans three weeks; one in the last two columns moves left, or it would add columns past the grid
+        const { weeks } = this.view;
+        const span = Math.min(3, weeks);
+        this.monthsEl.innerHTML = this.view.months.map(({ col, date }) =>
+            '<span class="gh-month" style="grid-column:' + (Math.min(col, weeks - span) + 1) + ' / span ' + span + '">' +
+            month.format(date).replace('.', '') + '</span>').join('');
+        this.daysEl.innerHTML = w.days.map((d, k) => '<span class="gh-day" style="grid-row:' + (k * 2 + 1) + '">' + d + '</span>').join('');
+
+        const busiest = peakAt < 0 ? '' : w.peak(this.num(peak, lang), new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL',
+            { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(this.day(this.data.start, peakAt)));
+        this.grid.setAttribute('aria-label', w.grid(this.num(total, lang)) + busiest);
+
+        const asof = this.section.querySelector('.gh-asof');
+        if (asof) {
+            const when = updated && new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL', lang === 'en'
+                ? { day: 'numeric', month: 'short', year: 'numeric' }
+                : { day: '2-digit', month: '2-digit', year: 'numeric' }).format(updated);
+            asof.textContent = when ? w.asof(when, this.now() - updated.getTime() < this.staleAfter) : '';
+        }
+        this.hideTip();
+    },
+
+    tip(cell) {
+        const i = Number(cell.dataset.i);
+        const count = this.data.counts[i];
+        if (count === undefined || !this.tipEl) return;
+        const lang = this.lang();
+        const w = this.words[lang];
+        const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL',
+            { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(this.day(this.data.start, i));
+        this.tipEl.textContent = (count ? this.num(count, lang) + ' ' + this.plural(count, w.count, lang) : w.none) + ' · ' + date;
+        this.hot?.classList.remove('is-hot');
+        this.hot = cell;
+        cell.classList.add('is-hot');
+
+        // above the cell, kept inside the grid's width
+        const g = this.graph.getBoundingClientRect();
+        const c = cell.getBoundingClientRect();
+        const half = (this.tipEl.offsetWidth || 0) / 2;
+        const x = Math.min(Math.max(c.left - g.left + c.width / 2, half), Math.max(half, g.width - half));
+        this.tipEl.style.left = x + 'px';
+        this.tipEl.style.top = (c.top - g.top) + 'px';
+        this.tipEl.classList.add('is-on');
+    },
+
+    hideTip() {
+        this.tipEl?.classList.remove('is-on');
+        this.hot?.classList.remove('is-hot');
+        this.hot = null;
+    },
+
+    /** One wave when the grid first comes into view; under reduced motion or without the observer it is drawn at once. */
+    arm() {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+        this.graph.classList.add('is-armed');
+        const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            this.graph.classList.add('is-drawn');
+        }, { threshold: 0.35 });
+        io.observe(this.graph);
+    }
+};
+
+initSafely('GitHubActivity', GitHubActivity);
+
+// ================================================
 // PARTICLES — hero and contact scenes (particles.js + particle-morph.js).
 // Fetched only after the page has loaded, so they never compete with the first paint.
 // ================================================

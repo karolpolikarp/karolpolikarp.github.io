@@ -10,7 +10,7 @@ const ROOT = new URL("../../../", import.meta.url);
 export const readRepo = (path) => Deno.readTextFileSync(new URL(path, ROOT)).replace(/\r\n/g, "\n");
 
 /** Modules exposed to tests (top-level consts of script.js). */
-const EXPORTS = ["SafeStorage", "ThemeManager", "LanguageManager", "EmailProtection", "TechHighlighter", "NumberScramble", "cats"];
+const EXPORTS = ["SafeStorage", "ThemeManager", "LanguageManager", "EmailProtection", "TechHighlighter", "NumberScramble", "GitHubActivity", "cats"];
 
 export class FakeElement {
   constructor({ id = "", text = "", html, attrs = {}, dataset = {} } = {}) {
@@ -116,6 +116,7 @@ function makeEventTarget() {
  * @param {string} [o.source] script text (default: script.js from the repo)
  * @param {string} [o.clock] fixed local time for `new Date()`, e.g. "2026-01-02T09:05:00"
  * @param {boolean} [o.allowInitErrors] do not throw when a module's init() failed (initSafely only logs it)
+ * @param {(url: string) => Promise<unknown>} [o.fetch] answers to fetch() (default: every request fails, no network in tests)
  */
 export function loadScript(o = {}) {
   const elements = o.elements ?? {};
@@ -208,6 +209,7 @@ export function loadScript(o = {}) {
     Date: o.clock ? class extends Date { constructor(...a) { super(...(a.length ? a : [o.clock])); } } : Date,
     CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
     console: { log() {}, warn: (...a) => logs.warn.push(a), error: (...a) => logs.error.push(a) },
+    fetch: o.fetch ?? ((url) => Promise.reject(new Error(`no network in tests: ${url}`))),
   };
 
   const source = o.source ?? readRepo("script.js");

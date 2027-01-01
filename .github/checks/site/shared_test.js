@@ -152,7 +152,7 @@ Deno.test("repo: the stacked decision cards and the talks map use the same sizes
 // ---------- parts that wait for scrolling on the screen have to be visible on paper ----------
 Deno.test("repo: the print styles show everything that scripts hide until it is scrolled to", () => {
   const shown = block(read("style.css").replace(/\/\*[\s\S]*?\*\//g, ""), "@media print {", "}");
-  for (const s of [".fade-in-up", ".reveal", ".section-header", ".g-tile", ".g-tools", ".ds-tile", ".tm-pin-in", ".cc-value", ".cc-dot"]) {
+  for (const s of [".fade-in-up", ".reveal", ".section-header", ".g-tile", ".g-tools", ".ds-tile", ".tm-pin-in", ".gh-cell", ".cc-value", ".cc-dot"]) {
     assert.match(shown, new RegExp(`\\${s}(?![\\w-])`), `${s} in @media print`);
   }
   assert.match(shown, /opacity: 1 !important/);

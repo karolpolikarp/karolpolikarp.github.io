@@ -3,6 +3,7 @@
 This file provides guidance for AI assistants working on this repository.
 
 ## Stan
+2027-01-01: nowe okładki i klipy kafli Gabloty z obecnych wersji stron (bez zmian: okładka JakiePrawo.pl oraz okładka i klip Overlorda, bo nadal się zgadzają) i siatka „Aktywność na GitHubie” (`#github-activity`) na końcu `#projekty`, na prośbę autora (wcześniej tylko na lokalnej gałęzi). Gałąź `overlord/zaktualizuj-okladki-projektow-i-0101-122106` od `master`, czeka na scalenie; `style.css?v=179`, `script.js?v=71`. Kamerton i UpFor.pl odpowiadały tego dnia 402 (wdrożenia wstrzymane na Vercelu), więc ich okładki i klipy powstały z lokalnie uruchomionego kodu gałęzi głównej. Po pierwszym wdrożeniu sprawdzić w logu `pages.yml`, że dane siatki przychodzą z API z tokenem workflow.
 2026-12-28 (2): nad kaflami Gabloty stoi spis projektów `nav.g-index` (pięć grup, ikony projektów, linki `#projekt-<slug>`), a kafle idą w tej samej kolejności: Urzędnik i AI, Parawan, JakiePrawo.pl, Zorza, AutoMargiela, Candor, Overlord, Kamerton, Ostatni gasi światło, Majeranek, UpFor.pl, Narzędzia (zgoda autora 2026-12-28). Na produkcji od 2026-12-28; `style.css?v=178`.
 2026-12-28: w Gablocie nowe kafle Overlord i „Ostatni gasi światło” (po angielsku „Last One Gets the Lights”), kafel Nimbuhold usunięty razem ze zrzutem i klipem (prośba autora). Rząd Overlord, gra, Candor ma 4 + 4 + 4 kolumny, a JakiePrawo.pl na tablecie (768–1099 px) zajmuje cały rząd. Na produkcji od 2026-12-28 (gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR); `style.css?v=177`.
 2026-12-27 (4): audyt z 2026-12-18 pogodzony z aktualnym `master` na gałęzi `claude/audyt-wdrozenie` (jego poprawki i testy; testy obejmują teraz także `/teksty/` i artykuły). Na produkcji od 2026-12-27, razem z menu na tablecie w jednej linii i adresem e-mail na `/teksty/`, który zostaje po zmianie języka; `style.css?v=176`, `script.js?v=70`. Raporty audytu nie trafiają do publicznego repo: leżą w `docs/audyt/` na lokalnej gałęzi `audyt/2026-12-18`, której nie wypychać. Otwarte decyzje: #23.
@@ -43,6 +44,7 @@ This file provides guidance for AI assistants working on this repository.
 
 ## Znane problemy
 - Hero na telefonie w ciemnym motywie dostaje desktopową maskę marmuru: mobilna reguła `.hero::before` w bloku GMACH przegrywa z `[data-theme="dark"] .hero::before`. Poprawka czeka na decyzję autora (`HANDOFF.md`, pytanie 1).
+- Kamerton (kamerton.karolwilczynski.com) i upfor.pl odpowiadają 402 „DEPLOYMENT_DISABLED” (2027-01-01): wdrożenia wstrzymane na Vercelu, kafle prowadzą do pustej strony. Naprawa w panelu Vercela, nie tutaj.
 - upfor.pl odpowiada wolno (~4 s, 2026-11-25; 3,9 s 2026-12-06).
 - Cloudflare dokleja do strony głównej meta `agent:instructions` i wyszukiwarkę `/.well-known/search` (AI Search dla agentów). Działa (2026-12-06); kod HTML w repo tego nie ma, to nie błąd.
 - LinkedIn zwraca 999 automatom (sprawdzanie linków): to blokada botów, link działa.
@@ -77,6 +79,10 @@ Use a local server, not `file://`. The `/case/<slug>/` pages load `/style.css`, 
 images by absolute paths (and `script.js` imports `/particles.js`), so opened as files they render unstyled.
 Opening `index.html` directly mostly works, but the particle scenes (ES module import) do not.
 
+The „Aktywność na GitHubie” grid needs its data file, which only the deploy writes. Locally (needs `gh auth login`):
+`bash .github/scripts/github-contributions.sh assets/data/github-contributions.json` (the folder is in `.gitignore`).
+Without the file the section stays hidden and the console shows one warning.
+
 ## File Structure
 
 ```
@@ -103,6 +109,7 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── .github/
 │   ├── workflows/pages.yml  # Deploy (build job on PRs too, deploy job on master)
 │   ├── workflows/checks.yml # `deno task ci` on every PR, on pushes to master, sprint/**, auto/**, and before a deploy
+│   ├── scripts/github-contributions.sh # GitHub activity data for #github-activity (pages.yml, also locally)
 │   └── checks/      # Deno tests: site/ (HTML consistency, repeated facts, what gets published), js/ (script.js, particles.js, particle-morph.js)
 ├── docs/           # Plans, older handoffs, image sources (not published)
 ├── HANDOFF.md      # Current session handoff
@@ -114,7 +121,7 @@ Opening `index.html` directly mostly works, but the particle scenes (ES module i
 ├── BACKLOG.md      # Deferred tasks (incl. everything for the untracked `projekty/` sub-page)
 └── assets/
     ├── images/     # Project screenshots (WebP), profile photo, OG card, easter egg images
-    └── videos/     # Short hover clips for Gablota tiles (GablotaVideo)
+    └── videos/     # Hover clips (GablotaVideo): kafle/ = Gablota tiles; the other clips belong to the case pages (October 2026, as their captions say), except overlord and ostatni-gasi-swiatlo (tiles) and automargiela-analityka (also the Data Science tile)
 ```
 
 Favicons and app icons (`favicon.*`, `apple-touch-icon.png`, `icon-192/512.png`), `CNAME` and `.nojekyll` also
@@ -127,7 +134,7 @@ side effect. Links to them in this file work only on the author's computer.
 ### index.html
 - Complete page structure with semantic HTML5
 - Sections: nav, hero (Experience / Education / Skills tabs), projects (`#projekty`: the „Gablota” band
-  `div.gablota#studia` with the list of projects `nav.g-index` and one tile per project, then the Data Science bento), talks (`#wystapienia`, map + list),
+  `div.gablota#studia` with the list of projects `nav.g-index` and one tile per project, then the Data Science bento, then „Aktywność na GitHubie” `#github-activity`), talks (`#wystapienia`, map + list),
   contact (`#kontakt`, motto + tiles), footer. Nav order: Projekty, Wystąpienia publiczne, Teksty (`/teksty/`), Kontakt
 - Hidden for now: `#o-mnie`, `#kompetencje`, `#blog` carry inline `style="display: none;"`; `#blog` (teasers for
   articles that do not exist yet) also sits inside `<template id="tpl-blog">` so search engines do not index it. Their markup, CSS and
@@ -175,7 +182,8 @@ Contains modular components (in order):
 19. **NavSpy** - The nav link of the section crossing the middle of the viewport gets `aria-current="true"` (home page only)
 20. **ScrollMotion** - Staggered tile reveal (Gablota, Data Science) and stacked sticky „Kluczowe decyzje” cards on case pages
 21. **CaseVisuals** - Case pages only: charts grow/draw once on screen, a gold dot runs along diagram edges, clips play only while visible
-22. **Particles loader** - `import('/particles.js')` after the `load` event, only on pages with a particle canvas
+22. **GitHubActivity** - `#github-activity`: the GitHub contribution grid of the last 12 months (Monday-first weeks), three numbers, a tooltip per day, one diagonal wave on first view. Reads `/assets/data/github-contributions.json` (written at deploy); without it the section keeps `hidden`
+23. **Particles loader** - `import('/particles.js')` after the `load` event, only on pages with a particle canvas
 
 ## Animations („Od paragrafu do parametru”)
 
@@ -344,7 +352,7 @@ Before committing changes, verify:
 
 ## Deploy
 
-- **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.(json|jsonc|lock)`, `.gitignore`, and checks the packed artifact (`.well-known/security.txt` in, notes out); a new site file needs no config, a new notes file must match that filter. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
+- **Automatic**: Push to `master` runs `.github/workflows/pages.yml` (Pages source = GitHub Actions since 2026-12-06). It publishes every tracked file except `*.md`, `docs/`, `.github/`, `deno.(json|jsonc|lock)`, `.gitignore`, and checks the packed artifact (`.well-known/security.txt` in, notes out); a new site file needs no config, a new notes file must match that filter. The build also writes `_site/assets/data/github-contributions.json` (`.github/scripts/github-contributions.sh`: GitHub GraphQL API with the workflow token, else the copy already live, else nothing; it never fails the build) and the workflow runs daily at 03:17 UTC (`schedule`) to refresh it. GitHub pauses schedules after 60 days without commits; the grid then shows its last date. Rollback: `gh api -X PUT repos/karolpolikarp/karolpolikarp.github.io/pages -f build_type=legacy`
 - **URL**: https://karolwilczynski.com
 - **No build step**: Files are served directly
 - **Checks**: `deno task ci` (lint, typecheck, tests in `.github/checks/`) locally and in `.github/workflows/checks.yml`; `pages.yml` calls it first, so a red check stops the deploy.
@@ -364,7 +372,7 @@ Before committing changes, verify:
 |---------|-----|---------|
 | Navigation | `.nav` | Logo, links, theme toggle |
 | Hero | `#hero` | Introduction, Experience / Education / Skills tabs, CTA, drifting dust (particles) |
-| Projects | `#projekty` | Gablota band (one tile per project), Data Science bento |
+| Projects | `#projekty` | Gablota band (one tile per project), Data Science bento, „Aktywność na GitHubie” (`#github-activity`, GitHub contribution grid) |
 | Talks | `#wystapienia` | Public talks: map of cities + list of events (TalksMap) |
 | Case studies | `#studia` | The Gablota band itself; tiles link to `/case/<slug>/` after publication (on hold now) |
 | About | `#o-mnie` | Personal background (**hidden**, `display: none`, kept for later) |
@@ -385,7 +393,7 @@ Preserve these features when making changes.
 
 - No build process overhead
 - Minimal external dependencies (only Google Fonts)
-- Images should be optimized before adding (WebP preferred; `assets/images/` is ~9.4 MB, `assets/videos/` ~4 MB in total)
+- Images should be optimized before adding (WebP preferred; `assets/images/` is ~9.4 MB, `assets/videos/` ~7 MB in total)
 - Use `loading="lazy"` on images below the fold
 - IntersectionObserver used for efficient scroll animations
 - Particle modules are fetched only after the `load` event, so they never compete with the first paint

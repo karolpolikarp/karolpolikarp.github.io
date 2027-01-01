@@ -9,6 +9,10 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # Once a day: a fresh GitHub activity grid (assets/data/github-contributions.json). The site files stay the same.
+  # GitHub pauses schedules in a repo without commits for 60 days; then the grid shows its last date.
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
@@ -45,6 +49,14 @@ jobs:
           if find _site -name '*.md' | grep -q .; then echo "::error::*.md would be published"; exit 1; fi
           echo "Files: $(find _site -type f | wc -l)"
 
+      # Data for the activity grid on the home page, written into _site only (never committed, /assets/data/ is
+      # in .gitignore). The script never fails the build: API -> the copy already live -> no file (section hidden).
+      - name: GitHub activity grid data
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/github-contributions.sh _site/assets/data/github-contributions.json
+
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
@@ -63,6 +75,9 @@ jobs:
           if grep -E '\.md$|^\./projekty/|^\./analytics|^\./stats\.' <<<"$list"; then
             echo "::error::repo notes or deferred files in artifact"; exit 1
           fi
+          grep -qxF ./assets/data/github-contributions.json <<<"$list" \
+            && echo "GitHub activity data: in the artifact" \
+            || echo "::warning::GitHub activity data missing, the grid stays hidden"
           echo "Artifact entries: $(grep -cv '/$' <<<"$list")"
 
   deploy:

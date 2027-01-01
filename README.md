@@ -12,7 +12,9 @@ tools built along the way.
   - the „Gablota”: a list of projects by theme, then one tile per project (Urzędnik i AI, Parawan, JakiePrawo.pl, Zorza,
     AutoMargiela, Candor, Overlord, Kamerton, Ostatni gasi światło, Majeranek, UpFor.pl), each linking to its live site;
   - **tools**: smaller open tools and scripts;
-  - **Data Science**: notebook projects in a bento grid.
+  - **Data Science**: notebook projects in a bento grid;
+  - **Activity on GitHub** (`#github-activity`): the GitHub contribution grid of the last 12 months with three
+    numbers (contributions, active days, longest streak), refreshed at every deploy and once a day.
 - **Public talks** (`#wystapienia`): conferences, webinars and expert meetings, 2025-2026.
 - **Writing** (`/teksty/`): articles (`/teksty/<slug>/`, PL and EN, with sources), case studies on how news travels, and the
   newsletter sign-up.
@@ -60,6 +62,12 @@ deno task test    # only the tests in .github/checks/
 deno test --allow-read .github/checks/js/script_test.js --filter konami   # one file, one topic
 ```
 
+The GitHub activity grid needs a data file that only the deploy writes. To see it locally (needs `gh auth login`):
+
+```bash
+bash .github/scripts/github-contributions.sh assets/data/github-contributions.json
+```
+
 The tests read the repo files and never open a browser, so check layout changes by eye at 375, 768 and 1440 px,
 in both themes and both languages.
 
@@ -67,7 +75,9 @@ in both themes and both languages.
 
 Pushing to `master` deploys the site through GitHub Pages via `.github/workflows/pages.yml`, which publishes the site files without the repo notes. Files are served as they are; there is nothing to
 build. After changing `style.css` or `script.js`, bump the `?v=` cache-busting query in `index.html` and in
-every `case/*/index.html`, `teksty/index.html` and `teksty/*/index.html` (the checks fail if the values differ). A red check stops the deploy.
+every `case/*/index.html`, `teksty/index.html` and `teksty/*/index.html` (the checks fail if the values differ). A red check stops the deploy. The workflow also
+runs once a day to refresh the GitHub activity data (`assets/data/github-contributions.json`, written into the
+deploy only, never committed).
 
 ## Project structure
 
@@ -82,6 +92,7 @@ every `case/*/index.html`, `teksty/index.html` and `teksty/*/index.html` (the ch
 ├── 404.html               # Custom 404 page
 ├── assets/images/         # Screenshots (WebP), photo, social card
 ├── assets/videos/         # Hover clips for project tiles
+├── assets/data/           # Generated at deploy (GitHub activity), not in git
 ├── sitemap.xml, robots.txt, llms.txt, manifest.webmanifest
 ├── .well-known/security.txt
 ├── deno.json              # Lint config and tasks (no build)

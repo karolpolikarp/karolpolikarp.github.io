@@ -6913,6 +6913,172 @@ body::before { content: none; }
 }
 
 /* ================================================
+   AKTYWNOŚĆ NA GITHUBIE (2026-12-20): #github-activity, the contribution grid of the last 12 months
+   (GitHubActivity in script.js). Light theme: the site's green; dark theme: GitHub's own greens
+   (the author: gold cells looked dull, GitHub reads as green). The numbers keep the Gablota accent.
+   Weeks are columns (Monday on top), every column 1fr wide, so the whole year fits any width.
+   ================================================ */
+:root {
+    --gh-ink: var(--g-gold);
+    --gh-0: color-mix(in srgb, var(--color-text) 8%, transparent);
+    --gh-1: color-mix(in srgb, var(--gh-ink) 36%, transparent);
+    --gh-2: color-mix(in srgb, var(--gh-ink) 58%, transparent);
+    --gh-3: color-mix(in srgb, var(--gh-ink) 80%, transparent);
+    --gh-4: var(--gh-ink);
+}
+[data-theme="dark"] {
+    --gh-1: #0e4429;
+    --gh-2: #006d32;
+    --gh-3: #26a641;
+    --gh-4: #39d353;
+}
+.gh-activity {
+    padding: 0;                       /* a subsection: no 6rem padding of the global section {} */
+    margin-top: var(--space-3xl);
+}
+.gh-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.4rem 0;                /* 24px+ hit area without a visible box */
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--g-gold);
+    text-underline-offset: 0.3em;
+}
+.gh-profile svg { width: 16px; height: 16px; flex: none; }
+.gh-profile:hover { color: var(--g-gold); }
+.gh-profile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
+
+.gh-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+.gh-stat { margin: 0; font-size: var(--text-sm); color: var(--color-text); }
+.gh-stat-v {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--g-gold);
+    margin-right: 0.2em;
+    font-variant-numeric: lining-nums;
+}
+
+.gh-graph {
+    --gh-gap: 3px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.4rem;
+    font-size: var(--text-xs);
+    line-height: 1;
+    color: var(--color-text);
+}
+.gh-months,
+.gh-grid {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--gh-weeks, 53), minmax(0, 1fr));
+    column-gap: var(--gh-gap);
+}
+.gh-months { grid-row: 1; }
+.gh-month { grid-row: 1; white-space: nowrap; }
+.gh-days {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    row-gap: var(--gh-gap);
+}
+.gh-day { display: flex; align-items: center; }
+.gh-grid {
+    grid-row: 2;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    row-gap: var(--gh-gap);
+}
+.gh-cell {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--gh-0);
+}
+.gh-cell[data-l="1"] { background: var(--gh-1); }
+.gh-cell[data-l="2"] { background: var(--gh-2); }
+.gh-cell[data-l="3"] { background: var(--gh-3); }
+.gh-cell[data-l="4"] { background: var(--gh-4); }
+.gh-cell.is-pad { visibility: hidden; }
+.gh-cell.is-hot { outline: 2px solid var(--color-text); outline-offset: 1px; }
+/* Windows high contrast paints every background the same, which would leave a grid of blank squares */
+@media (forced-colors: active) {
+    .gh-cell { forced-color-adjust: none; }
+}
+/* dark theme: the busiest days glow a little */
+[data-theme="dark"] .gh-grid .gh-cell[data-l="4"] { box-shadow: 0 0 7px color-mix(in srgb, var(--gh-4) 45%, transparent); }
+
+.gh-tip {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 8px));
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+}
+.gh-tip.is-on { opacity: 1; }
+
+.gh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    margin-top: var(--space-md);
+    font-size: var(--text-xs);
+    color: var(--color-text);
+}
+.gh-foot p { margin: 0; }
+.gh-legend { display: inline-flex; align-items: center; gap: 4px; }
+.gh-legend .gh-cell { width: 12px; height: 12px; border-radius: 2px; }
+.gh-legend .gh-cell:first-of-type { margin-left: 4px; }
+.gh-legend .gh-cell:last-of-type { margin-right: 4px; }
+
+/* the wave: week by week from the left, a little later down each column */
+@media (prefers-reduced-motion: no-preference) {
+    .gh-graph.is-armed .gh-grid .gh-cell { opacity: 0; transform: scale(0.2); }
+    .gh-graph.is-armed.is-drawn .gh-grid .gh-cell {
+        opacity: 1;
+        transform: none;
+        transition: opacity 320ms ease-out, transform 620ms var(--g-ease);
+        transition-delay: calc(var(--c, 0) * 16ms + var(--r, 0) * 26ms);
+    }
+}
+
+/* phones: the whole year stays visible, as a fine texture; no weekday labels */
+@media (max-width: 767px) {
+    .gh-graph { --gh-gap: 1px; column-gap: 0; }
+    .gh-days { display: none; }
+    .gh-month:nth-child(even) { visibility: hidden; }   /* every other month: three letters need ~4 weeks here */
+    .gh-cell { border-radius: 1px; }
+    .gh-stat-v { font-size: 1.6rem; }
+}
+
+/* ================================================
    PRINT (2026-12-14): content that waits for a scroll reveal must not stay invisible on paper.
    No print design here; hidden sections (#o-mnie, #kompetencje, #blog) stay hidden.
    !important because some states are set inline or by JS-armed classes.
@@ -6923,6 +7089,7 @@ body::before { content: none; }
     .section-header,
     .is-motion > :is(.g-tile, .g-tools, .ds-tile),
     .talks-map .tm-pin-in,
+    .gh-graph .gh-cell,
     .case-chart :is(.cc-value, .cc-dot, .cc-area, .cc-hbar-value) {
         opacity: 1 !important;
         transform: none !important;

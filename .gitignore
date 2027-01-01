@@ -5,6 +5,8 @@ seo-raport-*.md
 /stats.*
 /_site/
 /.env.local
+# dane siatki aktywności GitHuba: pages.yml generuje je przy wdrożeniu (.github/scripts/github-contributions.sh)
+/assets/data/
 
 # sekrety i ustawienia lokalne (pages.yml publikuje każdy śledzony plik spoza listy wykluczeń)
 .env
