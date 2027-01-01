@@ -6,6 +6,19 @@ Projekt nie ma numerów wersji ani tagów, więc wydaniem jest dzień wdrożenia
 
 ## [Unreleased]
 
+## [2027-01-01]
+
+Źródło: gałąź `overlord/zaktualizuj-okladki-projektow-i-0101-122106`, bez PR.
+
+### Dodane
+- „Aktywność na GitHubie” na końcu sekcji Projekty: siatka dni z ostatnich 12 miesięcy, trzy liczby i link do profilu, po polsku i po angielsku. Dane odświeżają się raz na dobę.
+
+### Zmienione
+- Okładki i klipy projektów pokazują obecny wygląd stron i gry.
+
+### Zaplecze (testy, kontrole, wdrożenie)
+- `pages.yml` pobiera dane siatki z API GitHuba prosto do paczki wdrożenia i uruchamia się też codziennie o 03:17 UTC. Bez danych sekcja się nie pokazuje.
+
 ## [2026-12-28], drugie wdrożenie
 
 Źródło: gałąź `overlord/dodaj-do-projektow-overlorda-i-1228-105744`, bez PR.
