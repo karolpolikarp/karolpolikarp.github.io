@@ -31,7 +31,7 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   key phrase each) -> one number that means something to a reader, or none (value, label, then source and date)
   + link buttons -> case-study bar. No stack chips on tiles (they live on the case pages). Screenshots in
   `assets/images/shots/`, captured from the live sites at a window matched to the tile (16:9 large, 80:63 for
-  the 5-column tiles, 1024×576 for the small ones); extra height in a row goes to the screenshot. Tile order (by theme,
+  the 5-column tiles, 1024×576 for the small ones; the site may be shown at 1280×720 and scaled down); the hover clip (`assets/videos/kafle/`, 960 px wide, 7 to 8 s, no sound) is recorded in the same window, so nothing jumps on hover; extra height in a row goes to the screenshot. Tile order (by theme,
   since 28.12.2026): law and public administration (Urzędnik i AI 7 + Parawan 5, JakiePrawo.pl 5), news and data (Zorza 7, AutoMargiela, Candor), working with AI (Overlord, Kamerton),
   after hours (Ostatni gasi światło, Majeranek, UpFor.pl), then the „Narzędzia” box (8 columns, beside UpFor.pl: three cards, two wider below; `/case/narzedzia/#<anchor>`).
   Above the tiles stands the list of projects (`nav.g-index`): the same groups in the same order, the project's own app icon (`assets/images/icons/<slug>.webp`, 96×96; line icons for Tools and Data science, which have none) + name in Playfair + a few words, each a link to its tile (`#projekt-<slug>`);
@@ -49,6 +49,15 @@ Source of truth for visual decisions. Tokens live in `style.css` (`:root` + `[da
   once on scroll; hovering an event lights its pin and vice versa (`TalksMap`).
 - **Data Science:** green bento tiles with the notebook screenshot under a green veil (author's choice —
   keep the veil).
+- **Aktywność na GitHubie (`#github-activity`, since 2027-01-01):** the last subsection of Projekty, after
+  Data Science, same head as Analiza danych (Playfair subtitle, a small `@karolpolikarp` link on the right). Three
+  numbers in the Gablota style (Playfair value in `--g-gold`, DM Sans label), then the contribution grid: weeks as
+  columns, Monday on top, every column `1fr`, so the whole year fits any width (on phones a fine texture, every other
+  month labelled, no weekday labels). Levels 0-4 are GitHub's own; colours `--gh-0..4`: the site's green on cream, GitHub's
+  own greens on the dark theme (#0e4429 to #39d353, the busiest days glow a little; the author found gold cells dull,
+  „GitHub to typowo zielony”). The numbers stay in the Gablota accent (gold on dark). The heading is „Aktywność na
+  GitHubie”, not „Rok na GitHubie” (that read as a year of membership; the account dates from 2018). One authored moment: the cells fill in once,
+  in a diagonal wave, when the grid comes into view. Tooltip with the count and the day on hover (tap on touch).
 - **Artykuły (`/teksty/<slug>/`, list on `/teksty/`):** illustrated with public domain photographs, prints and paintings, at most one work per
   thought, chosen so that it literally shows the thought next to it (switchboard operators = the connector, the chess automaton with a man
   inside = the human in the machine). Original colours, black-and-white photographs lightly warmed, no overlays, collages or
